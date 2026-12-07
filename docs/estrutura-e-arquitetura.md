@@ -1,0 +1,79 @@
+# Estrutura e arquitetura
+
+## Estrutura atual
+
+```text
+contiva/
+├── accounts/          # app de contas bancárias
+│   └── migrations/
+├── categories/        # app de categorias
+│   └── migrations/
+├── core/              # configurações e URLs raiz
+│   ├── asgi.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+├── profiles/          # app de perfis
+│   └── migrations/
+├── transactions/      # app de transações
+│   └── migrations/
+├── users/             # app de usuários
+│   └── migrations/
+├── venv/              # ambiente virtual (não versionar)
+├── .gitignore
+├── db.sqlite3         # banco SQLite (não versionar)
+├── manage.py
+├── PRD.md
+└── requirements.txt
+```
+
+Cada app contém, por enquanto, apenas os arquivos gerados pelo Django: `__init__.py`, `admin.py`, `apps.py`, `models.py`, `tests.py`, `views.py` e `migrations/__init__.py`.
+
+Ainda **não existem**:
+
+- Arquivos `urls.py`, `forms.py`, `signals.py` ou `mixins.py`.
+- Models, views, formulários ou testes implementados.
+- Pastas `templates/` e `static/`.
+
+## Responsabilidade das apps
+
+| App | Responsabilidade definida no PRD | Estado atual |
+|-----|----------------------------------|--------------|
+| `core` | Settings, URLs raiz, página pública, dashboard, mixins e templates base. | Apenas settings e URLs raiz. |
+| `users` | Modelo de usuário com login por email, cadastro, login e logout. | Estrutura criada, sem implementação. |
+| `profiles` | Perfil do usuário, criação via signal, visualização e edição. | Estrutura criada, sem implementação. |
+| `accounts` | CRUD de contas bancárias e cálculo de saldo. | Estrutura criada, sem implementação. |
+| `categories` | CRUD de categorias de entrada e saída. | Estrutura criada, sem implementação. |
+| `transactions` | CRUD e filtros de transações. | Estrutura criada, sem implementação. |
+
+## Onde cada arquivo fica
+
+| Tipo | Local |
+|------|-------|
+| Modelos | `<app>/models.py` |
+| Views | `<app>/views.py` |
+| Formulários | `<app>/forms.py` |
+| Rotas da app | `<app>/urls.py` |
+| Admin | `<app>/admin.py` |
+| Signals | `<app>/signals.py` |
+| Testes | `<app>/tests.py` |
+| Migrações | `<app>/migrations/` |
+| Mixins compartilhados | `core/mixins.py` |
+| Templates de cada app | `templates/<app>/` |
+| Componentes reutilizáveis | `templates/components/` |
+| Template base | `templates/base.html` |
+
+## Organização de URLs
+
+- `core/urls.py` é a URLconf raiz (`ROOT_URLCONF = 'core.urls'`).
+- Hoje existe apenas a rota `admin/`.
+- Cada app deve ter seu próprio `urls.py` com `app_name` e ser incluída em `core/urls.py` com `include()`.
+
+## Convenções de arquitetura
+
+- Uma app Django por domínio.
+- Views baseadas em classes nativas: `TemplateView`, `ListView`, `CreateView`, `UpdateView`, `DeleteView`, `LoginView` e `LogoutView`.
+- Recursos nativos do Django devem ser preferidos a implementações próprias.
+- Signals ficam em `signals.py` dentro da app correspondente e são importados no método `ready()` do `apps.py`.
+- A lógica de propriedade dos dados fica em um mixin único em `core/mixins.py`.
+- O estilo dos widgets de formulário fica em um mixin único (`StyledFormMixin`), para manter todos os formulários iguais.
