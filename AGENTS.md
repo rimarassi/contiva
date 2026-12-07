@@ -6,8 +6,10 @@ Stack: Python 3.14.5, Django 6.1.4, virtualenv in `venv/`. Windows/PowerShell en
 
 ## Current state
 
-- Sprint 1 (setup) only. The apps `users`, `profiles`, `accounts`, `categories`, and `transactions` are empty Django skeletons: no models, views, forms, app URLs, or templates.
+- Sprint 1 (setup) complete; Sprint 2 (custom user/auth) not started. The apps `users`, `profiles`, `accounts`, `categories`, and `transactions` are still empty Django skeletons: no models, views, forms, app URLs, or screen templates.
 - The only configured route is `/admin/`.
+- `core/settings.py` is already localized: `LANGUAGE_CODE='pt-br'`, `TIME_ZONE='America/Sao_Paulo'`, `TEMPLATES['DIRS'] = [BASE_DIR / 'templates']`, apps registered by AppConfig path.
+- The root `templates/` folder exists but is empty.
 - No CI, lint, formatter, Docker, or written tests. `tests.py` files are placeholders.
 - Do not assume a feature exists because `PRD.md` describes it.
 
@@ -40,7 +42,7 @@ If activation is blocked, use `.\venv\Scripts\python.exe manage.py <command>` di
 - App URLs belong in `<app>/urls.py` with `app_name`, included from `core/urls.py`.
 - Signals belong in `<app>/signals.py` and are imported in `<app>/apps.py` `ready()`.
 - Shared ownership logic belongs in `core/mixins.py` (`UserOwnedMixin`); form widget styling in `StyledFormMixin`.
-- Templates: root `templates/`, per-app `templates/<app>/`, shared `templates/components/`. The folder does not exist yet; when creating it, set `TEMPLATES['DIRS'] = [BASE_DIR / 'templates']` in `core/settings.py`.
+- Templates: root `templates/`, per-app `templates/<app>/`, shared `templates/components/`. Only the empty root folder exists; `base.html` and components belong to Sprint 3.
 
 ## Conventions that differ from defaults
 
@@ -49,7 +51,7 @@ If activation is blocked, use `.\venv\Scripts\python.exe manage.py <command>` di
 - Models: `created_at`/`updated_at` on every table; money as `DecimalField` with 2 decimals, never `FloatField`; `PROTECT` for accounts/categories referenced by transactions.
 - Custom user: unique email as `USERNAME_FIELD`, no username.
 - Filter every user-owned queryset by `request.user`; internal views use `LoginRequiredMixin`.
-- `core/settings.py` still uses Django defaults for i18n: `LANGUAGE_CODE='en-us'`, `TIME_ZONE='UTC'`, empty `TEMPLATES['DIRS']`, and apps registered by simple name. `PRD.md` targets `pt-br`, `America/Sao_Paulo`, `BASE_DIR / 'templates'`, and AppConfig paths; update these as part of Sprint 1.3.
+- Each app registers in `INSTALLED_APPS` via its AppConfig path (`users.apps.UsersConfig`), not the bare app name.
 
 ## Scope guard
 

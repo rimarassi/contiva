@@ -19,4 +19,6 @@ from django.urls import path
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    # As rotas de users, profiles, accounts, categories e transactions
+    # entram via include() nas sprints seguintes.
 ]

@@ -58,24 +58,22 @@ Definidas em `core/settings.py`:
 | `DEBUG` | `True` |
 | `ALLOWED_HOSTS` | `[]` |
 | `DATABASES` | SQLite em `BASE_DIR / 'db.sqlite3'` |
-| `INSTALLED_APPS` | Apps padrão do Django + `accounts`, `categories`, `profiles`, `transactions`, `users` |
-| `TEMPLATES['DIRS']` | `[]` |
+| `INSTALLED_APPS` | Apps padrão do Django + `accounts.apps.AccountsConfig`, `categories.apps.CategoriesConfig`, `profiles.apps.ProfilesConfig`, `transactions.apps.TransactionsConfig`, `users.apps.UsersConfig` |
+| `TEMPLATES['DIRS']` | `[BASE_DIR / 'templates']` |
 | `TEMPLATES['APP_DIRS']` | `True` |
-| `LANGUAGE_CODE` | `'en-us'` |
-| `TIME_ZONE` | `'UTC'` |
+| `LANGUAGE_CODE` | `'pt-br'` |
+| `TIME_ZONE` | `'America/Sao_Paulo'` |
 | `USE_I18N` / `USE_TZ` | `True` / `True` |
 | `STATIC_URL` | `'static/'` |
 | E-mail | Backend de console (`MAILERS`) |
 
 ## Pendências de configuração
 
-O PRD define como alvo, e ainda não está aplicado:
+Ainda não aplicado; entra nas próximas sprints:
 
-- `LANGUAGE_CODE = 'pt-br'`.
-- `TIME_ZONE = 'America/Sao_Paulo'`.
-- `TEMPLATES['DIRS'] = [BASE_DIR / 'templates']` e criação da pasta `templates/`.
-- `AUTH_USER_MODEL` para o usuário customizado com login por email.
-- `LOGIN_URL`, `LOGIN_REDIRECT_URL` e `LOGOUT_REDIRECT_URL`.
-- Registro das apps pelo caminho da classe de configuração (ex.: `users.apps.UsersConfig`).
+- `AUTH_USER_MODEL` para o usuário customizado com login por email (Sprint 2).
+- `LOGIN_URL`, `LOGIN_REDIRECT_URL` e `LOGOUT_REDIRECT_URL` (Sprint 2).
+
+> A pasta `templates/` já existe vazia na raiz; o `base.html` e os componentes entram na Sprint 3.
 
 > `DEBUG = True` e a `SECRET_KEY` atual são apenas para desenvolvimento. Não use esses valores em produção.

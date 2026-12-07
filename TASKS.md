@@ -4,7 +4,7 @@
 
 ---
 
-### Sprint 1 — Setup do projeto
+### [x] Sprint 1 — Setup do projeto
 
 **Objetivo:** projeto Django rodando, com apps criadas e configurações base.
 
@@ -22,21 +22,21 @@
   - [x] 1.2.3 Criar `accounts`.
   - [x] 1.2.4 Criar `categories`.
   - [x] 1.2.5 Criar `transactions`.
-  - [ ] 1.2.6 Manter o `tests.py` de cada app conforme a estrutura inicial, sem escrever testes por enquanto.
-  - [ ] 1.2.7 Conferir se a estrutura de diretórios bate com a arquitetura inicial do projeto.
+  - [x] 1.2.6 Manter o `tests.py` de cada app conforme a estrutura inicial, sem escrever testes por enquanto.
+  - [x] 1.2.7 Conferir se a estrutura de diretórios bate com a arquitetura inicial do projeto.
 
-- [ ] **1.3 Configurar `core/settings.py`**
+- [x] **1.3 Configurar `core/settings.py`**
   - [x] 1.3.1 Registrar as 5 apps em `INSTALLED_APPS` usando o caminho da classe de config (ex.: `'users.apps.UsersConfig'`).
-  - [ ] 1.3.2 Definir `LANGUAGE_CODE = 'pt-br'`.
-  - [ ] 1.3.3 Definir `TIME_ZONE = 'America/Sao_Paulo'`.
-  - [ ] 1.3.4 Confirmar `DATABASES` com SQLite padrão.
-  - [ ] 1.3.5 Configurar `TEMPLATES['DIRS']` para `BASE_DIR / 'templates'`.
-  - [ ] 1.3.6 Criar a pasta `templates/` na raiz do projeto.
-  - [ ] 1.3.7 Revisar o arquivo inteiro para usar aspas simples e PEP 8.
+  - [x] 1.3.2 Definir `LANGUAGE_CODE = 'pt-br'`.
+  - [x] 1.3.3 Definir `TIME_ZONE = 'America/Sao_Paulo'`.
+  - [x] 1.3.4 Confirmar `DATABASES` com SQLite padrão.
+  - [x] 1.3.5 Configurar `TEMPLATES['DIRS']` para `BASE_DIR / 'templates'`.
+  - [x] 1.3.6 Criar a pasta `templates/` na raiz do projeto.
+  - [x] 1.3.7 Revisar o arquivo inteiro para usar aspas simples e PEP 8.
 
-- [ ] **1.4 Configurar URLs raiz**
-  - [ ] 1.4.1 Em `core/urls.py`, manter `admin/` e preparar os `include` das apps (adicionados nas sprints seguintes).
-  - [ ] 1.4.2 Revisar aspas simples e PEP 8.
+- [x] **1.4 Configurar URLs raiz**
+  - [x] 1.4.1 Em `core/urls.py`, manter `admin/` e preparar os `include` das apps (adicionados nas sprints seguintes).
+  - [x] 1.4.2 Revisar aspas simples e PEP 8.
 
 ---
 

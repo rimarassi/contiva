@@ -6,7 +6,7 @@ O desenvolvimento é dividido em sprints definidas no [PRD](../PRD.md). Cada tar
 
 | Sprint | Objetivo | Estado |
 |--------|----------|--------|
-| 1 — Setup do projeto | Django rodando, apps criadas e configurações base. | Em andamento |
+| 1 — Setup do projeto | Django rodando, apps criadas e configurações base. | Concluída |
 | 2 — Usuários e autenticação | Cadastro, login e logout com email. | Não iniciada |
 | 3 — Design system e layout base | Base visual única para todas as telas. | Não iniciada |
 | 4 — Site público e dashboard | Página pública e dashboard acessível após login. | Não iniciada |
@@ -20,28 +20,23 @@ O desenvolvimento é dividido em sprints definidas no [PRD](../PRD.md). Cada tar
 
 ## Estado da Sprint 1
 
-Concluído:
+Sprint concluída:
 
 - Pasta do projeto e ambiente virtual (`venv`).
 - Django instalado e `requirements.txt` gerado.
 - Projeto criado com `django-admin startproject core .`, mantendo `manage.py` na raiz.
 - `.gitignore` criado.
-- Apps `users`, `profiles`, `accounts`, `categories` e `transactions` criadas.
-- Apps registradas em `INSTALLED_APPS`.
-- `tests.py` de cada app mantido sem testes escritos.
-
-Pendente:
-
-- Ajustar `LANGUAGE_CODE` para `pt-br` e `TIME_ZONE` para `America/Sao_Paulo`.
-- Configurar `TEMPLATES['DIRS']` e criar a pasta `templates/`.
-- Registrar as apps pelo caminho da classe de configuração.
-- Preparar os `include` das URLs das apps em `core/urls.py`.
-- Revisar `core/settings.py` e `core/urls.py` quanto a aspas simples e PEP 8.
+- Apps `users`, `profiles`, `accounts`, `categories` e `transactions` criadas, com `tests.py` intacto.
+- Apps registradas em `INSTALLED_APPS` pelo caminho da classe de configuração.
+- `LANGUAGE_CODE = 'pt-br'` e `TIME_ZONE = 'America/Sao_Paulo'`.
+- `TEMPLATES['DIRS'] = [BASE_DIR / 'templates']` e pasta `templates/` criada na raiz (vazia).
+- `core/urls.py` com `admin/` e comentário indicando os futuros `include()`.
+- `python manage.py check` sem problemas.
 
 ## Próximos passos
 
-1. Concluir as pendências da Sprint 1.
-2. Iniciar a Sprint 2 pelo model de usuário customizado, configurando `AUTH_USER_MODEL` antes de novas migrações.
+1. Iniciar a Sprint 2 pelo model de usuário customizado.
+2. Antes de definir `AUTH_USER_MODEL`, resolver o conflito com o `db.sqlite3`: o banco já tem a tabela `auth_user` do Django padrão, 18 migrações aplicadas e 1 usuário. Recriar o banco exige aprovação explícita.
 3. Seguir a ordem das sprints do PRD, sem antecipar funcionalidades.
 
 ## Critérios gerais de conclusão

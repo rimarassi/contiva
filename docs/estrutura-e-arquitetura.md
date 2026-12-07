@@ -6,6 +6,7 @@
 contiva/
 ├── accounts/          # app de contas bancárias
 │   └── migrations/
+├── agents/            # agentes de IA do time de desenvolvimento
 ├── categories/        # app de categorias
 │   └── migrations/
 ├── core/              # configurações e URLs raiz
@@ -13,18 +14,23 @@ contiva/
 │   ├── settings.py
 │   ├── urls.py
 │   └── wsgi.py
+├── docs/              # documentação e padrões do projeto
 ├── profiles/          # app de perfis
 │   └── migrations/
+├── templates/         # templates globais (vazio por enquanto)
 ├── transactions/      # app de transações
 │   └── migrations/
 ├── users/             # app de usuários
 │   └── migrations/
 ├── venv/              # ambiente virtual (não versionar)
 ├── .gitignore
+├── AGENTS.md
 ├── db.sqlite3         # banco SQLite (não versionar)
 ├── manage.py
+├── OPENCODE.md
 ├── PRD.md
-└── requirements.txt
+├── requirements.txt
+└── TASKS.md
 ```
 
 Cada app contém, por enquanto, apenas os arquivos gerados pelo Django: `__init__.py`, `admin.py`, `apps.py`, `models.py`, `tests.py`, `views.py` e `migrations/__init__.py`.
@@ -33,7 +39,7 @@ Ainda **não existem**:
 
 - Arquivos `urls.py`, `forms.py`, `signals.py` ou `mixins.py`.
 - Models, views, formulários ou testes implementados.
-- Pastas `templates/` e `static/`.
+- Arquivos dentro de `templates/` e a pasta `static/`.
 
 ## Responsabilidade das apps
 

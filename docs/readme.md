@@ -18,12 +18,12 @@
 
 ## Estado atual
 
-O projeto está no início da **Sprint 1 (setup)**:
+O projeto concluiu a **Sprint 1 (setup)**:
 
 - Ambiente virtual, Django e dependências instalados.
 - Projeto `core` criado e apps `users`, `profiles`, `accounts`, `categories` e `transactions` criadas.
-- Apps registradas em `INSTALLED_APPS`.
+- Apps registradas em `INSTALLED_APPS` pelo caminho da classe de configuração.
+- `LANGUAGE_CODE`, `TIME_ZONE` e `TEMPLATES['DIRS']` configurados; pasta `templates/` criada.
 - Ainda não há models, views, formulários, URLs de apps nem templates implementados.
-- Configurações de idioma, fuso horário e pasta de templates ainda não foram ajustadas.
 
 Consulte [Fluxo de desenvolvimento](fluxo-de-desenvolvimento.md) para o detalhamento.
