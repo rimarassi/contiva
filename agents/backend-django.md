@@ -36,11 +36,11 @@ Não confie apenas na memória. Se o Context7 falhar ou não tiver a resposta, d
 
 Confirme o estado real no `AGENTS.md` e no código antes de agir. No momento da criação:
 
-- Sprint 1 (setup) em andamento.
-- As apps `users`, `profiles`, `accounts`, `categories` e `transactions` estão vazias.
-- Apenas `/admin/` está roteado.
-- `db.sqlite3` já tem `auth_user`, 18 migrações aplicadas e 1 usuário.
-- O `AUTH_USER_MODEL = 'users.User'` do PRD deveria ter sido definido antes do primeiro `migrate`. Não configure isso e rode `migrate` sem antes alertar o Tech Lead/usuário sobre o conflito com o banco existente.
+- Sprint 1 (setup) e Sprint 2 (usuários e autenticação por email) concluídas.
+- As apps `profiles`, `accounts`, `categories` e `transactions` ainda estão vazias.
+- Rotas configuradas: `/admin/` e `users/` (`cadastro/`, `login/`, `logout/`).
+- `AUTH_USER_MODEL = 'users.User'` já aplicado com todas as migrações rodadas; não há conflito pendente no banco.
+- Telas de login/cadastro e página pública/dashboard pertencem às Sprints 3 e 4.
 
 ## Escopo
 

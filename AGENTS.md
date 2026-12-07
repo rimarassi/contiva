@@ -6,9 +6,11 @@ Stack: Python 3.14.5, Django 6.1.4, virtualenv in `venv/`. Windows/PowerShell en
 
 ## Current state
 
-- Sprint 1 (setup) complete; Sprint 2 (custom user/auth) not started. The apps `users`, `profiles`, `accounts`, `categories`, and `transactions` are still empty Django skeletons: no models, views, forms, app URLs, or screen templates.
-- The only configured route is `/admin/`.
-- `core/settings.py` is already localized: `LANGUAGE_CODE='pt-br'`, `TIME_ZONE='America/Sao_Paulo'`, `TEMPLATES['DIRS'] = [BASE_DIR / 'templates']`, apps registered by AppConfig path.
+- Sprint 1 (setup) and Sprint 2 (custom user/auth) complete. `users` has the custom `User` (email as `USERNAME_FIELD`), `UserManager`, custom admin, `SignUpForm`, `EmailAuthenticationForm`, `SignUpView`, `CustomLoginView`, native `LogoutView` and `users/urls.py`.
+- Routes: `/admin/` and `users/` (`cadastro/`, `login/`, `logout/`). Dashboard (`/dashboard/`) and public page (`/`) arrive in Sprint 4.
+- Login/signup are backend-only so far: `templates/users/login.html` and `signup.html` are Sprint 3 work, so GET on those pages raises `TemplateDoesNotExist` until then. Successful POSTs already redirect correctly.
+- `core/settings.py` is localized (`pt-br`, `America/Sao_Paulo`, root `templates/` dir, apps via AppConfig) and defines `AUTH_USER_MODEL = 'users.User'`, `LOGIN_URL = 'users:login'`, `LOGIN_REDIRECT_URL = '/dashboard/'`, `LOGOUT_REDIRECT_URL = '/'`.
+- Apps `profiles`, `accounts`, `categories`, and `transactions` are still empty skeletons: no models, views, forms, app URLs, or templates.
 - The root `templates/` folder exists but is empty.
 - No CI, lint, formatter, Docker, or written tests. `tests.py` files are placeholders.
 - Do not assume a feature exists because `PRD.md` describes it.
@@ -29,12 +31,12 @@ If activation is blocked, use `.\venv\Scripts\python.exe manage.py <command>` di
 
 `requirements.txt` is UTF-16 LE with BOM; some file readers misdetect it as binary. `Get-Content requirements.txt` works. It contains only Django and its transitive dependencies; do not add packages without need.
 
-## Database / custom user gotcha
+## Database / custom user
 
-- `db.sqlite3` already has Django's default `auth_user` table, 18 applied migrations, and 1 existing user.
-- `PRD.md` requires `AUTH_USER_MODEL = 'users.User'` **before the first migrate**. That point has passed.
-- Do not set `AUTH_USER_MODEL` and run `migrate` blindly. Flag the conflict and get explicit approval before recreating the dev database (which deletes the existing user) or planning a migration path.
-- After model changes: `makemigrations`, then `migrate`. Never delete `db.sqlite3` without approval.
+- `db.sqlite3` was rebuilt on 2026-12-07 during Sprint 2: it had no tables and zero applied migrations, so `AUTH_USER_MODEL = 'users.User'` was set before the first `migrate` with no conflict.
+- All migrations are applied, including `users.0001_initial`. The dev database holds one superuser, `admin@contiva.com` (password set during Sprint 2 setup).
+- Do not delete `db.sqlite3` without approval.
+- After model changes: `makemigrations`, then `migrate`. Never edit an applied migration.
 
 ## Architecture
 

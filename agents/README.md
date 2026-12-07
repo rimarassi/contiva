@@ -32,7 +32,7 @@ Os IDs dos agentes passam a ser `tech-lead`, `backend-django`, `frontend-django-
 - **Interface:** textos em português brasileiro e o design system de `docs/design-system.md`.
 - **Context7:** agentes de implementação técnica devem consultar o MCP Context7 antes de escrever código que use APIs de Django ou Tailwind.
 - **Playwright:** o QA deve validar a interface no navegador real usando o MCP Playwright.
-- **Banco:** `db.sqlite3` já tem `auth_user`, 18 migrações aplicadas e 1 usuário. Não aplicar `AUTH_USER_MODEL` sem aprovação explícita.
+- **Banco:** `db.sqlite3` tem o usuário customizado (`users.User`) com `AUTH_USER_MODEL` já configurado e todas as migrações aplicadas. Nunca delete o banco nem edite migração aplicada sem aprovação explícita.
 
 ## Fora do time
 

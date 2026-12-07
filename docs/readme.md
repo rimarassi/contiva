@@ -18,12 +18,13 @@
 
 ## Estado atual
 
-O projeto concluiu a **Sprint 1 (setup)**:
+O projeto concluiu as **Sprints 1 (setup)** e **2 (usuários e autenticação por email)**:
 
-- Ambiente virtual, Django e dependências instalados.
-- Projeto `core` criado e apps `users`, `profiles`, `accounts`, `categories` e `transactions` criadas.
-- Apps registradas em `INSTALLED_APPS` pelo caminho da classe de configuração.
-- `LANGUAGE_CODE`, `TIME_ZONE` e `TEMPLATES['DIRS']` configurados; pasta `templates/` criada.
-- Ainda não há models, views, formulários, URLs de apps nem templates implementados.
+- Ambiente virtual, Django e dependências instalados; projeto `core` e apps `users`, `profiles`, `accounts`, `categories` e `transactions` criadas.
+- Usuário customizado em `users` com email único como `USERNAME_FIELD`, sem username, e manager próprio para `create_user`/`create_superuser`.
+- Login, cadastro e logout implementados com Class Based Views; admin de usuários customizado.
+- `AUTH_USER_MODEL`, `LOGIN_URL`, `LOGIN_REDIRECT_URL` e `LOGOUT_REDIRECT_URL` definidos.
+- As telas de login/cadastro e a página pública/dashboard pertencem às Sprints 3 e 4; até lá as rotas internas redirecionam para `/dashboard/`, que ainda não existe.
+- As demais apps ainda não têm models, views, formulários, URLs nem templates.
 
 Consulte [Fluxo de desenvolvimento](fluxo-de-desenvolvimento.md) para o detalhamento.

@@ -40,40 +40,40 @@
 
 ---
 
-### Sprint 2 — Usuários e autenticação por email
+### [x] Sprint 2 — Usuários e autenticação por email
 
 **Objetivo:** cadastro, login e logout funcionando com email.
 
-- [ ] **2.1 Model de usuário customizado**
-  - [ ] 2.1.1 Em `users/models.py`, criar `UserManager` herdando de `BaseUserManager` com `create_user` e `create_superuser` usando email.
-  - [ ] 2.1.2 Criar `User` herdando de `AbstractUser` com `username = None`.
-  - [ ] 2.1.3 Adicionar `email = models.EmailField(unique=True)`.
-  - [ ] 2.1.4 Adicionar `created_at` (`auto_now_add=True`) e `updated_at` (`auto_now=True`).
-  - [ ] 2.1.5 Definir `USERNAME_FIELD = 'email'` e `REQUIRED_FIELDS = []`.
-  - [ ] 2.1.6 Definir `objects = UserManager()`.
-  - [ ] 2.1.7 Implementar `__str__` retornando o email.
-  - [ ] 2.1.8 Em `settings.py`, definir `AUTH_USER_MODEL = 'users.User'`.
-  - [ ] 2.1.9 Gerar a migração (`makemigrations users`) **antes** do primeiro `migrate`.
-  - [ ] 2.1.10 Rodar `migrate`.
+- [x] **2.1 Model de usuário customizado**
+  - [x] 2.1.1 Em `users/models.py`, criar `UserManager` herdando de `BaseUserManager` com `create_user` e `create_superuser` usando email.
+  - [x] 2.1.2 Criar `User` herdando de `AbstractUser` com `username = None`.
+  - [x] 2.1.3 Adicionar `email = models.EmailField(unique=True)`.
+  - [x] 2.1.4 Adicionar `created_at` (`auto_now_add=True`) e `updated_at` (`auto_now=True`).
+  - [x] 2.1.5 Definir `USERNAME_FIELD = 'email'` e `REQUIRED_FIELDS = []`.
+  - [x] 2.1.6 Definir `objects = UserManager()`.
+  - [x] 2.1.7 Implementar `__str__` retornando o email.
+  - [x] 2.1.8 Em `settings.py`, definir `AUTH_USER_MODEL = 'users.User'`.
+  - [x] 2.1.9 Gerar a migração (`makemigrations users`) **antes** do primeiro `migrate`.
+  - [x] 2.1.10 Rodar `migrate`.
 
-- [ ] **2.2 Admin de usuários**
-  - [ ] 2.2.1 Em `users/admin.py`, registrar `User` com `UserAdmin` customizado (ordenação e busca por email, `fieldsets` sem username).
-  - [ ] 2.2.2 Criar superusuário com `createsuperuser` e confirmar acesso ao admin.
+- [x] **2.2 Admin de usuários**
+  - [x] 2.2.1 Em `users/admin.py`, registrar `User` com `UserAdmin` customizado (ordenação e busca por email, `fieldsets` sem username).
+  - [x] 2.2.2 Criar superusuário com `createsuperuser` e confirmar acesso ao admin.
 
-- [ ] **2.3 Formulários de usuário**
-  - [ ] 2.3.1 Em `users/forms.py`, criar `SignUpForm` herdando de `UserCreationForm` com campos `email`, `password1`, `password2`.
-  - [ ] 2.3.2 Criar `EmailAuthenticationForm` herdando de `AuthenticationForm`, com o campo de login rotulado como **Email**.
-  - [ ] 2.3.3 Traduzir labels e mensagens de erro para português.
+- [x] **2.3 Formulários de usuário**
+  - [x] 2.3.1 Em `users/forms.py`, criar `SignUpForm` herdando de `UserCreationForm` com campos `email`, `password1`, `password2`.
+  - [x] 2.3.2 Criar `EmailAuthenticationForm` herdando de `AuthenticationForm`, com o campo de login rotulado como **Email**.
+  - [x] 2.3.3 Traduzir labels e mensagens de erro para português.
 
-- [ ] **2.4 Views de autenticação**
-  - [ ] 2.4.1 Criar `SignUpView` (`CreateView`) que autentica o usuário após o cadastro e redireciona ao dashboard.
-  - [ ] 2.4.2 Criar `CustomLoginView` (`LoginView`) usando `EmailAuthenticationForm`, com `redirect_authenticated_user = True`.
-  - [ ] 2.4.3 Usar `LogoutView` nativo, com redirecionamento à página pública.
-  - [ ] 2.4.4 Em `settings.py`, definir `LOGIN_URL`, `LOGIN_REDIRECT_URL` (dashboard) e `LOGOUT_REDIRECT_URL` (página pública).
+- [x] **2.4 Views de autenticação**
+  - [x] 2.4.1 Criar `SignUpView` (`CreateView`) que autentica o usuário após o cadastro e redireciona ao dashboard.
+  - [x] 2.4.2 Criar `CustomLoginView` (`LoginView`) usando `EmailAuthenticationForm`, com `redirect_authenticated_user = True`.
+  - [x] 2.4.3 Usar `LogoutView` nativo, com redirecionamento à página pública.
+  - [x] 2.4.4 Em `settings.py`, definir `LOGIN_URL`, `LOGIN_REDIRECT_URL` (dashboard) e `LOGOUT_REDIRECT_URL` (página pública).
 
-- [ ] **2.5 URLs de usuários**
-  - [ ] 2.5.1 Criar `users/urls.py` com rotas `cadastro/`, `login/` e `logout/`.
-  - [ ] 2.5.2 Incluir `users.urls` em `core/urls.py`.
+- [x] **2.5 URLs de usuários**
+  - [x] 2.5.1 Criar `users/urls.py` com rotas `cadastro/`, `login/` e `logout/`.
+  - [x] 2.5.2 Incluir `users.urls` em `core/urls.py`.
 
 ---
 

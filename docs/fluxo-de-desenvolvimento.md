@@ -7,7 +7,7 @@ O desenvolvimento é dividido em sprints definidas no [PRD](../PRD.md). Cada tar
 | Sprint | Objetivo | Estado |
 |--------|----------|--------|
 | 1 — Setup do projeto | Django rodando, apps criadas e configurações base. | Concluída |
-| 2 — Usuários e autenticação | Cadastro, login e logout com email. | Não iniciada |
+| 2 — Usuários e autenticação | Cadastro, login e logout com email. | Concluída |
 | 3 — Design system e layout base | Base visual única para todas as telas. | Não iniciada |
 | 4 — Site público e dashboard | Página pública e dashboard acessível após login. | Não iniciada |
 | 5 — Perfis | Perfil criado automaticamente e editável. | Não iniciada |
@@ -33,10 +33,22 @@ Sprint concluída:
 - `core/urls.py` com `admin/` e comentário indicando os futuros `include()`.
 - `python manage.py check` sem problemas.
 
+## Estado da Sprint 2
+
+Sprint concluída:
+
+- `User` customizado herdando de `AbstractUser`, sem `username`, com `email` único, `created_at`/`updated_at` e `UserManager` próprio.
+- `AUTH_USER_MODEL = 'users.User'` definido antes do primeiro `migrate`; `users.0001_initial` criada e aplicada.
+- Admin de usuários com busca e ordenação por email, sem campo username.
+- `SignUpForm`, `EmailAuthenticationForm`, `SignUpView`, `CustomLoginView` e `LogoutView` nativo.
+- `users/urls.py` com `cadastro/`, `login/` e `logout/`, incluído em `core/urls.py`.
+- `LOGIN_URL`, `LOGIN_REDIRECT_URL` e `LOGOUT_REDIRECT_URL` configurados; dashboard e página pública chegam na Sprint 4.
+- Telas de login/cadastro ficam para a Sprint 3; até lá o GET dessas rotas não renderiza.
+
 ## Próximos passos
 
-1. Iniciar a Sprint 2 pelo model de usuário customizado.
-2. Antes de definir `AUTH_USER_MODEL`, resolver o conflito com o `db.sqlite3`: o banco já tem a tabela `auth_user` do Django padrão, 18 migrações aplicadas e 1 usuário. Recriar o banco exige aprovação explícita.
+1. Iniciar a Sprint 3 pelo `base.html` e pelos componentes compartilhados.
+2. Criar `templates/users/login.html` e `signup.html` integrados a `SignUpView` e `CustomLoginView`.
 3. Seguir a ordem das sprints do PRD, sem antecipar funcionalidades.
 
 ## Critérios gerais de conclusão
