@@ -24,6 +24,9 @@ class SignUpForm(StyledFormMixin, UserCreationForm):
         model = User
         fields = ('email',)
         labels = {'email': 'Email'}
+        widgets = {
+            'email': forms.EmailInput(attrs={'autocomplete': 'email'}),
+        }
         error_messages = {
             'email': {'unique': 'Já existe um usuário com este email.'},
         }

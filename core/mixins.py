@@ -59,11 +59,16 @@ class StyledFormMixin:
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        for field in self.fields.values():
-            classes = self.get_widget_classes(field.widget)
+        for name, field in self.fields.items():
+            widget = field.widget
+            auto_id = self[name].auto_id
+            if field.help_text and auto_id:
+                widget.attrs.setdefault(
+                    'aria-describedby', f'{auto_id}_helptext'
+                )
+            classes = self.get_widget_classes(widget)
             if not classes:
                 continue
-            widget = field.widget
             existing = widget.attrs.get('class', '')
             widget.attrs['class'] = merge_class_names(existing, classes)
 
@@ -73,3 +78,14 @@ class StyledFormMixin:
             if isinstance(widget, widget_types):
                 return classes
         return ''
+
+
+class UserOwnedMixin:
+    """Restrict objects to the logged user and set the owner on creation."""
+
+    def get_queryset(self):
+        return super().get_queryset().filter(user=self.request.user)
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        return super().form_valid(form)

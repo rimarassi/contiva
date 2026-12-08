@@ -112,29 +112,29 @@
 
 ---
 
-### Sprint 4 — Site público e dashboard inicial
+### [x] Sprint 4 — Site público e dashboard inicial
 
 **Objetivo:** página de apresentação pública e dashboard acessível após o login.
 
-- [ ] **4.1 Mixin de acesso**
-  - [ ] 4.1.1 Em `core/mixins.py`, criar `UserOwnedMixin` que filtra `get_queryset()` por `request.user` e atribui `form.instance.user` no `form_valid`.
-  - [ ] 4.1.2 Usar `LoginRequiredMixin` nativo nas views internas.
+- [x] **4.1 Mixin de acesso**
+  - [x] 4.1.1 Em `core/mixins.py`, criar `UserOwnedMixin` que filtra `get_queryset()` por `request.user` e atribui `form.instance.user` no `form_valid`.
+  - [x] 4.1.2 Usar `LoginRequiredMixin` nativo nas views internas.
 
-- [ ] **4.2 Página pública**
-  - [ ] 4.2.1 Criar `HomeView` (`TemplateView`) em `core/views.py` que redireciona usuários autenticados ao dashboard.
-  - [ ] 4.2.2 Criar `templates/core/home.html` estendendo `base.html`.
-  - [ ] 4.2.3 Seção hero com título em gradiente, texto de apresentação e botões **Cadastre-se** e **Entrar**.
-  - [ ] 4.2.4 Seção de benefícios com 3 cartões (contas, categorias, transações), em grid responsivo.
-  - [ ] 4.2.5 Seção final com chamada para ação **Cadastre-se**.
-  - [ ] 4.2.6 Rodapé simples com o nome do produto.
-  - [ ] 4.2.7 Configurar a rota `/` em `core/urls.py`.
+- [x] **4.2 Página pública**
+  - [x] 4.2.1 Criar `HomeView` (`TemplateView`) em `core/views.py` que redireciona usuários autenticados ao dashboard.
+  - [x] 4.2.2 Criar `templates/core/home.html` estendendo `base.html`.
+  - [x] 4.2.3 Seção hero com título em gradiente, texto de apresentação e botões **Cadastre-se** e **Entrar**.
+  - [x] 4.2.4 Seção de benefícios com 3 cartões (contas, categorias, transações), em grid responsivo.
+  - [x] 4.2.5 Seção final com chamada para ação **Cadastre-se**.
+  - [x] 4.2.6 Rodapé simples com o nome do produto.
+  - [x] 4.2.7 Configurar a rota `/` em `core/urls.py`.
 
-- [ ] **4.3 Dashboard (estrutura)**
-  - [ ] 4.3.1 Criar `DashboardView` (`LoginRequiredMixin` + `TemplateView`) em `core/views.py`.
-  - [ ] 4.3.2 Criar `templates/core/dashboard.html` com `page_header` e grid de cartões.
-  - [ ] 4.3.3 Configurar a rota `/dashboard/`.
-  - [ ] 4.3.4 Exibir temporariamente cartões com valores zerados.
-  - [ ] 4.3.5 Testar o fluxo completo: visitante → cadastro → dashboard → sair → login → dashboard.
+- [x] **4.3 Dashboard (estrutura)**
+  - [x] 4.3.1 Criar `DashboardView` (`LoginRequiredMixin` + `TemplateView`) em `core/views.py`.
+  - [x] 4.3.2 Criar `templates/core/dashboard.html` com `page_header` e grid de cartões.
+  - [x] 4.3.3 Configurar a rota `/dashboard/`.
+  - [x] 4.3.4 Exibir temporariamente cartões com valores zerados.
+  - [x] 4.3.5 Testar o fluxo completo: visitante → cadastro → dashboard → sair → login → dashboard.
 
 ---
 
