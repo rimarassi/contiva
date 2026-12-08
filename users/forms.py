@@ -2,10 +2,11 @@ from django import forms
 from django.contrib.auth import password_validation
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 
+from core.mixins import StyledFormMixin
 from users.models import User
 
 
-class SignUpForm(UserCreationForm):
+class SignUpForm(StyledFormMixin, UserCreationForm):
     password1 = forms.CharField(
         label='Senha',
         strip=False,
@@ -28,7 +29,7 @@ class SignUpForm(UserCreationForm):
         }
 
 
-class EmailAuthenticationForm(AuthenticationForm):
+class EmailAuthenticationForm(StyledFormMixin, AuthenticationForm):
     username = forms.EmailField(
         label='Email',
         widget=forms.EmailInput(attrs={'autofocus': True, 'autocomplete': 'email'}),

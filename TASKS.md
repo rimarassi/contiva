@@ -77,38 +77,38 @@
 
 ---
 
-### Sprint 3 — Design system e layout base
+### [x] Sprint 3 — Design system e layout base
 
 **Objetivo:** base visual única para todas as telas.
 
-- [ ] **3.1 Template base**
-  - [ ] 3.1.1 Criar `templates/base.html` com `lang='pt-br'`, meta viewport e `{% block title %}`.
-  - [ ] 3.1.2 Adicionar o script do Tailwind via CDN.
-  - [ ] 3.1.3 Adicionar a fonte Inter (Google Fonts) e configurar `font-sans`.
-  - [ ] 3.1.4 Aplicar o gradiente de fundo e as classes do `<body>` conforme o design system.
-  - [ ] 3.1.5 Incluir `{% block content %}` dentro de `<main>` com o container padrão.
+- [x] **3.1 Template base**
+  - [x] 3.1.1 Criar `templates/base.html` com `lang='pt-br'`, meta viewport e `{% block title %}`.
+  - [x] 3.1.2 Adicionar o script do Tailwind via CDN.
+  - [x] 3.1.3 Adicionar a fonte Inter (Google Fonts) e configurar `font-sans`.
+  - [x] 3.1.4 Aplicar o gradiente de fundo e as classes do `<body>` conforme o design system.
+  - [x] 3.1.5 Incluir `{% block content %}` dentro de `<main>` com o container padrão.
 
-- [ ] **3.2 Componentes compartilhados**
-  - [ ] 3.2.1 Criar `templates/components/navbar.html` (logo, links, botão Sair) para usuário autenticado.
-  - [ ] 3.2.2 Criar a variação da navbar para visitante (links **Entrar** e **Cadastre-se**).
-  - [ ] 3.2.3 Implementar o menu mobile com alternância da classe `hidden`.
-  - [ ] 3.2.4 Marcar o link ativo conforme a rota atual (`request.resolver_match`).
-  - [ ] 3.2.5 Criar `templates/components/messages.html` com os estilos de sucesso, erro e alerta.
-  - [ ] 3.2.6 Criar `templates/components/form_field.html` (label, input, texto de ajuda e erros).
-  - [ ] 3.2.7 Criar `templates/components/page_header.html` (título, subtítulo e botão de ação opcional).
-  - [ ] 3.2.8 Criar `templates/components/empty_state.html`.
-  - [ ] 3.2.9 Criar `templates/components/pagination.html`.
-  - [ ] 3.2.10 Criar `templates/components/confirm_delete.html`.
+- [x] **3.2 Componentes compartilhados**
+  - [x] 3.2.1 Criar `templates/components/navbar.html` (logo, links, botão Sair) para usuário autenticado.
+  - [x] 3.2.2 Criar a variação da navbar para visitante (links **Entrar** e **Cadastre-se**).
+  - [x] 3.2.3 Implementar o menu mobile com alternância da classe `hidden`.
+  - [x] 3.2.4 Marcar o link ativo conforme a rota atual (`request.resolver_match`).
+  - [x] 3.2.5 Criar `templates/components/messages.html` com os estilos de sucesso, erro e alerta.
+  - [x] 3.2.6 Criar `templates/components/form_field.html` (label, input, texto de ajuda e erros).
+  - [x] 3.2.7 Criar `templates/components/page_header.html` (título, subtítulo e botão de ação opcional).
+  - [x] 3.2.8 Criar `templates/components/empty_state.html`.
+  - [x] 3.2.9 Criar `templates/components/pagination.html`.
+  - [x] 3.2.10 Criar `templates/components/confirm_delete.html`.
 
-- [ ] **3.3 Estilo padrão de formulários**
-  - [ ] 3.3.1 Em `core/mixins.py`, criar `StyledFormMixin` que injeta as classes Tailwind em todos os widgets no `__init__`.
-  - [ ] 3.3.2 Aplicar o mixin em `SignUpForm` e `EmailAuthenticationForm`.
+- [x] **3.3 Estilo padrão de formulários**
+  - [x] 3.3.1 Em `core/mixins.py`, criar `StyledFormMixin` que injeta as classes Tailwind em todos os widgets no `__init__`.
+  - [x] 3.3.2 Aplicar o mixin em `SignUpForm` e `EmailAuthenticationForm`.
 
-- [ ] **3.4 Telas de login e cadastro**
-  - [ ] 3.4.1 Criar `templates/users/login.html` usando o cartão e os componentes padrão.
-  - [ ] 3.4.2 Criar `templates/users/signup.html`.
-  - [ ] 3.4.3 Adicionar links cruzados (“Já tem conta? Entrar” e “Não tem conta? Cadastre-se”).
-  - [ ] 3.4.4 Validar visualmente em mobile e desktop.
+- [x] **3.4 Telas de login e cadastro**
+  - [x] 3.4.1 Criar `templates/users/login.html` usando o cartão e os componentes padrão.
+  - [x] 3.4.2 Criar `templates/users/signup.html`.
+  - [x] 3.4.3 Adicionar links cruzados (“Já tem conta? Entrar” e “Não tem conta? Cadastre-se”).
+  - [x] 3.4.4 Validar visualmente em mobile e desktop.
 
 ---
 

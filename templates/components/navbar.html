@@ -1,0 +1,86 @@
+{% with app_name=request.resolver_match.app_name url_name=request.resolver_match.url_name %}
+<nav class="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center gap-8">
+      <a href="/" class="rounded bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-xl font-bold text-transparent focus:outline-none focus:ring-2 focus:ring-violet-400 focus:ring-offset-2 focus:ring-offset-slate-950">Contiva</a>
+
+      {% if user.is_authenticated %}
+        <div class="hidden items-center gap-6 md:flex">
+          {# TODO: trocar por {% url %} quando a rota existir #}
+          <a href="/dashboard/" class="inline-flex items-center border-b-2 rounded px-1 pb-1 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if url_name == 'dashboard' or request.path == '/dashboard/' %}border-violet-500 text-white{% else %}border-transparent text-slate-400 hover:text-slate-200{% endif %}"{% if url_name == 'dashboard' or request.path == '/dashboard/' %} aria-current="page"{% endif %}>Dashboard</a>
+          {# TODO: trocar por {% url %} quando a rota existir #}
+          <a href="/contas/" class="inline-flex items-center border-b-2 rounded px-1 pb-1 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'accounts' or request.path == '/contas/' %}border-violet-500 text-white{% else %}border-transparent text-slate-400 hover:text-slate-200{% endif %}"{% if app_name == 'accounts' or request.path == '/contas/' %} aria-current="page"{% endif %}>Contas</a>
+          {# TODO: trocar por {% url %} quando a rota existir #}
+          <a href="/categorias/" class="inline-flex items-center border-b-2 rounded px-1 pb-1 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'categories' or request.path == '/categorias/' %}border-violet-500 text-white{% else %}border-transparent text-slate-400 hover:text-slate-200{% endif %}"{% if app_name == 'categories' or request.path == '/categorias/' %} aria-current="page"{% endif %}>Categorias</a>
+          {# TODO: trocar por {% url %} quando a rota existir #}
+          <a href="/transacoes/" class="inline-flex items-center border-b-2 rounded px-1 pb-1 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'transactions' or request.path == '/transacoes/' %}border-violet-500 text-white{% else %}border-transparent text-slate-400 hover:text-slate-200{% endif %}"{% if app_name == 'transactions' or request.path == '/transacoes/' %} aria-current="page"{% endif %}>Transações</a>
+          {# TODO: trocar por {% url %} quando a rota existir #}
+          <a href="/perfil/" class="inline-flex items-center border-b-2 rounded px-1 pb-1 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'profiles' or request.path == '/perfil/' %}border-violet-500 text-white{% else %}border-transparent text-slate-400 hover:text-slate-200{% endif %}"{% if app_name == 'profiles' or request.path == '/perfil/' %} aria-current="page"{% endif %}>Perfil</a>
+        </div>
+      {% endif %}
+    </div>
+
+    {% if user.is_authenticated %}
+      <div class="hidden items-center md:flex">
+        <form method="post" action="{% url 'users:logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="inline-flex items-center justify-center rounded-lg border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500">Sair</button>
+        </form>
+      </div>
+    {% else %}
+      <div class="hidden items-center gap-4 md:flex">
+        <a href="{% url 'users:login' %}" class="rounded text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'users' and url_name == 'login' %}text-white{% else %}text-slate-400 hover:text-slate-200{% endif %}"{% if app_name == 'users' and url_name == 'login' %} aria-current="page"{% endif %}>Entrar</a>
+        <a href="{% url 'users:signup' %}" class="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-violet-600 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:from-violet-500 hover:to-indigo-400 focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'users' and url_name == 'signup' %}ring-2 ring-violet-400 ring-offset-2 ring-offset-slate-950{% endif %}"{% if app_name == 'users' and url_name == 'signup' %} aria-current="page"{% endif %}>Cadastre-se</a>
+      </div>
+    {% endif %}
+
+    <button id="mobile-menu-button" type="button" class="-mr-2 inline-flex items-center justify-center rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-400 md:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-slate-800 bg-slate-950/95 md:hidden">
+    <div class="space-y-1 px-4 py-4 sm:px-6">
+      {% if user.is_authenticated %}
+        {# TODO: trocar por {% url %} quando a rota existir #}
+        <a href="/dashboard/" class="flex items-center rounded-lg border-l-2 px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if url_name == 'dashboard' or request.path == '/dashboard/' %}border-violet-500 bg-slate-800/60 text-white{% else %}border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-200{% endif %}"{% if url_name == 'dashboard' or request.path == '/dashboard/' %} aria-current="page"{% endif %}>Dashboard</a>
+        {# TODO: trocar por {% url %} quando a rota existir #}
+        <a href="/contas/" class="flex items-center rounded-lg border-l-2 px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'accounts' or request.path == '/contas/' %}border-violet-500 bg-slate-800/60 text-white{% else %}border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-200{% endif %}"{% if app_name == 'accounts' or request.path == '/contas/' %} aria-current="page"{% endif %}>Contas</a>
+        {# TODO: trocar por {% url %} quando a rota existir #}
+        <a href="/categorias/" class="flex items-center rounded-lg border-l-2 px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'categories' or request.path == '/categorias/' %}border-violet-500 bg-slate-800/60 text-white{% else %}border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-200{% endif %}"{% if app_name == 'categories' or request.path == '/categorias/' %} aria-current="page"{% endif %}>Categorias</a>
+        {# TODO: trocar por {% url %} quando a rota existir #}
+        <a href="/transacoes/" class="flex items-center rounded-lg border-l-2 px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'transactions' or request.path == '/transacoes/' %}border-violet-500 bg-slate-800/60 text-white{% else %}border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-200{% endif %}"{% if app_name == 'transactions' or request.path == '/transacoes/' %} aria-current="page"{% endif %}>Transações</a>
+        {# TODO: trocar por {% url %} quando a rota existir #}
+        <a href="/perfil/" class="flex items-center rounded-lg border-l-2 px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'profiles' or request.path == '/perfil/' %}border-violet-500 bg-slate-800/60 text-white{% else %}border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-200{% endif %}"{% if app_name == 'profiles' or request.path == '/perfil/' %} aria-current="page"{% endif %}>Perfil</a>
+
+        <form method="post" action="{% url 'users:logout' %}" class="pt-2">
+          {% csrf_token %}
+          <button type="submit" class="inline-flex w-full items-center justify-center rounded-lg border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500">Sair</button>
+        </form>
+      {% else %}
+        <a href="{% url 'users:login' %}" class="flex items-center rounded-lg border-l-2 px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'users' and url_name == 'login' %}border-violet-500 bg-slate-800/60 text-white{% else %}border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-200{% endif %}"{% if app_name == 'users' and url_name == 'login' %} aria-current="page"{% endif %}>Entrar</a>
+        <a href="{% url 'users:signup' %}" class="mt-2 inline-flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-violet-600 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:from-violet-500 hover:to-indigo-400 focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'users' and url_name == 'signup' %}ring-2 ring-violet-400 ring-offset-2 ring-offset-slate-950{% endif %}"{% if app_name == 'users' and url_name == 'signup' %} aria-current="page"{% endif %}>Cadastre-se</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<script>
+  (function () {
+    var button = document.getElementById('mobile-menu-button');
+    var menu = document.getElementById('mobile-menu');
+    if (!button || !menu || button.dataset.bound === 'true') {
+      return;
+    }
+    button.dataset.bound = 'true';
+
+    button.addEventListener('click', function () {
+      var isOpen = !menu.classList.toggle('hidden');
+      button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      button.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+    });
+  })();
+</script>
+{% endwith %}

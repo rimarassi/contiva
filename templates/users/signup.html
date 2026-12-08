@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Criar conta | Contiva{% endblock %}
+
+{% block content %}
+  <div class="mx-auto w-full max-w-md py-6 sm:py-12">
+    <div class="rounded-2xl border border-slate-700 bg-slate-900/70 p-6 backdrop-blur sm:p-8">
+      <header class="mb-6 space-y-1">
+        <h1 class="text-3xl font-bold text-slate-100">Criar conta</h1>
+        <p class="text-sm text-slate-400">Comece a organizar suas finanças em poucos minutos.</p>
+      </header>
+
+      <form method="post" class="space-y-5">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <div role="alert" class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-rose-300">
+            {% for error in form.non_field_errors %}
+              <p class="text-sm">{{ error }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% include 'components/form_field.html' with field=form.email %}
+        {% include 'components/form_field.html' with field=form.password1 %}
+        {% include 'components/form_field.html' with field=form.password2 %}
+
+        <button type="submit" class="inline-flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-violet-600 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:from-violet-500 hover:to-indigo-400 focus:outline-none focus:ring-2 focus:ring-violet-400">
+          Criar conta
+        </button>
+      </form>
+
+      <p class="mt-6 text-center text-sm text-slate-400">
+        Já tem conta?
+        <a href="{% url 'users:login' %}" class="rounded font-medium text-cyan-400 transition hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-violet-400">Entrar</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,14 @@
+<div class="rounded-2xl border border-slate-700 bg-slate-900/70 p-10 text-center backdrop-blur">
+  <svg class="mx-auto h-12 w-12 text-slate-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 10.5v6m3-3H9m4.06-7.19-2.12-2.12a1.5 1.5 0 0 0-1.06-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" />
+  </svg>
+  <h2 class="mt-4 text-lg font-medium text-slate-100">{{ title }}</h2>
+  {% if description %}
+    <p class="mx-auto mt-2 max-w-md text-sm text-slate-400">{{ description }}</p>
+  {% endif %}
+  {% if action_url and action_label %}
+    <div class="mt-6">
+      <a href="{{ action_url }}" class="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-violet-600 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:from-violet-500 hover:to-indigo-400 focus:outline-none focus:ring-2 focus:ring-violet-400">{{ action_label }}</a>
+    </div>
+  {% endif %}
+</div>

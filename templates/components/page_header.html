@@ -1,0 +1,11 @@
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+  <div>
+    <h1 class="text-3xl font-bold text-slate-100">{{ title }}</h1>
+    {% if subtitle %}
+      <p class="mt-2 text-slate-400">{{ subtitle }}</p>
+    {% endif %}
+  </div>
+  {% if action_url and action_label %}
+    <a href="{{ action_url }}" class="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-violet-600 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:from-violet-500 hover:to-indigo-400 focus:outline-none focus:ring-2 focus:ring-violet-400">{{ action_label }}</a>
+  {% endif %}
+</div>
