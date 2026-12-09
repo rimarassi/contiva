@@ -6,12 +6,11 @@ Stack: Python 3.14.5, Django 6.1.4, virtualenv in `venv/`. Windows/PowerShell en
 
 ## Current state
 
-- Sprint 1 (setup) and Sprint 2 (custom user/auth) complete. `users` has the custom `User` (email as `USERNAME_FIELD`), `UserManager`, custom admin, `SignUpForm`, `EmailAuthenticationForm`, `SignUpView`, `CustomLoginView`, native `LogoutView` and `users/urls.py`.
-- Routes: `/admin/` and `users/` (`cadastro/`, `login/`, `logout/`). Dashboard (`/dashboard/`) and public page (`/`) arrive in Sprint 4.
-- Login/signup are backend-only so far: `templates/users/login.html` and `signup.html` are Sprint 3 work, so GET on those pages raises `TemplateDoesNotExist` until then. Successful POSTs already redirect correctly.
+- Sprints 1–5 complete. `users` has the custom `User` (email as `USERNAME_FIELD`), `UserManager`, custom admin, `SignUpForm`, `EmailAuthenticationForm`, `SignUpView`, `CustomLoginView`, native `LogoutView` and `users/urls.py`. `profiles` has `Profile` (OneToOne with `User`, `related_name='profile'`), created automatically by `post_save` signal, plus detail/update views, `ProfileForm` and `profiles/urls.py`.
+- Routes: `/admin/`, `users/` (`cadastro/`, `login/`, `logout/`), public home `/`, `/dashboard/`, and `perfil/` (`''` detail, `editar/` update).
 - `core/settings.py` is localized (`pt-br`, `America/Sao_Paulo`, root `templates/` dir, apps via AppConfig) and defines `AUTH_USER_MODEL = 'users.User'`, `LOGIN_URL = 'users:login'`, `LOGIN_REDIRECT_URL = '/dashboard/'`, `LOGOUT_REDIRECT_URL = '/'`.
-- Apps `profiles`, `accounts`, `categories`, and `transactions` are still empty skeletons: no models, views, forms, app URLs, or templates.
-- The root `templates/` folder exists but is empty.
+- Apps `accounts`, `categories`, and `transactions` are still empty skeletons: no models, views, forms, app URLs, or templates.
+- `templates/` holds `base.html`, `components/`, and the `users/`, `core/` and `profiles/` app templates.
 - No CI, lint, formatter, Docker, or written tests. `tests.py` files are placeholders.
 - Do not assume a feature exists because `PRD.md` describes it.
 

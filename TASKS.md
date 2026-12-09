@@ -138,28 +138,28 @@
 
 ---
 
-### Sprint 5 — Perfis
+### [x] Sprint 5 — Perfis
 
 **Objetivo:** perfil criado automaticamente e editável.
 
-- [ ] **5.1 Model**
-  - [ ] 5.1.1 Em `profiles/models.py`, criar `Profile` com `user` (`OneToOneField`, `related_name='profile'`), `full_name`, `phone`, `created_at`, `updated_at`.
-  - [ ] 5.1.2 Implementar `__str__`.
-  - [ ] 5.1.3 Gerar a migração e rodar `migrate`.
-  - [ ] 5.1.4 Registrar em `profiles/admin.py`.
+- [x] **5.1 Model**
+  - [x] 5.1.1 Em `profiles/models.py`, criar `Profile` com `user` (`OneToOneField`, `related_name='profile'`), `full_name`, `phone`, `created_at`, `updated_at`.
+  - [x] 5.1.2 Implementar `__str__`.
+  - [x] 5.1.3 Gerar a migração e rodar `migrate`.
+  - [x] 5.1.4 Registrar em `profiles/admin.py`.
 
-- [ ] **5.2 Signal**
-  - [ ] 5.2.1 Criar `profiles/signals.py` com `post_save` de `User` que cria o `Profile` quando `created=True`.
-  - [ ] 5.2.2 Importar os signals no método `ready()` de `profiles/apps.py`.
-  - [ ] 5.2.3 Criar usuários existentes sem perfil via shell, se houver (ex.: o superusuário).
+- [x] **5.2 Signal**
+  - [x] 5.2.1 Criar `profiles/signals.py` com `post_save` de `User` que cria o `Profile` quando `created=True`.
+  - [x] 5.2.2 Importar os signals no método `ready()` de `profiles/apps.py`.
+  - [x] 5.2.3 Criar usuários existentes sem perfil via shell, se houver (ex.: o superusuário).
 
-- [ ] **5.3 Telas**
-  - [ ] 5.3.1 Criar `ProfileDetailView` (`DetailView` com `get_object` retornando o perfil do usuário logado).
-  - [ ] 5.3.2 Criar `ProfileForm` com `StyledFormMixin` (campos `full_name` e `phone`).
-  - [ ] 5.3.3 Criar `ProfileUpdateView` (`UpdateView`) com mensagem de sucesso em português.
-  - [ ] 5.3.4 Criar `templates/profiles/profile_detail.html` e `profile_form.html`.
-  - [ ] 5.3.5 Criar `profiles/urls.py` e incluir em `core/urls.py`.
-  - [ ] 5.3.6 Adicionar o link **Perfil** na navbar.
+- [x] **5.3 Telas**
+  - [x] 5.3.1 Criar `ProfileDetailView` (`DetailView` com `get_object` retornando o perfil do usuário logado).
+  - [x] 5.3.2 Criar `ProfileForm` com `StyledFormMixin` (campos `full_name` e `phone`).
+  - [x] 5.3.3 Criar `ProfileUpdateView` (`UpdateView`) com mensagem de sucesso em português.
+  - [x] 5.3.4 Criar `templates/profiles/profile_detail.html` e `profile_form.html`.
+  - [x] 5.3.5 Criar `profiles/urls.py` e incluir em `core/urls.py`.
+  - [x] 5.3.6 Adicionar o link **Perfil** na navbar.
 
 ---
 
