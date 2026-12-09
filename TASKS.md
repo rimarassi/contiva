@@ -197,34 +197,34 @@
 
 ---
 
-### Sprint 7 — Categorias
+### [x] Sprint 7 — Categorias
 
 **Objetivo:** CRUD completo de categorias de entrada e saída.
 
-- [ ] **7.1 Model**
-  - [ ] 7.1.1 Em `categories/models.py`, criar `Category` com `user` (FK), `name`, `category_type` (choices: entrada, saída), `created_at`, `updated_at`.
-  - [ ] 7.1.2 Adicionar `UniqueConstraint` em (`user`, `name`, `category_type`).
-  - [ ] 7.1.3 Implementar `__str__` e `Meta.ordering = ['name']`.
-  - [ ] 7.1.4 Gerar a migração e rodar `migrate`.
-  - [ ] 7.1.5 Registrar em `categories/admin.py`.
+- [x] **7.1 Model**
+  - [x] 7.1.1 Em `categories/models.py`, criar `Category` com `user` (FK), `name`, `category_type` (choices: entrada, saída), `created_at`, `updated_at`.
+  - [x] 7.1.2 Adicionar `UniqueConstraint` em (`user`, `name`, `category_type`).
+  - [x] 7.1.3 Implementar `__str__` e `Meta.ordering = ['name']`.
+  - [x] 7.1.4 Gerar a migração e rodar `migrate`.
+  - [x] 7.1.5 Registrar em `categories/admin.py`.
 
-- [ ] **7.2 Formulário**
-  - [ ] 7.2.1 Criar `CategoryForm` com `StyledFormMixin` e campos `name` e `category_type`.
-  - [ ] 7.2.2 Tratar o erro de duplicidade com mensagem em português (usuário vem de `request.user`, então validar em `clean()` ou no `form_valid`).
+- [x] **7.2 Formulário**
+  - [x] 7.2.1 Criar `CategoryForm` com `StyledFormMixin` e campos `name` e `category_type`.
+  - [x] 7.2.2 Tratar o erro de duplicidade com mensagem em português (usuário vem de `request.user`, então validar em `clean()` ou no `form_valid`).
 
-- [ ] **7.3 Views**
-  - [ ] 7.3.1 Criar `CategoryListView` com `UserOwnedMixin`.
-  - [ ] 7.3.2 Criar `CategoryCreateView`.
-  - [ ] 7.3.3 Criar `CategoryUpdateView`.
-  - [ ] 7.3.4 Criar `CategoryDeleteView` capturando `ProtectedError`.
-  - [ ] 7.3.5 Criar `categories/urls.py` e incluir em `core/urls.py`.
+- [x] **7.3 Views**
+  - [x] 7.3.1 Criar `CategoryListView` com `UserOwnedMixin`.
+  - [x] 7.3.2 Criar `CategoryCreateView`.
+  - [x] 7.3.3 Criar `CategoryUpdateView`.
+  - [x] 7.3.4 Criar `CategoryDeleteView` capturando `ProtectedError`.
+  - [x] 7.3.5 Criar `categories/urls.py` e incluir em `core/urls.py`.
 
-- [ ] **7.4 Templates**
-  - [ ] 7.4.1 Criar `templates/categories/category_list.html` em tabela com badge de tipo (entrada/saída).
-  - [ ] 7.4.2 Criar `category_form.html`.
-  - [ ] 7.4.3 Criar `category_confirm_delete.html`.
-  - [ ] 7.4.4 Estado vazio com botão **Nova categoria**.
-  - [ ] 7.4.5 Adicionar o link **Categorias** na navbar.
+- [x] **7.4 Templates**
+  - [x] 7.4.1 Criar `templates/categories/category_list.html` em tabela com badge de tipo (entrada/saída).
+  - [x] 7.4.2 Criar `category_form.html`.
+  - [x] 7.4.3 Criar `category_confirm_delete.html`.
+  - [x] 7.4.4 Estado vazio com botão **Nova categoria**.
+  - [x] 7.4.5 Adicionar o link **Categorias** na navbar.
 
 ---
 
