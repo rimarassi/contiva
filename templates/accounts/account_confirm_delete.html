@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block title %}Excluir conta | Contiva{% endblock %}
+
+{% block content %}
+  {% url 'accounts:list' as cancel_url %}
+
+  {% include 'components/page_header.html' with title='Contas' subtitle='Gerencie suas contas e acompanhe o saldo de cada uma.' %}
+
+  {% include 'components/confirm_delete.html' with title='Excluir conta' message='Esta ação não pode ser desfeita. Contas com transações vinculadas não podem ser excluídas.' cancel_url=cancel_url confirm_label='Excluir conta' %}
+{% endblock %}

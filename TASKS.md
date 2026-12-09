@@ -163,37 +163,37 @@
 
 ---
 
-### Sprint 6 — Contas bancárias
+### [x] Sprint 6 — Contas bancárias
 
 **Objetivo:** CRUD completo de contas com saldo.
 
-- [ ] **6.1 Model**
-  - [ ] 6.1.1 Em `accounts/models.py`, criar `Account` com `user` (FK), `name`, `account_type` (choices: corrente, poupança, carteira, investimento), `bank_name` (opcional), `initial_balance` (`DecimalField`, 2 casas), `is_active`, `created_at`, `updated_at`.
-  - [ ] 6.1.2 Definir as choices de `account_type` com valores em inglês e rótulos em português.
-  - [ ] 6.1.3 Implementar a propriedade `current_balance` (saldo inicial + entradas − saídas, usando `Sum` do ORM; retornar o saldo inicial enquanto não houver transações).
-  - [ ] 6.1.4 Implementar `__str__` e `Meta.ordering = ['name']`.
-  - [ ] 6.1.5 Gerar a migração e rodar `migrate`.
-  - [ ] 6.1.6 Registrar em `accounts/admin.py`.
+- [x] **6.1 Model**
+  - [x] 6.1.1 Em `accounts/models.py`, criar `Account` com `user` (FK), `name`, `account_type` (choices: corrente, poupança, carteira, investimento), `bank_name` (opcional), `initial_balance` (`DecimalField`, 2 casas), `is_active`, `created_at`, `updated_at`.
+  - [x] 6.1.2 Definir as choices de `account_type` com valores em inglês e rótulos em português.
+  - [x] 6.1.3 Implementar a propriedade `current_balance` (saldo inicial + entradas − saídas, usando `Sum` do ORM; retornar o saldo inicial enquanto não houver transações).
+  - [x] 6.1.4 Implementar `__str__` e `Meta.ordering = ['name']`.
+  - [x] 6.1.5 Gerar a migração e rodar `migrate`.
+  - [x] 6.1.6 Registrar em `accounts/admin.py`.
 
-- [ ] **6.2 Formulário**
-  - [ ] 6.2.1 Criar `AccountForm` (`ModelForm`) com `StyledFormMixin` e campos `name`, `account_type`, `bank_name`, `initial_balance`, `is_active`.
-  - [ ] 6.2.2 Traduzir labels para português.
+- [x] **6.2 Formulário**
+  - [x] 6.2.1 Criar `AccountForm` (`ModelForm`) com `StyledFormMixin` e campos `name`, `account_type`, `bank_name`, `initial_balance`, `is_active`.
+  - [x] 6.2.2 Traduzir labels para português.
 
-- [ ] **6.3 Views**
-  - [ ] 6.3.1 Criar `AccountListView` (`ListView`) com `UserOwnedMixin`.
-  - [ ] 6.3.2 Criar `AccountCreateView` com mensagem de sucesso.
-  - [ ] 6.3.3 Criar `AccountUpdateView` com mensagem de sucesso.
-  - [ ] 6.3.4 Criar `AccountDeleteView` capturando `ProtectedError` e exibindo mensagem de erro em português.
-  - [ ] 6.3.5 Criar `accounts/urls.py` (`app_name = 'accounts'`) e incluir em `core/urls.py`.
+- [x] **6.3 Views**
+  - [x] 6.3.1 Criar `AccountListView` (`ListView`) com `UserOwnedMixin`.
+  - [x] 6.3.2 Criar `AccountCreateView` com mensagem de sucesso.
+  - [x] 6.3.3 Criar `AccountUpdateView` com mensagem de sucesso.
+  - [x] 6.3.4 Criar `AccountDeleteView` capturando `ProtectedError` e exibindo mensagem de erro em português.
+  - [x] 6.3.5 Criar `accounts/urls.py` (`app_name = 'accounts'`) e incluir em `core/urls.py`.
 
-- [ ] **6.4 Templates**
-  - [ ] 6.4.1 Criar `templates/accounts/account_list.html` com grid de cartões mostrando nome, tipo, banco e saldo.
-  - [ ] 6.4.2 Aplicar cor verde/vermelha ao saldo positivo/negativo.
-  - [ ] 6.4.3 Criar `templates/accounts/account_form.html` (usado em criar e editar).
-  - [ ] 6.4.4 Criar `templates/accounts/account_confirm_delete.html`.
-  - [ ] 6.4.5 Estado vazio com botão **Nova conta**.
-  - [ ] 6.4.6 Adicionar o link **Contas** na navbar.
-  - [ ] 6.4.7 Validar manualmente que um usuário não acessa contas de outro (testar URL direta).
+- [x] **6.4 Templates**
+  - [x] 6.4.1 Criar `templates/accounts/account_list.html` com grid de cartões mostrando nome, tipo, banco e saldo.
+  - [x] 6.4.2 Aplicar cor verde/vermelha ao saldo positivo/negativo.
+  - [x] 6.4.3 Criar `templates/accounts/account_form.html` (usado em criar e editar).
+  - [x] 6.4.4 Criar `templates/accounts/account_confirm_delete.html`.
+  - [x] 6.4.5 Estado vazio com botão **Nova conta**.
+  - [x] 6.4.6 Adicionar o link **Contas** na navbar.
+  - [x] 6.4.7 Validar manualmente que um usuário não acessa contas de outro (testar URL direta).
 
 ---
 

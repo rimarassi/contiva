@@ -87,5 +87,6 @@ class UserOwnedMixin:
         return super().get_queryset().filter(user=self.request.user)
 
     def form_valid(self, form):
-        form.instance.user = self.request.user
+        if hasattr(form, 'instance'):
+            form.instance.user = self.request.user
         return super().form_valid(form)
