@@ -228,45 +228,45 @@
 
 ---
 
-### Sprint 8 — Transações
+### [x] Sprint 8 — Transações
 
 **Objetivo:** CRUD de transações com filtros e paginação.
 
-- [ ] **8.1 Model**
-  - [ ] 8.1.1 Em `transactions/models.py`, criar `Transaction` com `user` (FK), `account` (FK, `PROTECT`), `category` (FK, `PROTECT`), `transaction_type` (choices: entrada, saída), `amount` (`DecimalField`, 2 casas), `date`, `description`, `created_at`, `updated_at`.
-  - [ ] 8.1.2 Adicionar validador de valor mínimo (`amount > 0`).
-  - [ ] 8.1.3 Implementar `clean()` garantindo que o tipo da categoria seja igual ao tipo da transação.
-  - [ ] 8.1.4 Implementar `__str__` e `Meta.ordering = ['-date', '-created_at']`.
-  - [ ] 8.1.5 Gerar a migração e rodar `migrate`.
-  - [ ] 8.1.6 Registrar em `transactions/admin.py`.
-  - [ ] 8.1.7 Confirmar que `Account.current_balance` já reflete as transações.
+- [x] **8.1 Model**
+  - [x] 8.1.1 Em `transactions/models.py`, criar `Transaction` com `user` (FK), `account` (FK, `PROTECT`), `category` (FK, `PROTECT`), `transaction_type` (choices: entrada, saída), `amount` (`DecimalField`, 2 casas), `date`, `description`, `created_at`, `updated_at`.
+  - [x] 8.1.2 Adicionar validador de valor mínimo (`amount > 0`).
+  - [x] 8.1.3 Implementar `clean()` garantindo que o tipo da categoria seja igual ao tipo da transação.
+  - [x] 8.1.4 Implementar `__str__` e `Meta.ordering = ['-date', '-created_at']`.
+  - [x] 8.1.5 Gerar a migração e rodar `migrate`.
+  - [x] 8.1.6 Registrar em `transactions/admin.py`.
+  - [x] 8.1.7 Confirmar que `Account.current_balance` já reflete as transações.
 
-- [ ] **8.2 Formulário**
-  - [ ] 8.2.1 Criar `TransactionForm` com `StyledFormMixin` e campos `transaction_type`, `account`, `category`, `amount`, `date`, `description`.
-  - [ ] 8.2.2 Receber `user` no `__init__` para limitar os querysets de `account` e `category` ao usuário.
-  - [ ] 8.2.3 Usar `DateInput` com `type='date'`.
-  - [ ] 8.2.4 Validar a coerência entre tipo da transação e tipo da categoria com mensagem em português.
+- [x] **8.2 Formulário**
+  - [x] 8.2.1 Criar `TransactionForm` com `StyledFormMixin` e campos `transaction_type`, `account`, `category`, `amount`, `date`, `description`.
+  - [x] 8.2.2 Receber `user` no `__init__` para limitar os querysets de `account` e `category` ao usuário.
+  - [x] 8.2.3 Usar `DateInput` com `type='date'`.
+  - [x] 8.2.4 Validar a coerência entre tipo da transação e tipo da categoria com mensagem em português.
 
-- [ ] **8.3 Filtros**
-  - [ ] 8.3.1 Criar `TransactionFilterForm` (`forms.Form`, método GET) com tipo, conta, categoria, data inicial e data final, todos opcionais.
-  - [ ] 8.3.2 Limitar contas e categorias do filtro ao usuário.
+- [x] **8.3 Filtros**
+  - [x] 8.3.1 Criar `TransactionFilterForm` (`forms.Form`, método GET) com tipo, conta, categoria, data inicial e data final, todos opcionais.
+  - [x] 8.3.2 Limitar contas e categorias do filtro ao usuário.
 
-- [ ] **8.4 Views**
-  - [ ] 8.4.1 Criar `TransactionListView` com `UserOwnedMixin`, `paginate_by = 10` e aplicação dos filtros no `get_queryset()`.
-  - [ ] 8.4.2 Enviar o formulário de filtro e o texto dos filtros ativos no contexto.
-  - [ ] 8.4.3 Criar `TransactionCreateView` passando `user` ao form.
-  - [ ] 8.4.4 Criar `TransactionUpdateView` passando `user` ao form.
-  - [ ] 8.4.5 Criar `TransactionDeleteView` com mensagem de sucesso.
-  - [ ] 8.4.6 Criar `transactions/urls.py` e incluir em `core/urls.py`.
+- [x] **8.4 Views**
+  - [x] 8.4.1 Criar `TransactionListView` com `UserOwnedMixin`, `paginate_by = 10` e aplicação dos filtros no `get_queryset()`.
+  - [x] 8.4.2 Enviar o formulário de filtro e o texto dos filtros ativos no contexto.
+  - [x] 8.4.3 Criar `TransactionCreateView` passando `user` ao form.
+  - [x] 8.4.4 Criar `TransactionUpdateView` passando `user` ao form.
+  - [x] 8.4.5 Criar `TransactionDeleteView` com mensagem de sucesso.
+  - [x] 8.4.6 Criar `transactions/urls.py` e incluir em `core/urls.py`.
 
-- [ ] **8.5 Templates**
-  - [ ] 8.5.1 Criar `templates/transactions/transaction_list.html` com formulário de filtros em grid responsivo.
-  - [ ] 8.5.2 Tabela com data, descrição, categoria, conta, badge de tipo e valor colorido.
-  - [ ] 8.5.3 Incluir `components/pagination.html` preservando os parâmetros de filtro na query string.
-  - [ ] 8.5.4 Estado vazio com botão **Nova transação**.
-  - [ ] 8.5.5 Criar `transaction_form.html` e `transaction_confirm_delete.html`.
-  - [ ] 8.5.6 Adicionar o link **Transações** na navbar.
-  - [ ] 8.5.7 Validar manualmente o isolamento de dados entre usuários.
+- [x] **8.5 Templates**
+  - [x] 8.5.1 Criar `templates/transactions/transaction_list.html` com formulário de filtros em grid responsivo.
+  - [x] 8.5.2 Tabela com data, descrição, categoria, conta, badge de tipo e valor colorido.
+  - [x] 8.5.3 Incluir `components/pagination.html` preservando os parâmetros de filtro na query string.
+  - [x] 8.5.4 Estado vazio com botão **Nova transação**.
+  - [x] 8.5.5 Criar `transaction_form.html` e `transaction_confirm_delete.html`.
+  - [x] 8.5.6 Adicionar o link **Transações** na navbar.
+  - [x] 8.5.7 Validar manualmente o isolamento de dados entre usuários.
 
 ---
 
