@@ -5,7 +5,7 @@
 {% block content %}
   {% url 'accounts:list' as cancel_url %}
 
-  {% include 'components/page_header.html' with title='Contas' subtitle='Gerencie suas contas e acompanhe o saldo de cada uma.' %}
+  {% include 'components/page_header.html' with title='Excluir conta' subtitle='Confirme a exclusão da conta abaixo.' %}
 
-  {% include 'components/confirm_delete.html' with title='Excluir conta' message='Esta ação não pode ser desfeita. Contas com transações vinculadas não podem ser excluídas.' cancel_url=cancel_url confirm_label='Excluir conta' %}
+  {% include 'components/confirm_delete.html' with message='Esta ação não pode ser desfeita. Contas com transações vinculadas não podem ser excluídas.' cancel_url=cancel_url confirm_label='Excluir conta' %}
 {% endblock %}

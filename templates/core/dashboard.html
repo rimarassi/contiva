@@ -3,7 +3,25 @@
 {% block title %}Dashboard | Contiva{% endblock %}
 
 {% block content %}
+  {% url 'transactions:create' as create_transaction_url %}
+  {% url 'accounts:create' as create_account_url %}
+
   {% include 'components/page_header.html' with title='Dashboard' subtitle='Acompanhe o resumo da sua situação financeira.' %}
+
+  <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+    <a href="{{ create_transaction_url }}" aria-label="Registrar nova transação" class="inline-flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-violet-600 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:from-violet-500 hover:to-indigo-400 focus:outline-none focus:ring-2 focus:ring-violet-400 sm:w-auto">
+      <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+      </svg>
+      Nova transação
+    </a>
+    <a href="{{ create_account_url }}" aria-label="Cadastrar nova conta" class="inline-flex w-full items-center justify-center rounded-lg border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 sm:w-auto">
+      <svg class="mr-2 h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
+      </svg>
+      Nova conta
+    </a>
+  </div>
 
   <section aria-labelledby="resumo-financeiro">
     <h2 id="resumo-financeiro" class="sr-only">Resumo do mês</h2>
@@ -18,7 +36,7 @@
             </svg>
           </span>
         </div>
-        <p class="mt-4 text-3xl font-bold text-white">R$ 0,00</p>
+        <p class="mt-4 text-3xl font-bold text-white">R$ {{ total_balance|floatformat:'2g' }}</p>
         <p class="mt-1 text-sm text-slate-300">Somatório das suas contas ativas</p>
       </div>
 
@@ -31,7 +49,7 @@
             </svg>
           </span>
         </div>
-        <p class="mt-4 text-3xl font-bold text-emerald-400">R$ 0,00</p>
+        <p class="mt-4 text-3xl font-bold text-emerald-400">R$ {{ month_income|floatformat:'2g' }}</p>
         <p class="mt-1 text-sm text-slate-400">Total recebido no mês corrente</p>
       </div>
 
@@ -44,13 +62,129 @@
             </svg>
           </span>
         </div>
-        <p class="mt-4 text-3xl font-bold text-rose-400">R$ 0,00</p>
+        <p class="mt-4 text-3xl font-bold text-rose-400">R$ {{ month_expense|floatformat:'2g' }}</p>
         <p class="mt-1 text-sm text-slate-400">Total gasto no mês corrente</p>
       </div>
     </div>
   </section>
 
-  <div class="mt-8">
-    {% include 'components/empty_state.html' with title='Comece por aqui' description='Assim que você cadastrar sua primeira conta e registrar transações, seus saldos e totais aparecerão neste painel.' %}
-  </div>
+  {% if not accounts %}
+    <div class="mt-8">
+      {% include 'components/empty_state.html' with title='Comece por aqui' description='Cadastre sua primeira conta para acompanhar seus saldos, entradas e saídas.' action_url=create_account_url action_label='Nova conta' %}
+    </div>
+  {% else %}
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <section aria-labelledby="ultimas-transacoes" class="rounded-2xl border border-slate-700 bg-slate-900/70 backdrop-blur lg:col-span-2">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-4 py-4 sm:px-6">
+          <h2 id="ultimas-transacoes" class="text-lg font-semibold text-slate-100">Últimas transações</h2>
+          <a href="{% url 'transactions:list' %}" aria-label="Ver todas as transações" class="inline-flex items-center justify-center rounded-lg px-2 py-1 text-sm font-semibold text-violet-300 transition hover:text-violet-200 focus:outline-none focus:ring-2 focus:ring-violet-400">Ver todas</a>
+        </div>
+
+        {% if recent_transactions %}
+          <ul class="divide-y divide-slate-800 md:hidden">
+            {% for transaction in recent_transactions %}
+              <li class="px-4 py-4 sm:px-6">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="text-xs text-slate-400">{{ transaction.date|date:'d/m/Y' }}</p>
+                    <p class="mt-1 break-words text-sm font-semibold text-slate-100">{{ transaction.description }}</p>
+                    <p class="mt-1 break-words text-xs text-slate-400">{{ transaction.category.name }}</p>
+                  </div>
+                  <div class="shrink-0 text-right">
+                    {% if transaction.transaction_type == 'income' %}
+                      <span class="inline-flex items-center whitespace-nowrap rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300">{{ transaction.get_transaction_type_display }}</span>
+                    {% else %}
+                      <span class="inline-flex items-center whitespace-nowrap rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-0.5 text-xs font-medium text-rose-300">{{ transaction.get_transaction_type_display }}</span>
+                    {% endif %}
+                    <p class="mt-2 whitespace-nowrap text-sm font-semibold {% if transaction.transaction_type == 'income' %}text-emerald-400{% else %}text-rose-400{% endif %}">{% if transaction.transaction_type == 'income' %}+{% else %}-{% endif %} R$ {{ transaction.amount|floatformat:'2g' }}</p>
+                  </div>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+
+          <div class="hidden overflow-x-auto md:block">
+            <table class="min-w-full divide-y divide-slate-800 text-left text-sm">
+              <thead class="bg-slate-950/60 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                <tr>
+                  <th scope="col" class="px-4 py-3 sm:px-6">Data</th>
+                  <th scope="col" class="px-4 py-3 sm:px-6">Descrição</th>
+                  <th scope="col" class="hidden px-4 py-3 lg:table-cell lg:px-6">Categoria</th>
+                  <th scope="col" class="px-4 py-3 sm:px-6">Tipo</th>
+                  <th scope="col" class="px-4 py-3 text-right sm:px-6">Valor</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800">
+                {% for transaction in recent_transactions %}
+                  <tr class="transition hover:bg-slate-800/40">
+                    <td class="whitespace-nowrap px-4 py-4 text-slate-400 sm:px-6">{{ transaction.date|date:'d/m/Y' }}</td>
+                    <td class="px-4 py-4 font-medium text-slate-100 sm:px-6">
+                      <span class="break-words">{{ transaction.description }}</span>
+                    </td>
+                    <td class="hidden px-4 py-4 lg:table-cell lg:px-6">
+                      <span class="break-words text-slate-300">{{ transaction.category.name }}</span>
+                    </td>
+                    <td class="whitespace-nowrap px-4 py-4 sm:px-6">
+                      {% if transaction.transaction_type == 'income' %}
+                        <span class="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300">{{ transaction.get_transaction_type_display }}</span>
+                      {% else %}
+                        <span class="inline-flex items-center rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-0.5 text-xs font-medium text-rose-300">{{ transaction.get_transaction_type_display }}</span>
+                      {% endif %}
+                    </td>
+                    <td class="whitespace-nowrap px-4 py-4 text-right font-semibold sm:px-6">
+                      {% if transaction.transaction_type == 'income' %}
+                        <span class="text-emerald-400">+ R$ {{ transaction.amount|floatformat:'2g' }}</span>
+                      {% else %}
+                        <span class="text-rose-400">- R$ {{ transaction.amount|floatformat:'2g' }}</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="px-4 py-10 text-center sm:px-6">
+            <p class="text-sm text-slate-400">Nenhuma transação registrada</p>
+            <a href="{{ create_transaction_url }}" aria-label="Registrar nova transação" class="mt-4 inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-violet-600 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:from-violet-500 hover:to-indigo-400 focus:outline-none focus:ring-2 focus:ring-violet-400">Nova transação</a>
+          </div>
+        {% endif %}
+      </section>
+
+      <section aria-labelledby="minhas-contas" class="rounded-2xl border border-slate-700 bg-slate-900/70 backdrop-blur">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-4 py-4 sm:px-6">
+          <h2 id="minhas-contas" class="text-lg font-semibold text-slate-100">Minhas contas</h2>
+          <a href="{% url 'accounts:list' %}" aria-label="Gerenciar contas" class="inline-flex items-center justify-center rounded-lg px-2 py-1 text-sm font-semibold text-violet-300 transition hover:text-violet-200 focus:outline-none focus:ring-2 focus:ring-violet-400">Gerenciar</a>
+        </div>
+
+        <ul class="divide-y divide-slate-800">
+          {% for account in accounts %}
+            {% with balance=account.current_balance %}
+              <li class="px-4 py-4 sm:px-6">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div class="min-w-0">
+                    <h3 class="break-words text-sm font-semibold text-slate-100">{{ account.name }}</h3>
+                    <p class="mt-0.5 break-words text-xs text-slate-400">
+                      {% if account.bank_name %}{{ account.bank_name }}{% else %}Sem banco{% endif %}
+                    </p>
+                    <div class="mt-2 flex flex-wrap items-center gap-2">
+                      <span class="inline-flex items-center rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-slate-300">{{ account.get_account_type_display }}</span>
+                      {% if not account.is_active %}
+                        <span class="inline-flex items-center rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-300">Inativa</span>
+                      {% endif %}
+                    </div>
+                  </div>
+
+                  <div class="border-t border-slate-800 pt-3 sm:shrink-0 sm:border-0 sm:pt-0 sm:text-right">
+                    <p class="text-xs text-slate-400">Saldo atual</p>
+                    <p class="mt-1 text-base font-bold {% if balance > 0 %}text-emerald-400{% elif balance < 0 %}text-rose-400{% else %}text-slate-100{% endif %}">R$ {{ balance|floatformat:'2g' }}</p>
+                  </div>
+                </div>
+              </li>
+            {% endwith %}
+          {% endfor %}
+        </ul>
+      </section>
+    </div>
+  {% endif %}
 {% endblock %}

@@ -5,7 +5,7 @@
 {% block content %}
   {% url 'categories:list' as cancel_url %}
 
-  {% include 'components/page_header.html' with title='Categorias' subtitle='Organize suas categorias de entrada e saída para classificar suas transações.' %}
+  {% include 'components/page_header.html' with title='Excluir categoria' subtitle='Confirme a exclusão da categoria abaixo.' %}
 
-  {% include 'components/confirm_delete.html' with title='Excluir categoria' message='Esta ação não pode ser desfeita. Categorias com transações vinculadas não podem ser excluídas.' cancel_url=cancel_url confirm_label='Excluir categoria' %}
+  {% include 'components/confirm_delete.html' with message='Esta ação não pode ser desfeita. Categorias com transações vinculadas não podem ser excluídas.' cancel_url=cancel_url confirm_label='Excluir categoria' %}
 {% endblock %}

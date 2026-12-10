@@ -7,7 +7,13 @@ from core.mixins import StyledFormMixin
 class AccountForm(StyledFormMixin, forms.ModelForm):
     class Meta:
         model = Account
-        fields = ('name', 'account_type', 'bank_name', 'initial_balance', 'is_active')
+        fields = (
+            'name',
+            'account_type',
+            'bank_name',
+            'initial_balance',
+            'is_active',
+        )
         labels = {
             'name': 'Nome da conta',
             'account_type': 'Tipo',
@@ -17,8 +23,11 @@ class AccountForm(StyledFormMixin, forms.ModelForm):
         }
         help_texts = {
             'bank_name': 'Opcional.',
-            'initial_balance': 'Saldo atual da conta no momento do cadastro.',
-            'is_active': 'Contas inativas continuam visíveis, mas não entram no saldo total.',
+            'initial_balance': 'Saldo da conta antes das transações registradas.',
+            'is_active': (
+                'Contas inativas continuam visíveis, mas não entram no '
+                'saldo total.'
+            ),
         }
         widgets = {
             'initial_balance': forms.NumberInput(attrs={'step': '0.01'}),

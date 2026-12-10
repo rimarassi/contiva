@@ -1,6 +1,6 @@
 from django import forms
 
-from categories.models import Category
+from categories.models import Category, CategoryType
 from core.mixins import StyledFormMixin
 
 
@@ -16,6 +16,10 @@ class CategoryForm(StyledFormMixin, forms.ModelForm):
     def __init__(self, *args, user=None, **kwargs):
         self.user = user
         super().__init__(*args, **kwargs)
+        self.fields['category_type'].choices = [
+            ('', 'Selecione o tipo'),
+            *CategoryType.choices,
+        ]
 
     def clean(self):
         cleaned_data = super().clean()

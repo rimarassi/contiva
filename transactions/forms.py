@@ -7,6 +7,11 @@ from transactions.models import Transaction, TransactionType
 
 
 class TransactionForm(StyledFormMixin, forms.ModelForm):
+    transaction_type = forms.ChoiceField(
+        label='Tipo',
+        choices=[('', 'Selecione o tipo'), *TransactionType.choices],
+    )
+
     class Meta:
         model = Transaction
         fields = (
@@ -41,6 +46,8 @@ class TransactionForm(StyledFormMixin, forms.ModelForm):
 
     def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields['account'].empty_label = 'Selecione uma conta'
+        self.fields['category'].empty_label = 'Selecione uma categoria'
         if user is None:
             self.fields['account'].queryset = Account.objects.none()
             self.fields['category'].queryset = Category.objects.none()

@@ -35,7 +35,9 @@ class SignUpForm(StyledFormMixin, UserCreationForm):
 class EmailAuthenticationForm(StyledFormMixin, AuthenticationForm):
     username = forms.EmailField(
         label='Email',
-        widget=forms.EmailInput(attrs={'autofocus': True, 'autocomplete': 'email'}),
+        widget=forms.EmailInput(
+            attrs={'autofocus': True, 'autocomplete': 'email'}
+        ),
     )
     password = forms.CharField(
         label='Senha',

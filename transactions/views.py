@@ -3,6 +3,8 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
+from accounts.models import Account
+from categories.models import Category
 from core.mixins import UserOwnedMixin
 from transactions.forms import TransactionFilterForm, TransactionForm
 from transactions.models import Transaction, TransactionType
@@ -60,13 +62,13 @@ class TransactionListView(LoginRequiredMixin, UserOwnedMixin, ListView):
             )
             active.append(f'Tipo: {label}')
         if filters.get('account'):
-            active.append(f'Conta: {filters["account"].name}')
+            active.append(f'Conta: {filters['account'].name}')
         if filters.get('category'):
-            active.append(f'Categoria: {filters["category"].name}')
+            active.append(f'Categoria: {filters['category'].name}')
         if filters.get('start_date'):
-            active.append(f'De: {filters["start_date"]:%d/%m/%Y}')
+            active.append(f'De: {filters['start_date']:%d/%m/%Y}')
         if filters.get('end_date'):
-            active.append(f'Até: {filters["end_date"]:%d/%m/%Y}')
+            active.append(f'Até: {filters['end_date']:%d/%m/%Y}')
 
         return active
 
@@ -87,6 +89,15 @@ class TransactionCreateView(LoginRequiredMixin, UserOwnedMixin, CreateView):
         kwargs = super().get_form_kwargs()
         kwargs['user'] = self.request.user
         return kwargs
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user = self.request.user
+        context['needs_setup'] = not (
+            Account.objects.filter(user=user).exists()
+            and Category.objects.filter(user=user).exists()
+        )
+        return context
 
     def form_valid(self, form):
         messages.success(self.request, 'Transação criada com sucesso.')

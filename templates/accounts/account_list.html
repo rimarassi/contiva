@@ -39,7 +39,7 @@
               <div class="mt-auto border-t border-slate-800 pt-4">
                 <dl class="flex items-baseline justify-between gap-3">
                   <dt class="text-sm text-slate-400">Saldo atual</dt>
-                  <dd class="text-xl font-bold {% if balance > 0 %}text-emerald-400{% elif balance < 0 %}text-rose-400{% else %}text-slate-100{% endif %}">R$ {{ balance|floatformat:2 }}</dd>
+                  <dd class="text-xl font-bold {% if balance > 0 %}text-emerald-400{% elif balance < 0 %}text-rose-400{% else %}text-slate-100{% endif %}">R$ {{ balance|floatformat:'2g' }}</dd>
                 </dl>
 
                 <div class="mt-4 flex items-center justify-end gap-2">

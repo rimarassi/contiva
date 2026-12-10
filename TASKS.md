@@ -270,33 +270,33 @@
 
 ---
 
-### Sprint 9 — Dashboard completo
+### [x] Sprint 9 — Dashboard completo
 
 **Objetivo:** consolidar as informações financeiras do usuário.
 
-- [ ] **9.1 Dados do dashboard**
-  - [ ] 9.1.1 Em `DashboardView.get_context_data`, calcular o saldo total (soma dos saldos das contas ativas do usuário).
-  - [ ] 9.1.2 Calcular o total de entradas do mês corrente.
-  - [ ] 9.1.3 Calcular o total de saídas do mês corrente.
-  - [ ] 9.1.4 Buscar as 5 últimas transações.
-  - [ ] 9.1.5 Buscar as contas do usuário com saldo atual.
+- [x] **9.1 Dados do dashboard**
+  - [x] 9.1.1 Em `DashboardView.get_context_data`, calcular o saldo total (soma dos saldos das contas ativas do usuário).
+  - [x] 9.1.2 Calcular o total de entradas do mês corrente.
+  - [x] 9.1.3 Calcular o total de saídas do mês corrente.
+  - [x] 9.1.4 Buscar as 5 últimas transações.
+  - [x] 9.1.5 Buscar as contas do usuário com saldo atual.
 
-- [ ] **9.2 Interface**
-  - [ ] 9.2.1 Cartão **Saldo total** com gradiente de destaque.
-  - [ ] 9.2.2 Cartão **Entradas do mês** em verde.
-  - [ ] 9.2.3 Cartão **Saídas do mês** em vermelho.
-  - [ ] 9.2.4 Lista **Minhas contas** com saldo por conta.
-  - [ ] 9.2.5 Tabela **Últimas transações** com link **Ver todas**.
-  - [ ] 9.2.6 Botões de atalho **Nova transação** e **Nova conta**.
-  - [ ] 9.2.7 Estado vazio orientando o usuário a cadastrar a primeira conta.
-  - [ ] 9.2.8 Formatar valores em reais (`R$ 1.234,56`) com `localize`/`floatformat`.
+- [x] **9.2 Interface**
+  - [x] 9.2.1 Cartão **Saldo total** com gradiente de destaque.
+  - [x] 9.2.2 Cartão **Entradas do mês** em verde.
+  - [x] 9.2.3 Cartão **Saídas do mês** em vermelho.
+  - [x] 9.2.4 Lista **Minhas contas** com saldo por conta.
+  - [x] 9.2.5 Tabela **Últimas transações** com link **Ver todas**.
+  - [x] 9.2.6 Botões de atalho **Nova transação** e **Nova conta**.
+  - [x] 9.2.7 Estado vazio orientando o usuário a cadastrar a primeira conta.
+  - [x] 9.2.8 Formatar valores em reais (`R$ 1.234,56`) com `localize`/`floatformat`.
 
-- [ ] **9.3 Revisão visual e funcional**
-  - [ ] 9.3.1 Revisar todas as telas em 320 px, 768 px e 1280 px.
-  - [ ] 9.3.2 Conferir que todos os textos da interface estão em português.
-  - [ ] 9.3.3 Conferir que todas as telas usam os mesmos componentes e o mesmo padrão visual.
-  - [ ] 9.3.4 Revisar o código inteiro: aspas simples, PEP 8, nomes em inglês.
-  - [ ] 9.3.5 Percorrer manualmente todos os fluxos do flowchart da seção 2.2.
+- [x] **9.3 Revisão visual e funcional**
+  - [x] 9.3.1 Revisar todas as telas em 320 px, 768 px e 1280 px.
+  - [x] 9.3.2 Conferir que todos os textos da interface estão em português.
+  - [x] 9.3.3 Conferir que todas as telas usam os mesmos componentes e o mesmo padrão visual.
+  - [x] 9.3.4 Revisar o código inteiro: aspas simples, PEP 8, nomes em inglês.
+  - [x] 9.3.5 Percorrer manualmente todos os fluxos do flowchart da seção 2.2.
 
 ---
 

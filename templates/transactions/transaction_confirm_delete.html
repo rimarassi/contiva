@@ -5,7 +5,7 @@
 {% block content %}
   {% url 'transactions:list' as cancel_url %}
 
-  {% include 'components/page_header.html' with title='Transações' subtitle='Acompanhe suas entradas e saídas para manter o saldo das contas sempre atualizado.' %}
+  {% include 'components/page_header.html' with title='Excluir transação' subtitle='Confirme a exclusão da transação abaixo.' %}
 
-  {% include 'components/confirm_delete.html' with title='Excluir transação' message='Esta ação não pode ser desfeita. O saldo da conta será recalculado após a exclusão.' cancel_url=cancel_url confirm_label='Excluir transação' %}
+  {% include 'components/confirm_delete.html' with message='Esta ação não pode ser desfeita. O saldo da conta será recalculado após a exclusão.' cancel_url=cancel_url confirm_label='Excluir transação' %}
 {% endblock %}
