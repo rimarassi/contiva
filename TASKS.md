@@ -300,35 +300,35 @@
 
 ---
 
-### Sprint 10 — Testes (sprint final)
+### [x] Sprint 10 — Testes (sprint final)
 
 **Objetivo:** cobrir as regras principais com testes automatizados.
 
-- [ ] **10.1 Testes de usuários**
-  - [ ] 10.1.1 Criar usuário com email e senha.
-  - [ ] 10.1.2 Impedir email duplicado.
-  - [ ] 10.1.3 Login por email com credenciais válidas e inválidas.
-  - [ ] 10.1.4 Cadastro cria perfil automaticamente (signal).
+- [x] **10.1 Testes de usuários**
+  - [x] 10.1.1 Criar usuário com email e senha.
+  - [x] 10.1.2 Impedir email duplicado.
+  - [x] 10.1.3 Login por email com credenciais válidas e inválidas.
+  - [x] 10.1.4 Cadastro cria perfil automaticamente (signal).
 
-- [ ] **10.2 Testes de contas e categorias**
-  - [ ] 10.2.1 CRUD de contas do próprio usuário.
-  - [ ] 10.2.2 Cálculo de `current_balance`.
-  - [ ] 10.2.3 Usuário não acessa conta de outro usuário (404).
-  - [ ] 10.2.4 CRUD de categorias e restrição de duplicidade.
-  - [ ] 10.2.5 Bloqueio de exclusão com transações vinculadas.
+- [x] **10.2 Testes de contas e categorias**
+  - [x] 10.2.1 CRUD de contas do próprio usuário.
+  - [x] 10.2.2 Cálculo de `current_balance`.
+  - [x] 10.2.3 Usuário não acessa conta de outro usuário (404).
+  - [x] 10.2.4 CRUD de categorias e restrição de duplicidade.
+  - [x] 10.2.5 Bloqueio de exclusão com transações vinculadas.
 
-- [ ] **10.3 Testes de transações**
-  - [ ] 10.3.1 Criar transação válida.
-  - [ ] 10.3.2 Rejeitar valor menor ou igual a zero.
-  - [ ] 10.3.3 Rejeitar categoria de tipo diferente.
-  - [ ] 10.3.4 Filtros por tipo, conta, categoria e período.
-  - [ ] 10.3.5 Isolamento entre usuários.
+- [x] **10.3 Testes de transações**
+  - [x] 10.3.1 Criar transação válida.
+  - [x] 10.3.2 Rejeitar valor menor ou igual a zero.
+  - [x] 10.3.3 Rejeitar categoria de tipo diferente.
+  - [x] 10.3.4 Filtros por tipo, conta, categoria e período.
+  - [x] 10.3.5 Isolamento entre usuários.
 
-- [ ] **10.4 Testes de dashboard e acesso**
-  - [ ] 10.4.1 Totais do dashboard calculados corretamente.
-  - [ ] 10.4.2 Rotas internas redirecionam para login sem autenticação.
-  - [ ] 10.4.3 Usuário autenticado é redirecionado da página pública ao dashboard.
-  - [ ] 10.4.4 Rodar `python manage.py test` e corrigir falhas.
+- [x] **10.4 Testes de dashboard e acesso**
+  - [x] 10.4.1 Totais do dashboard calculados corretamente.
+  - [x] 10.4.2 Rotas internas redirecionam para login sem autenticação.
+  - [x] 10.4.3 Usuário autenticado é redirecionado da página pública ao dashboard.
+  - [x] 10.4.4 Rodar `python manage.py test` e corrigir falhas.
 
 ---
 
