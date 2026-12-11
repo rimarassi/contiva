@@ -6,11 +6,11 @@ Stack: Python 3.14.5, Django 6.1.4, virtualenv in `venv/`. Windows/PowerShell en
 
 ## Current state
 
-- Sprints 1–7 and 9–11 complete. Sprint 8 (AI financial agent) is specified but not implemented; Sprint 12 (Docker) is the remaining final sprint.
+- Sprints 1–11 complete. Sprint 12 (Docker) is the remaining final sprint.
 - `users` has the custom `User` (email as `USERNAME_FIELD`), `UserManager`, custom admin, `SignUpForm`, `EmailAuthenticationForm`, `SignUpView`, `CustomLoginView`, native `LogoutView` and `users/urls.py`. `profiles` has `Profile` (OneToOne with `User`, `related_name='profile'`), created automatically by `post_save` signal, plus detail/update views, `ProfileForm` and `profiles/urls.py`.
 - `accounts`, `categories` and `transactions` are implemented: models, forms, class-based CRUD views, app URLs and templates. Transactions support filters and pagination; `Account.current_balance` is derived from them.
 - Routes: `/admin/`, `users/` (`cadastro/`, `login/`, `logout/`), public home `/`, `/dashboard/`, `perfil/` (`''` detail, `editar/` update), `contas/`, `categorias/` and `transacoes/` (each with `nova/`, `<pk>/editar/` and `<pk>/excluir/`).
-- `ai` is a skeleton: empty `models.py`, `views.py`, `admin.py` and `tests.py`, registered via `ai.apps.AiConfig`. The feature is specified in `PRD.md` §9 and `docs/agente-de-ia-financeiro.md`; LangChain is installed, but no model, service, agent or command exists.
+- `ai` implements the financial agent: `AIAnalysis` (history with status `pending`/`completed`/`failed`), read-only admin, LangChain tools in `ai/agents/finance_insight_agent.py` (factory filtered by user), service in `ai/services/analysis_service.py` (current month by default, persists success/failure) and the `run_finance_analysis` command (`--user <email>` optional). The dashboard shows the latest `completed` analysis. Requires `GROQ_API_KEY`; without it the command fails without creating a record. Feature specified in `PRD.md` §9 and `docs/agente-de-ia-financeiro.md`.
 - `core/settings.py` is localized (`pt-br`, `America/Sao_Paulo`, root `templates/` dir, apps via AppConfig) and defines `AUTH_USER_MODEL = 'users.User'`, `LOGIN_URL = 'users:login'`, `LOGIN_REDIRECT_URL = '/dashboard/'`, `LOGOUT_REDIRECT_URL = '/'`. `SECRET_KEY`, `DEBUG` and `ALLOWED_HOSTS` come from `.env`, and `GROQ_API_KEY`/`AI_MODEL_NAME` are already read from it.
 - `templates/` holds `base.html`, `components/`, and the `users/`, `core/`, `profiles/`, `accounts/`, `categories/` and `transactions/` app templates.
 - Automated tests cover users, dashboard/access, accounts, categories and transactions; `profiles/tests.py` and `ai/tests.py` are still placeholders.
@@ -30,7 +30,7 @@ python manage.py createsuperuser
 python manage.py check
 ```
 
-If activation is blocked, use `.\venv\Scripts\python.exe manage.py <command>` directly. The AI command `run_finance_analysis` belongs to Sprint 8 and does not exist yet.
+If activation is blocked, use `.\venv\Scripts\python.exe manage.py <command>` directly. The AI command is `run_finance_analysis` (Sprint 8): `python manage.py run_finance_analysis [--user <email>]`; it needs a valid `GROQ_API_KEY`.
 
 Environment variables live in `.env` (git-ignored, loaded by `python-dotenv`). Copy `.env.example` to `.env` before any command; without `DJANGO_SECRET_KEY` Django refuses to start. Never commit `.env` or real keys. With `DJANGO_DEBUG=False`, settings enables SSL redirect, secure cookies and HSTS, so only use it behind HTTPS.
 

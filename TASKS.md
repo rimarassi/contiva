@@ -238,67 +238,67 @@
 
 ---
 
-### Sprint 8 — Agente de IA financeiro
+### [x] Sprint 8 — Agente de IA financeiro
 
 **Objetivo:** gerar, persistir e exibir análises financeiras personalizadas por usuário com um agente LangChain 1.0 integrado à API da Groq.
 
 **Dependências:** os models de `accounts`, `categories` e `transactions` (Sprint 9 deste documento, já concluída) existem no projeto; o agente apenas lê esses dados, nunca os altera. A infraestrutura de `.env` (`.env.example`, `python-dotenv`, `DJANGO_SECRET_KEY`/`DJANGO_DEBUG`/`DJANGO_ALLOWED_HOSTS` e proteções de HTTPS) já vem da Sprint 1, tarefa 1.5; aqui só entram as variáveis da IA.
 
-- [ ] **8.1 Modelo `AIAnalysis`**
-  - [ ] 8.1.1 Criar `ai/models.py` com `AnalysisStatus` (`TextChoices`: `pending`, `completed`, `failed`).
-  - [ ] 8.1.2 Criar `AIAnalysis` com `user` (FK `CASCADE`, `related_name='ai_analyses'`), `status`, `period_start`, `period_end`, `content`, `model_name` (padrão `openai/gpt-oss-120b`), `error_message`, `created_at` e `updated_at`.
-  - [ ] 8.1.3 Definir `Meta.ordering = ['-created_at']`, `Meta.get_latest_by = 'created_at'` e os nomes em português.
-  - [ ] 8.1.4 Implementar `__str__` com email do usuário e data da análise.
-  - [ ] 8.1.5 Gerar a migração (`makemigrations ai`) e rodar `migrate`.
-  - [ ] 8.1.6 Registrar `AIAnalysis` em `ai/admin.py` como somente leitura (sem add/change, com busca por email e filtro por status).
+- [x] **8.1 Modelo `AIAnalysis`**
+  - [x] 8.1.1 Criar `ai/models.py` com `AnalysisStatus` (`TextChoices`: `pending`, `completed`, `failed`).
+  - [x] 8.1.2 Criar `AIAnalysis` com `user` (FK `CASCADE`, `related_name='ai_analyses'`), `status`, `period_start`, `period_end`, `content`, `model_name` (padrão `openai/gpt-oss-120b`), `error_message`, `created_at` e `updated_at`.
+  - [x] 8.1.3 Definir `Meta.ordering = ['-created_at']`, `Meta.get_latest_by = 'created_at'` e os nomes em português.
+  - [x] 8.1.4 Implementar `__str__` com email do usuário e data da análise.
+  - [x] 8.1.5 Gerar a migração (`makemigrations ai`) e rodar `migrate`.
+  - [x] 8.1.6 Registrar `AIAnalysis` em `ai/admin.py` como somente leitura (sem add/change, com busca por email e filtro por status).
   - [x] 8.1.7 Confirmar `'ai.apps.AiConfig'` em `INSTALLED_APPS`.
-  - [ ] 8.1.8 Criar `ai/services/__init__.py` e `ai/agents/__init__.py` para os novos pacotes.
+  - [x] 8.1.8 Criar `ai/services/__init__.py` e `ai/agents/__init__.py` para os novos pacotes.
 
-- [ ] **8.2 Dependências e configuração da IA**
+- [x] **8.2 Dependências e configuração da IA**
   - [x] 8.2.1 Confirmar `langchain==1.5.3` e `langchain-groq==1.2.1` no `requirements.txt` e instalados no `venv` (já presentes).
   - [x] 8.2.2 Acrescentar `GROQ_API_KEY` e `AI_MODEL_NAME` ao `.env` e ao `.env.example` e expô-los em `core/settings.py` (a base do `.env` vem da Sprint 1, tarefa 1.5).
-  - [ ] 8.2.3 Definir a temperatura do modelo como `0`.
+  - [x] 8.2.3 Definir a temperatura do modelo como `0`.
 
-- [ ] **8.3 Tools de consulta ao banco**
-  - [ ] 8.3.1 Em `ai/agents/finance_insight_agent.py`, criar uma factory `build_finance_tools(user)` que devolve tools com o `user` capturado por closure.
-  - [ ] 8.3.2 Implementar `get_account_balances` com o saldo atual de cada conta do usuário.
-  - [ ] 8.3.3 Implementar `get_period_summary(period_start, period_end)` com total de entradas, total de saídas e resultado.
-  - [ ] 8.3.4 Implementar `get_expenses_by_category(period_start, period_end)` agrupado por categoria e ordenado do maior para o menor.
-  - [ ] 8.3.5 Implementar `get_recent_transactions(limit=10)` com data, descrição, categoria, conta, tipo e valor.
-  - [ ] 8.3.6 Usar `@tool` do LangChain e docstrings em português descrevendo quando usar cada tool.
-  - [ ] 8.3.7 Garantir que nenhuma tool recebe usuário como parâmetro e que todo queryset é filtrado por `user`.
-  - [ ] 8.3.8 Retornar texto curto, com valores formatados em reais e sem dados de outros usuários.
+- [x] **8.3 Tools de consulta ao banco**
+  - [x] 8.3.1 Em `ai/agents/finance_insight_agent.py`, criar uma factory `build_finance_tools(user)` que devolve tools com o `user` capturado por closure.
+  - [x] 8.3.2 Implementar `get_account_balances` com o saldo atual de cada conta do usuário.
+  - [x] 8.3.3 Implementar `get_period_summary(period_start, period_end)` com total de entradas, total de saídas e resultado.
+  - [x] 8.3.4 Implementar `get_expenses_by_category(period_start, period_end)` agrupado por categoria e ordenado do maior para o menor.
+  - [x] 8.3.5 Implementar `get_recent_transactions(limit=10)` com data, descrição, categoria, conta, tipo e valor.
+  - [x] 8.3.6 Usar `@tool` do LangChain e docstrings em português descrevendo quando usar cada tool.
+  - [x] 8.3.7 Garantir que nenhuma tool recebe usuário como parâmetro e que todo queryset é filtrado por `user`.
+  - [x] 8.3.8 Retornar texto curto, com valores formatados em reais e sem dados de outros usuários.
 
-- [ ] **8.4 Agente LangChain**
-  - [ ] 8.4.1 Criar `finance_insight_agent.py` com `ChatGroq` (`model=settings.AI_MODEL_NAME`, `temperature=0`, `api_key=settings.GROQ_API_KEY`).
-  - [ ] 8.4.2 Escrever o system prompt em português: papel de analista financeiro, uso obrigatório das tools, proibição de inventar valores e de recomendar investimentos específicos, resposta com diagnóstico e dicas práticas em reais.
-  - [ ] 8.4.3 Criar o agente com `create_agent` de `langchain.agents`, passando modelo, tools e system prompt.
-  - [ ] 8.4.4 Expor `run_finance_agent(user, period_start, period_end)` que invoca o agente e devolve o texto da última mensagem.
-  - [ ] 8.4.5 Validar a configuração: sem `GROQ_API_KEY`, levantar erro claro em vez de chamar a API.
+- [x] **8.4 Agente LangChain**
+  - [x] 8.4.1 Criar `finance_insight_agent.py` com `ChatGroq` (`model=settings.AI_MODEL_NAME`, `temperature=0`, `api_key=settings.GROQ_API_KEY`).
+  - [x] 8.4.2 Escrever o system prompt em português: papel de analista financeiro, uso obrigatório das tools, proibição de inventar valores e de recomendar investimentos específicos, resposta com diagnóstico e dicas práticas em reais.
+  - [x] 8.4.3 Criar o agente com `create_agent` de `langchain.agents`, passando modelo, tools e system prompt.
+  - [x] 8.4.4 Expor `run_finance_agent(user, period_start, period_end)` que invoca o agente e devolve o texto da última mensagem.
+  - [x] 8.4.5 Validar a configuração: sem `GROQ_API_KEY`, levantar erro claro em vez de chamar a API.
 
-- [ ] **8.5 Camada de serviço**
-  - [ ] 8.5.1 Criar `ai/services/analysis_service.py`.
-  - [ ] 8.5.2 Implementar `generate_analysis_for_user(user, period_start=None, period_end=None)`, usando o mês corrente como período padrão.
-  - [ ] 8.5.3 Criar o `AIAnalysis` com `status='pending'` antes de chamar o agente.
-  - [ ] 8.5.4 Em caso de sucesso, salvar `content` e mudar o status para `completed`.
-  - [ ] 8.5.5 Em caso de exceção, salvar `status='failed'`, `error_message` e registrar o erro com `logging`, sem relançar.
-  - [ ] 8.5.6 Implementar `generate_analyses_for_all_users()` iterando usuários ativos com pelo menos uma transação.
-  - [ ] 8.5.7 Retornar o `AIAnalysis` criado para o command e para uso em shell.
+- [x] **8.5 Camada de serviço**
+  - [x] 8.5.1 Criar `ai/services/analysis_service.py`.
+  - [x] 8.5.2 Implementar `generate_analysis_for_user(user, period_start=None, period_end=None)`, usando o mês corrente como período padrão.
+  - [x] 8.5.3 Criar o `AIAnalysis` com `status='pending'` antes de chamar o agente.
+  - [x] 8.5.4 Em caso de sucesso, salvar `content` e mudar o status para `completed`.
+  - [x] 8.5.5 Em caso de exceção, salvar `status='failed'`, `error_message` e registrar o erro com `logging`, sem relançar.
+  - [x] 8.5.6 Implementar `generate_analyses_for_all_users()` iterando usuários ativos com pelo menos uma transação.
+  - [x] 8.5.7 Retornar o `AIAnalysis` criado para o command e para uso em shell.
 
-- [ ] **8.6 Django Command `run_finance_analysis`**
-  - [ ] 8.6.1 Criar `ai/management/__init__.py`, `ai/management/commands/__init__.py` e `ai/management/commands/run_finance_analysis.py`.
-  - [ ] 8.6.2 Criar `Command(BaseCommand)` com `help` em português e argumento opcional `--user` (email).
-  - [ ] 8.6.3 Buscar o usuário por email e emitir `CommandError` em português quando não existir.
-  - [ ] 8.6.4 Sem `--user`, chamar `generate_analyses_for_all_users()`.
-  - [ ] 8.6.5 Imprimir resumo: analisados, concluídos, falhas e o id de cada `AIAnalysis`.
-  - [ ] 8.6.6 Conferir que o comando funciona com `python manage.py run_finance_analysis --user <email>` e que não cria endpoint nem agendamento.
+- [x] **8.6 Django Command `run_finance_analysis`**
+  - [x] 8.6.1 Criar `ai/management/__init__.py`, `ai/management/commands/__init__.py` e `ai/management/commands/run_finance_analysis.py`.
+  - [x] 8.6.2 Criar `Command(BaseCommand)` com `help` em português e argumento opcional `--user` (email).
+  - [x] 8.6.3 Buscar o usuário por email e emitir `CommandError` em português quando não existir.
+  - [x] 8.6.4 Sem `--user`, chamar `generate_analyses_for_all_users()`.
+  - [x] 8.6.5 Imprimir resumo: analisados, concluídos, falhas e o id de cada `AIAnalysis`.
+  - [x] 8.6.6 Conferir que o comando funciona com `python manage.py run_finance_analysis --user <email>` e que não cria endpoint nem agendamento.
 
-- [ ] **8.7 Exibição no dashboard**
-  - [ ] 8.7.1 Em `DashboardView.get_context_data`, adicionar `latest_ai_analysis` com a última `AIAnalysis` `completed` do usuário.
-  - [ ] 8.7.2 Criar o cartão **Análise com IA** em `templates/core/dashboard.html`, com o texto renderizado por `linebreaks`, período e data.
-  - [ ] 8.7.3 Exibir estado vazio no cartão quando o usuário não tiver análise concluída.
-  - [ ] 8.7.4 Garantir que análises `failed` ou `pending` não apareçam no dashboard.
-  - [ ] 8.7.5 Validar a responsividade do cartão em 320 px, 768 px e 1280 px.
+- [x] **8.7 Exibição no dashboard**
+  - [x] 8.7.1 Em `DashboardView.get_context_data`, adicionar `latest_ai_analysis` com a última `AIAnalysis` `completed` do usuário.
+  - [x] 8.7.2 Criar o cartão **Análise com IA** em `templates/core/dashboard.html`, com o texto renderizado por `linebreaks`, período e data.
+  - [x] 8.7.3 Exibir estado vazio no cartão quando o usuário não tiver análise concluída.
+  - [x] 8.7.4 Garantir que análises `failed` ou `pending` não apareçam no dashboard.
+  - [x] 8.7.5 Validar a responsividade do cartão em 320 px, 768 px e 1280 px.
 
 - [x] **8.8 Documentação**
   - [x] 8.8.1 Criar `docs/agente-de-ia-financeiro.md` com funcionamento, fluxo, command, integração, manutenção e expansão.
@@ -308,12 +308,12 @@
   - [x] 8.8.5 Adicionar o agente ao índice em `agents/README.md`.
   - [x] 8.8.6 Registrar a Sprint 8 em `docs/fluxo-de-desenvolvimento.md`.
 
-- [ ] **8.9 Validação**
-  - [ ] 8.9.1 Rodar `python manage.py check` sem erros.
-  - [ ] 8.9.2 Rodar o command para um usuário com transações e conferir o registro `completed`.
-  - [ ] 8.9.3 Rodar o command sem `GROQ_API_KEY` e confirmar a mensagem de erro e a ausência de análise.
-  - [ ] 8.9.4 Conferir o cartão no dashboard com e sem análise.
-  - [ ] 8.9.5 Revisar as tools para garantir isolamento total por usuário.
+- [x] **8.9 Validação**
+  - [x] 8.9.1 Rodar `python manage.py check` sem erros.
+  - [x] 8.9.2 Rodar o command para um usuário com transações e conferir o registro `completed`.
+  - [x] 8.9.3 Rodar o command sem `GROQ_API_KEY` e confirmar a mensagem de erro e a ausência de análise.
+  - [x] 8.9.4 Conferir o cartão no dashboard com e sem análise.
+  - [x] 8.9.5 Revisar as tools para garantir isolamento total por usuário.
 
 ---
 

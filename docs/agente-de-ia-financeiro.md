@@ -1,6 +1,6 @@
 # Agente de IA financeiro
 
-> Funcionalidade planejada na **Sprint 8**. Este documento descreve o comportamento esperado, a arquitetura e a manutenção. Nada aqui existe em código até a sprint ser executada.
+> Funcionalidade entregue na **Sprint 8**. Este documento descreve o comportamento, a arquitetura e a manutenção.
 >
 > Requisitos oficiais: [PRD, seção 9](../PRD.md#9-agente-de-ia-financeiro).
 

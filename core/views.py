@@ -7,6 +7,7 @@ from django.utils import timezone
 from django.views.generic import TemplateView
 
 from accounts.models import Account
+from ai.models import AIAnalysis, AnalysisStatus
 from transactions.models import Transaction, TransactionType
 
 
@@ -65,5 +66,9 @@ class DashboardView(LoginRequiredMixin, TemplateView):
             'recent_transactions': Transaction.objects.filter(
                 user=user
             ).select_related('account', 'category')[:5],
+            'latest_ai_analysis': AIAnalysis.objects.filter(
+                user=user,
+                status=AnalysisStatus.COMPLETED,
+            ).first(),
         })
         return context
