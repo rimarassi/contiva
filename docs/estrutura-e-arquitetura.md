@@ -7,6 +7,11 @@ contiva/
 ├── accounts/          # app de contas bancárias
 │   └── migrations/
 ├── agents/            # agentes de IA do time de desenvolvimento
+├── ai/                # agente de IA financeiro
+│   ├── agents/        # agente LangChain e tools
+│   ├── management/commands/
+│   ├── migrations/
+│   └── services/      # orquestração das análises
 ├── categories/        # app de categorias
 │   └── migrations/
 ├── core/              # configurações e URLs raiz
@@ -51,6 +56,7 @@ Ainda **não existem**:
 | `accounts` | CRUD de contas bancárias e cálculo de saldo. | Estrutura criada, sem implementação. |
 | `categories` | CRUD de categorias de entrada e saída. | Estrutura criada, sem implementação. |
 | `transactions` | CRUD e filtros de transações. | Estrutura criada, sem implementação. |
+| `ai` | Agente de IA financeiro, tools de consulta e histórico de análises. | Estrutura criada; funcionalidade planejada na Sprint 8. |
 
 ## Onde cada arquivo fica
 
@@ -62,6 +68,10 @@ Ainda **não existem**:
 | Rotas da app | `<app>/urls.py` |
 | Admin | `<app>/admin.py` |
 | Signals | `<app>/signals.py` |
+| Serviços de aplicação | `<app>/services/` |
+| Management commands | `<app>/management/commands/` |
+| Agentes de IA (LangChain) | `<app>/agents/` |
+| Agentes de desenvolvimento | `agents/` |
 | Testes | `<app>/tests.py` |
 | Migrações | `<app>/migrations/` |
 | Mixins compartilhados | `core/mixins.py` |

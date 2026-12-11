@@ -15,7 +15,7 @@ O ambiente virtual fica em `venv/` na raiz do projeto.
 
 ## Dependências
 
-O `requirements.txt` contém apenas o Django e suas dependências:
+O `requirements.txt` é um snapshot do `pip freeze`. Além do Django e suas dependências, inclui `python-dotenv`, usado para carregar o `.env`:
 
 ```text
 asgiref==3.13.0
@@ -23,6 +23,8 @@ Django==6.1.4
 sqlparse==0.6.1
 tzdata==2026.6
 ```
+
+A **Sprint 8** usa `langchain` e `langchain-groq`, já instalados e registrados no `requirements.txt`: `langchain==1.5.3` e `langchain-groq==1.2.1` (família LangChain 1.x), com `groq`, `langgraph` e `pydantic` entre as dependências transitivas. Veja [Agente de IA financeiro](agente-de-ia-financeiro.md).
 
 ## Instalação
 
@@ -32,11 +34,47 @@ No PowerShell, a partir da raiz do projeto:
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+Copy-Item .env.example .env
+# edite .env e preencha DJANGO_SECRET_KEY (e GROQ_API_KEY na Sprint 8)
 python manage.py migrate
 python manage.py runserver
 ```
 
-O servidor sobe em `http://127.0.0.1:8000/`. Hoje apenas a rota do admin está configurada: `http://127.0.0.1:8000/admin/`.
+O servidor sobe em `http://127.0.0.1:8000/`. Rotas principais: `/` (página pública), `/dashboard/`, `/admin/`, `users/`, `perfil/`, `contas/`, `categorias/` e `transacoes/`.
+
+Sem `.env` válido o Django não inicia: `SECRET_KEY` vazia é erro de configuração.
+
+## Variáveis de ambiente
+
+Configurações sensíveis e específicas do ambiente ficam em `.env`, na raiz do projeto. O arquivo é carregado por `python-dotenv` no topo de `core/settings.py`, é ignorado pelo git e **nunca** deve ser commitado. O `.env.example` é o modelo versionado. Essa infraestrutura faz parte do setup do projeto (Sprint 1); a Sprint 8 apenas acrescenta as variáveis da IA.
+
+| Variável | Obrigatória | Uso |
+|----------|-------------|-----|
+| `DJANGO_SECRET_KEY` | Sim | `SECRET_KEY` do Django. Gere com `python -c "import secrets; print(secrets.token_urlsafe(50))"`. |
+| `DJANGO_DEBUG` | Não (padrão `False`) | `True` no ambiente local; aceita `1`, `true`, `yes`, `on`. |
+| `DJANGO_ALLOWED_HOSTS` | Não (padrão vazio) | Lista separada por vírgulas, ex.: `127.0.0.1,localhost`. |
+| `GROQ_API_KEY` | Só na Sprint 8 | Chave da Groq usada pelo agente; fica vazia até a funcionalidade de IA. |
+| `AI_MODEL_NAME` | Não | Modelo do agente; padrão `openai/gpt-oss-120b`. |
+
+Regras:
+
+- Nunca commitar `.env`, chaves, tokens ou senhas.
+- Ao criar uma variável nova, adicione-a também ao `.env.example`, sem valor real.
+- `python-dotenv` não sobrescreve variáveis já definidas no ambiente; um `$env:VAR` do PowerShell tem prioridade sobre o `.env`.
+
+### Segurança em produção
+
+Com `DJANGO_DEBUG=False`, `core/settings.py` ativa automaticamente:
+
+| Configuração | Valor |
+|--------------|-------|
+| `SECURE_SSL_REDIRECT` | `True` |
+| `SESSION_COOKIE_SECURE` | `True` |
+| `CSRF_COOKIE_SECURE` | `True` |
+| `SECURE_HSTS_SECONDS` | `31536000` (1 ano) |
+| `SECURE_HSTS_INCLUDE_SUBDOMAINS` | `True` |
+
+Use `DJANGO_DEBUG=False` apenas em ambiente com HTTPS e certificado válido. O HSTS faz o navegador recusar HTTP pelo período configurado; durante o desenvolvimento local (HTTP), mantenha `DJANGO_DEBUG=True`.
 
 ## Comandos úteis
 
@@ -48,6 +86,7 @@ O servidor sobe em `http://127.0.0.1:8000/`. Hoje apenas a rota do admin está c
 | `python manage.py createsuperuser` | Cria um superusuário do admin. |
 | `python manage.py shell` | Abre o shell interativo do Django. |
 | `python manage.py test` | Executa os testes automatizados. |
+| `python manage.py run_finance_analysis` | Gera as análises do agente de IA (Sprint 8). Aceita `--user <email>`. |
 
 ## Configurações atuais
 
@@ -55,10 +94,11 @@ Definidas em `core/settings.py`:
 
 | Configuração | Valor atual |
 |--------------|-------------|
-| `DEBUG` | `True` |
-| `ALLOWED_HOSTS` | `[]` |
+| `SECRET_KEY` | `DJANGO_SECRET_KEY` do `.env` |
+| `DEBUG` | `DJANGO_DEBUG` do `.env` (`True` no ambiente local) |
+| `ALLOWED_HOSTS` | `DJANGO_ALLOWED_HOSTS` do `.env` |
 | `DATABASES` | SQLite em `BASE_DIR / 'db.sqlite3'` |
-| `INSTALLED_APPS` | Apps padrão do Django + `accounts.apps.AccountsConfig`, `categories.apps.CategoriesConfig`, `profiles.apps.ProfilesConfig`, `transactions.apps.TransactionsConfig`, `users.apps.UsersConfig` |
+| `INSTALLED_APPS` | Apps padrão do Django + `accounts.apps.AccountsConfig`, `ai.apps.AiConfig`, `categories.apps.CategoriesConfig`, `profiles.apps.ProfilesConfig`, `transactions.apps.TransactionsConfig`, `users.apps.UsersConfig` |
 | `TEMPLATES['DIRS']` | `[BASE_DIR / 'templates']` |
 | `TEMPLATES['APP_DIRS']` | `True` |
 | `LANGUAGE_CODE` | `'pt-br'` |
@@ -66,14 +106,14 @@ Definidas em `core/settings.py`:
 | `USE_I18N` / `USE_TZ` | `True` / `True` |
 | `STATIC_URL` | `'static/'` |
 | E-mail | Backend de console (`MAILERS`) |
+| `GROQ_API_KEY` | `GROQ_API_KEY` do `.env` (vazia até a Sprint 8) |
+| `AI_MODEL_NAME` | `AI_MODEL_NAME` do `.env` (padrão `openai/gpt-oss-120b`) |
 
 ## Pendências de configuração
 
-Ainda não aplicado; entra nas próximas sprints:
+O `.env` local já está criado e o `.env.example` está versionado. Falta apenas:
 
-- `AUTH_USER_MODEL` para o usuário customizado com login por email (Sprint 2).
-- `LOGIN_URL`, `LOGIN_REDIRECT_URL` e `LOGOUT_REDIRECT_URL` (Sprint 2).
+- preencher `GROQ_API_KEY` quando a Sprint 8 for implementada;
+- definir `DJANGO_SECRET_KEY`, `DJANGO_DEBUG` e `DJANGO_ALLOWED_HOSTS` com valores de produção no deploy.
 
-> A pasta `templates/` já existe vazia na raiz; o `base.html` e os componentes entram na Sprint 3.
-
-> `DEBUG = True` e a `SECRET_KEY` atual são apenas para desenvolvimento. Não use esses valores em produção.
+> O `.env` local usa `DJANGO_DEBUG=True` e uma chave de desenvolvimento. Em produção, defina valores próprios e nunca reutilize este arquivo. `DEBUG = True` expõe detalhes de erro, então deve ficar `False` fora do ambiente local.

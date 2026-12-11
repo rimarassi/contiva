@@ -38,6 +38,16 @@
   - [x] 1.4.1 Em `core/urls.py`, manter `admin/` e preparar os `include` das apps (adicionados nas sprints seguintes).
   - [x] 1.4.2 Revisar aspas simples e PEP 8.
 
+- [x] **1.5 Configurar variáveis de ambiente**
+  - [x] 1.5.1 Instalar `python-dotenv` e registrá-lo no `requirements.txt`.
+  - [x] 1.5.2 Criar o `.env` local (não versionado) e o `.env.example` versionado, com valores fictícios.
+  - [x] 1.5.3 Carregar o `.env` em `core/settings.py` com `load_dotenv(BASE_DIR / '.env')`.
+  - [x] 1.5.4 Ler `SECRET_KEY`, `DEBUG` e `ALLOWED_HOSTS` de `DJANGO_SECRET_KEY`, `DJANGO_DEBUG` e `DJANGO_ALLOWED_HOSTS`, removendo os valores fixos do arquivo.
+  - [x] 1.5.5 Falhar de forma explícita quando `DJANGO_SECRET_KEY` não está definida.
+  - [x] 1.5.6 Ignorar `.env` e `.env.*` no `.gitignore`, mantendo `!.env.example`.
+  - [x] 1.5.7 Ativar as proteções de HTTPS (`SECURE_SSL_REDIRECT`, cookies seguros e HSTS) quando `DJANGO_DEBUG=False`.
+  - [x] 1.5.8 Documentar as variáveis e a segurança de produção em `docs/stack-e-ambiente.md`, `docs/padroes-de-codigo.md` e `AGENTS.md`.
+
 ---
 
 ### [x] Sprint 2 — Usuários e autenticação por email
@@ -228,123 +238,202 @@
 
 ---
 
-### [x] Sprint 8 — Transações
+### Sprint 8 — Agente de IA financeiro
+
+**Objetivo:** gerar, persistir e exibir análises financeiras personalizadas por usuário com um agente LangChain 1.0 integrado à API da Groq.
+
+**Dependências:** os models de `accounts`, `categories` e `transactions` (Sprint 9 deste documento, já concluída) existem no projeto; o agente apenas lê esses dados, nunca os altera. A infraestrutura de `.env` (`.env.example`, `python-dotenv`, `DJANGO_SECRET_KEY`/`DJANGO_DEBUG`/`DJANGO_ALLOWED_HOSTS` e proteções de HTTPS) já vem da Sprint 1, tarefa 1.5; aqui só entram as variáveis da IA.
+
+- [ ] **8.1 Modelo `AIAnalysis`**
+  - [ ] 8.1.1 Criar `ai/models.py` com `AnalysisStatus` (`TextChoices`: `pending`, `completed`, `failed`).
+  - [ ] 8.1.2 Criar `AIAnalysis` com `user` (FK `CASCADE`, `related_name='ai_analyses'`), `status`, `period_start`, `period_end`, `content`, `model_name` (padrão `openai/gpt-oss-120b`), `error_message`, `created_at` e `updated_at`.
+  - [ ] 8.1.3 Definir `Meta.ordering = ['-created_at']`, `Meta.get_latest_by = 'created_at'` e os nomes em português.
+  - [ ] 8.1.4 Implementar `__str__` com email do usuário e data da análise.
+  - [ ] 8.1.5 Gerar a migração (`makemigrations ai`) e rodar `migrate`.
+  - [ ] 8.1.6 Registrar `AIAnalysis` em `ai/admin.py` como somente leitura (sem add/change, com busca por email e filtro por status).
+  - [x] 8.1.7 Confirmar `'ai.apps.AiConfig'` em `INSTALLED_APPS`.
+  - [ ] 8.1.8 Criar `ai/services/__init__.py` e `ai/agents/__init__.py` para os novos pacotes.
+
+- [ ] **8.2 Dependências e configuração da IA**
+  - [x] 8.2.1 Confirmar `langchain==1.5.3` e `langchain-groq==1.2.1` no `requirements.txt` e instalados no `venv` (já presentes).
+  - [x] 8.2.2 Acrescentar `GROQ_API_KEY` e `AI_MODEL_NAME` ao `.env` e ao `.env.example` e expô-los em `core/settings.py` (a base do `.env` vem da Sprint 1, tarefa 1.5).
+  - [ ] 8.2.3 Definir a temperatura do modelo como `0`.
+
+- [ ] **8.3 Tools de consulta ao banco**
+  - [ ] 8.3.1 Em `ai/agents/finance_insight_agent.py`, criar uma factory `build_finance_tools(user)` que devolve tools com o `user` capturado por closure.
+  - [ ] 8.3.2 Implementar `get_account_balances` com o saldo atual de cada conta do usuário.
+  - [ ] 8.3.3 Implementar `get_period_summary(period_start, period_end)` com total de entradas, total de saídas e resultado.
+  - [ ] 8.3.4 Implementar `get_expenses_by_category(period_start, period_end)` agrupado por categoria e ordenado do maior para o menor.
+  - [ ] 8.3.5 Implementar `get_recent_transactions(limit=10)` com data, descrição, categoria, conta, tipo e valor.
+  - [ ] 8.3.6 Usar `@tool` do LangChain e docstrings em português descrevendo quando usar cada tool.
+  - [ ] 8.3.7 Garantir que nenhuma tool recebe usuário como parâmetro e que todo queryset é filtrado por `user`.
+  - [ ] 8.3.8 Retornar texto curto, com valores formatados em reais e sem dados de outros usuários.
+
+- [ ] **8.4 Agente LangChain**
+  - [ ] 8.4.1 Criar `finance_insight_agent.py` com `ChatGroq` (`model=settings.AI_MODEL_NAME`, `temperature=0`, `api_key=settings.GROQ_API_KEY`).
+  - [ ] 8.4.2 Escrever o system prompt em português: papel de analista financeiro, uso obrigatório das tools, proibição de inventar valores e de recomendar investimentos específicos, resposta com diagnóstico e dicas práticas em reais.
+  - [ ] 8.4.3 Criar o agente com `create_agent` de `langchain.agents`, passando modelo, tools e system prompt.
+  - [ ] 8.4.4 Expor `run_finance_agent(user, period_start, period_end)` que invoca o agente e devolve o texto da última mensagem.
+  - [ ] 8.4.5 Validar a configuração: sem `GROQ_API_KEY`, levantar erro claro em vez de chamar a API.
+
+- [ ] **8.5 Camada de serviço**
+  - [ ] 8.5.1 Criar `ai/services/analysis_service.py`.
+  - [ ] 8.5.2 Implementar `generate_analysis_for_user(user, period_start=None, period_end=None)`, usando o mês corrente como período padrão.
+  - [ ] 8.5.3 Criar o `AIAnalysis` com `status='pending'` antes de chamar o agente.
+  - [ ] 8.5.4 Em caso de sucesso, salvar `content` e mudar o status para `completed`.
+  - [ ] 8.5.5 Em caso de exceção, salvar `status='failed'`, `error_message` e registrar o erro com `logging`, sem relançar.
+  - [ ] 8.5.6 Implementar `generate_analyses_for_all_users()` iterando usuários ativos com pelo menos uma transação.
+  - [ ] 8.5.7 Retornar o `AIAnalysis` criado para o command e para uso em shell.
+
+- [ ] **8.6 Django Command `run_finance_analysis`**
+  - [ ] 8.6.1 Criar `ai/management/__init__.py`, `ai/management/commands/__init__.py` e `ai/management/commands/run_finance_analysis.py`.
+  - [ ] 8.6.2 Criar `Command(BaseCommand)` com `help` em português e argumento opcional `--user` (email).
+  - [ ] 8.6.3 Buscar o usuário por email e emitir `CommandError` em português quando não existir.
+  - [ ] 8.6.4 Sem `--user`, chamar `generate_analyses_for_all_users()`.
+  - [ ] 8.6.5 Imprimir resumo: analisados, concluídos, falhas e o id de cada `AIAnalysis`.
+  - [ ] 8.6.6 Conferir que o comando funciona com `python manage.py run_finance_analysis --user <email>` e que não cria endpoint nem agendamento.
+
+- [ ] **8.7 Exibição no dashboard**
+  - [ ] 8.7.1 Em `DashboardView.get_context_data`, adicionar `latest_ai_analysis` com a última `AIAnalysis` `completed` do usuário.
+  - [ ] 8.7.2 Criar o cartão **Análise com IA** em `templates/core/dashboard.html`, com o texto renderizado por `linebreaks`, período e data.
+  - [ ] 8.7.3 Exibir estado vazio no cartão quando o usuário não tiver análise concluída.
+  - [ ] 8.7.4 Garantir que análises `failed` ou `pending` não apareçam no dashboard.
+  - [ ] 8.7.5 Validar a responsividade do cartão em 320 px, 768 px e 1280 px.
+
+- [x] **8.8 Documentação**
+  - [x] 8.8.1 Criar `docs/agente-de-ia-financeiro.md` com funcionamento, fluxo, command, integração, manutenção e expansão.
+  - [x] 8.8.2 Adicionar o documento ao índice em `docs/readme.md`.
+  - [x] 8.8.3 Atualizar `docs/estrutura-e-arquitetura.md` e `docs/stack-e-ambiente.md` com a app `ai` e as novas dependências.
+  - [x] 8.8.4 Criar `agents/ai_integration_expert.md` como agente de referência para novas integrações de IA.
+  - [x] 8.8.5 Adicionar o agente ao índice em `agents/README.md`.
+  - [x] 8.8.6 Registrar a Sprint 8 em `docs/fluxo-de-desenvolvimento.md`.
+
+- [ ] **8.9 Validação**
+  - [ ] 8.9.1 Rodar `python manage.py check` sem erros.
+  - [ ] 8.9.2 Rodar o command para um usuário com transações e conferir o registro `completed`.
+  - [ ] 8.9.3 Rodar o command sem `GROQ_API_KEY` e confirmar a mensagem de erro e a ausência de análise.
+  - [ ] 8.9.4 Conferir o cartão no dashboard com e sem análise.
+  - [ ] 8.9.5 Revisar as tools para garantir isolamento total por usuário.
+
+---
+
+### [x] Sprint 9 — Transações
 
 **Objetivo:** CRUD de transações com filtros e paginação.
 
-- [x] **8.1 Model**
-  - [x] 8.1.1 Em `transactions/models.py`, criar `Transaction` com `user` (FK), `account` (FK, `PROTECT`), `category` (FK, `PROTECT`), `transaction_type` (choices: entrada, saída), `amount` (`DecimalField`, 2 casas), `date`, `description`, `created_at`, `updated_at`.
-  - [x] 8.1.2 Adicionar validador de valor mínimo (`amount > 0`).
-  - [x] 8.1.3 Implementar `clean()` garantindo que o tipo da categoria seja igual ao tipo da transação.
-  - [x] 8.1.4 Implementar `__str__` e `Meta.ordering = ['-date', '-created_at']`.
-  - [x] 8.1.5 Gerar a migração e rodar `migrate`.
-  - [x] 8.1.6 Registrar em `transactions/admin.py`.
-  - [x] 8.1.7 Confirmar que `Account.current_balance` já reflete as transações.
+- [x] **9.1 Model**
+  - [x] 9.1.1 Em `transactions/models.py`, criar `Transaction` com `user` (FK), `account` (FK, `PROTECT`), `category` (FK, `PROTECT`), `transaction_type` (choices: entrada, saída), `amount` (`DecimalField`, 2 casas), `date`, `description`, `created_at`, `updated_at`.
+  - [x] 9.1.2 Adicionar validador de valor mínimo (`amount > 0`).
+  - [x] 9.1.3 Implementar `clean()` garantindo que o tipo da categoria seja igual ao tipo da transação.
+  - [x] 9.1.4 Implementar `__str__` e `Meta.ordering = ['-date', '-created_at']`.
+  - [x] 9.1.5 Gerar a migração e rodar `migrate`.
+  - [x] 9.1.6 Registrar em `transactions/admin.py`.
+  - [x] 9.1.7 Confirmar que `Account.current_balance` já reflete as transações.
 
-- [x] **8.2 Formulário**
-  - [x] 8.2.1 Criar `TransactionForm` com `StyledFormMixin` e campos `transaction_type`, `account`, `category`, `amount`, `date`, `description`.
-  - [x] 8.2.2 Receber `user` no `__init__` para limitar os querysets de `account` e `category` ao usuário.
-  - [x] 8.2.3 Usar `DateInput` com `type='date'`.
-  - [x] 8.2.4 Validar a coerência entre tipo da transação e tipo da categoria com mensagem em português.
+- [x] **9.2 Formulário**
+  - [x] 9.2.1 Criar `TransactionForm` com `StyledFormMixin` e campos `transaction_type`, `account`, `category`, `amount`, `date`, `description`.
+  - [x] 9.2.2 Receber `user` no `__init__` para limitar os querysets de `account` e `category` ao usuário.
+  - [x] 9.2.3 Usar `DateInput` com `type='date'`.
+  - [x] 9.2.4 Validar a coerência entre tipo da transação e tipo da categoria com mensagem em português.
 
-- [x] **8.3 Filtros**
-  - [x] 8.3.1 Criar `TransactionFilterForm` (`forms.Form`, método GET) com tipo, conta, categoria, data inicial e data final, todos opcionais.
-  - [x] 8.3.2 Limitar contas e categorias do filtro ao usuário.
+- [x] **9.3 Filtros**
+  - [x] 9.3.1 Criar `TransactionFilterForm` (`forms.Form`, método GET) com tipo, conta, categoria, data inicial e data final, todos opcionais.
+  - [x] 9.3.2 Limitar contas e categorias do filtro ao usuário.
 
-- [x] **8.4 Views**
-  - [x] 8.4.1 Criar `TransactionListView` com `UserOwnedMixin`, `paginate_by = 10` e aplicação dos filtros no `get_queryset()`.
-  - [x] 8.4.2 Enviar o formulário de filtro e o texto dos filtros ativos no contexto.
-  - [x] 8.4.3 Criar `TransactionCreateView` passando `user` ao form.
-  - [x] 8.4.4 Criar `TransactionUpdateView` passando `user` ao form.
-  - [x] 8.4.5 Criar `TransactionDeleteView` com mensagem de sucesso.
-  - [x] 8.4.6 Criar `transactions/urls.py` e incluir em `core/urls.py`.
+- [x] **9.4 Views**
+  - [x] 9.4.1 Criar `TransactionListView` com `UserOwnedMixin`, `paginate_by = 10` e aplicação dos filtros no `get_queryset()`.
+  - [x] 9.4.2 Enviar o formulário de filtro e o texto dos filtros ativos no contexto.
+  - [x] 9.4.3 Criar `TransactionCreateView` passando `user` ao form.
+  - [x] 9.4.4 Criar `TransactionUpdateView` passando `user` ao form.
+  - [x] 9.4.5 Criar `TransactionDeleteView` com mensagem de sucesso.
+  - [x] 9.4.6 Criar `transactions/urls.py` e incluir em `core/urls.py`.
 
-- [x] **8.5 Templates**
-  - [x] 8.5.1 Criar `templates/transactions/transaction_list.html` com formulário de filtros em grid responsivo.
-  - [x] 8.5.2 Tabela com data, descrição, categoria, conta, badge de tipo e valor colorido.
-  - [x] 8.5.3 Incluir `components/pagination.html` preservando os parâmetros de filtro na query string.
-  - [x] 8.5.4 Estado vazio com botão **Nova transação**.
-  - [x] 8.5.5 Criar `transaction_form.html` e `transaction_confirm_delete.html`.
-  - [x] 8.5.6 Adicionar o link **Transações** na navbar.
-  - [x] 8.5.7 Validar manualmente o isolamento de dados entre usuários.
+- [x] **9.5 Templates**
+  - [x] 9.5.1 Criar `templates/transactions/transaction_list.html` com formulário de filtros em grid responsivo.
+  - [x] 9.5.2 Tabela com data, descrição, categoria, conta, badge de tipo e valor colorido.
+  - [x] 9.5.3 Incluir `components/pagination.html` preservando os parâmetros de filtro na query string.
+  - [x] 9.5.4 Estado vazio com botão **Nova transação**.
+  - [x] 9.5.5 Criar `transaction_form.html` e `transaction_confirm_delete.html`.
+  - [x] 9.5.6 Adicionar o link **Transações** na navbar.
+  - [x] 9.5.7 Validar manualmente o isolamento de dados entre usuários.
 
 ---
 
-### [x] Sprint 9 — Dashboard completo
+### [x] Sprint 10 — Dashboard completo
 
 **Objetivo:** consolidar as informações financeiras do usuário.
 
-- [x] **9.1 Dados do dashboard**
-  - [x] 9.1.1 Em `DashboardView.get_context_data`, calcular o saldo total (soma dos saldos das contas ativas do usuário).
-  - [x] 9.1.2 Calcular o total de entradas do mês corrente.
-  - [x] 9.1.3 Calcular o total de saídas do mês corrente.
-  - [x] 9.1.4 Buscar as 5 últimas transações.
-  - [x] 9.1.5 Buscar as contas do usuário com saldo atual.
+- [x] **10.1 Dados do dashboard**
+  - [x] 10.1.1 Em `DashboardView.get_context_data`, calcular o saldo total (soma dos saldos das contas ativas do usuário).
+  - [x] 10.1.2 Calcular o total de entradas do mês corrente.
+  - [x] 10.1.3 Calcular o total de saídas do mês corrente.
+  - [x] 10.1.4 Buscar as 5 últimas transações.
+  - [x] 10.1.5 Buscar as contas do usuário com saldo atual.
 
-- [x] **9.2 Interface**
-  - [x] 9.2.1 Cartão **Saldo total** com gradiente de destaque.
-  - [x] 9.2.2 Cartão **Entradas do mês** em verde.
-  - [x] 9.2.3 Cartão **Saídas do mês** em vermelho.
-  - [x] 9.2.4 Lista **Minhas contas** com saldo por conta.
-  - [x] 9.2.5 Tabela **Últimas transações** com link **Ver todas**.
-  - [x] 9.2.6 Botões de atalho **Nova transação** e **Nova conta**.
-  - [x] 9.2.7 Estado vazio orientando o usuário a cadastrar a primeira conta.
-  - [x] 9.2.8 Formatar valores em reais (`R$ 1.234,56`) com `localize`/`floatformat`.
+- [x] **10.2 Interface**
+  - [x] 10.2.1 Cartão **Saldo total** com gradiente de destaque.
+  - [x] 10.2.2 Cartão **Entradas do mês** em verde.
+  - [x] 10.2.3 Cartão **Saídas do mês** em vermelho.
+  - [x] 10.2.4 Lista **Minhas contas** com saldo por conta.
+  - [x] 10.2.5 Tabela **Últimas transações** com link **Ver todas**.
+  - [x] 10.2.6 Botões de atalho **Nova transação** e **Nova conta**.
+  - [x] 10.2.7 Estado vazio orientando o usuário a cadastrar a primeira conta.
+  - [x] 10.2.8 Formatar valores em reais (`R$ 1.234,56`) com `localize`/`floatformat`.
 
-- [x] **9.3 Revisão visual e funcional**
-  - [x] 9.3.1 Revisar todas as telas em 320 px, 768 px e 1280 px.
-  - [x] 9.3.2 Conferir que todos os textos da interface estão em português.
-  - [x] 9.3.3 Conferir que todas as telas usam os mesmos componentes e o mesmo padrão visual.
-  - [x] 9.3.4 Revisar o código inteiro: aspas simples, PEP 8, nomes em inglês.
-  - [x] 9.3.5 Percorrer manualmente todos os fluxos do flowchart da seção 2.2.
+- [x] **10.3 Revisão visual e funcional**
+  - [x] 10.3.1 Revisar todas as telas em 320 px, 768 px e 1280 px.
+  - [x] 10.3.2 Conferir que todos os textos da interface estão em português.
+  - [x] 10.3.3 Conferir que todas as telas usam os mesmos componentes e o mesmo padrão visual.
+  - [x] 10.3.4 Revisar o código inteiro: aspas simples, PEP 8, nomes em inglês.
+  - [x] 10.3.5 Percorrer manualmente todos os fluxos do flowchart da seção 2.2.
 
 ---
 
-### [x] Sprint 10 — Testes (sprint final)
+### [x] Sprint 11 — Testes (sprint final)
 
 **Objetivo:** cobrir as regras principais com testes automatizados.
 
-- [x] **10.1 Testes de usuários**
-  - [x] 10.1.1 Criar usuário com email e senha.
-  - [x] 10.1.2 Impedir email duplicado.
-  - [x] 10.1.3 Login por email com credenciais válidas e inválidas.
-  - [x] 10.1.4 Cadastro cria perfil automaticamente (signal).
+- [x] **11.1 Testes de usuários**
+  - [x] 11.1.1 Criar usuário com email e senha.
+  - [x] 11.1.2 Impedir email duplicado.
+  - [x] 11.1.3 Login por email com credenciais válidas e inválidas.
+  - [x] 11.1.4 Cadastro cria perfil automaticamente (signal).
 
-- [x] **10.2 Testes de contas e categorias**
-  - [x] 10.2.1 CRUD de contas do próprio usuário.
-  - [x] 10.2.2 Cálculo de `current_balance`.
-  - [x] 10.2.3 Usuário não acessa conta de outro usuário (404).
-  - [x] 10.2.4 CRUD de categorias e restrição de duplicidade.
-  - [x] 10.2.5 Bloqueio de exclusão com transações vinculadas.
+- [x] **11.2 Testes de contas e categorias**
+  - [x] 11.2.1 CRUD de contas do próprio usuário.
+  - [x] 11.2.2 Cálculo de `current_balance`.
+  - [x] 11.2.3 Usuário não acessa conta de outro usuário (404).
+  - [x] 11.2.4 CRUD de categorias e restrição de duplicidade.
+  - [x] 11.2.5 Bloqueio de exclusão com transações vinculadas.
 
-- [x] **10.3 Testes de transações**
-  - [x] 10.3.1 Criar transação válida.
-  - [x] 10.3.2 Rejeitar valor menor ou igual a zero.
-  - [x] 10.3.3 Rejeitar categoria de tipo diferente.
-  - [x] 10.3.4 Filtros por tipo, conta, categoria e período.
-  - [x] 10.3.5 Isolamento entre usuários.
+- [x] **11.3 Testes de transações**
+  - [x] 11.3.1 Criar transação válida.
+  - [x] 11.3.2 Rejeitar valor menor ou igual a zero.
+  - [x] 11.3.3 Rejeitar categoria de tipo diferente.
+  - [x] 11.3.4 Filtros por tipo, conta, categoria e período.
+  - [x] 11.3.5 Isolamento entre usuários.
 
-- [x] **10.4 Testes de dashboard e acesso**
-  - [x] 10.4.1 Totais do dashboard calculados corretamente.
-  - [x] 10.4.2 Rotas internas redirecionam para login sem autenticação.
-  - [x] 10.4.3 Usuário autenticado é redirecionado da página pública ao dashboard.
-  - [x] 10.4.4 Rodar `python manage.py test` e corrigir falhas.
+- [x] **11.4 Testes de dashboard e acesso**
+  - [x] 11.4.1 Totais do dashboard calculados corretamente.
+  - [x] 11.4.2 Rotas internas redirecionam para login sem autenticação.
+  - [x] 11.4.3 Usuário autenticado é redirecionado da página pública ao dashboard.
+  - [x] 11.4.4 Rodar `python manage.py test` e corrigir falhas.
 
 ---
 
-### Sprint 11 — Docker (sprint final)
+### Sprint 12 — Docker (sprint final)
 
 **Objetivo:** empacotar o projeto para execução em container.
 
-- [ ] **11.1 Imagem**
-  - [ ] 11.1.1 Criar `Dockerfile` com imagem Python slim, instalação de `requirements.txt` e `CMD` para `runserver`.
-  - [ ] 11.1.2 Criar `.dockerignore`.
+- [ ] **12.1 Imagem**
+  - [ ] 12.1.1 Criar `Dockerfile` com imagem Python slim, instalação de `requirements.txt` e `CMD` para `runserver`.
+  - [ ] 12.1.2 Criar `.dockerignore`.
 
-- [ ] **11.2 Compose**
-  - [ ] 11.2.1 Criar `docker-compose.yml` com um único serviço `web`.
-  - [ ] 11.2.2 Mapear a porta 8000 e montar volume para persistir o `db.sqlite3`.
-  - [ ] 11.2.3 Executar `migrate` na inicialização.
+- [ ] **12.2 Compose**
+  - [ ] 12.2.1 Criar `docker-compose.yml` com um único serviço `web`.
+  - [ ] 12.2.2 Mapear a porta 8000 e montar volume para persistir o `db.sqlite3`.
+  - [ ] 12.2.3 Executar `migrate` na inicialização.
 
-- [ ] **11.3 Validação**
-  - [ ] 11.3.1 Subir com `docker compose up` e percorrer os fluxos principais.
-  - [ ] 11.3.2 Documentar os comandos de execução no `README.md`.
+- [ ] **12.3 Validação**
+  - [ ] 12.3.1 Subir com `docker compose up` e percorrer os fluxos principais.
+  - [ ] 12.3.2 Documentar os comandos de execução no `README.md`.

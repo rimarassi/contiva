@@ -6,12 +6,15 @@ Stack: Python 3.14.5, Django 6.1.4, virtualenv in `venv/`. Windows/PowerShell en
 
 ## Current state
 
-- Sprints 1–5 complete. `users` has the custom `User` (email as `USERNAME_FIELD`), `UserManager`, custom admin, `SignUpForm`, `EmailAuthenticationForm`, `SignUpView`, `CustomLoginView`, native `LogoutView` and `users/urls.py`. `profiles` has `Profile` (OneToOne with `User`, `related_name='profile'`), created automatically by `post_save` signal, plus detail/update views, `ProfileForm` and `profiles/urls.py`.
-- Routes: `/admin/`, `users/` (`cadastro/`, `login/`, `logout/`), public home `/`, `/dashboard/`, and `perfil/` (`''` detail, `editar/` update).
-- `core/settings.py` is localized (`pt-br`, `America/Sao_Paulo`, root `templates/` dir, apps via AppConfig) and defines `AUTH_USER_MODEL = 'users.User'`, `LOGIN_URL = 'users:login'`, `LOGIN_REDIRECT_URL = '/dashboard/'`, `LOGOUT_REDIRECT_URL = '/'`.
-- Apps `accounts`, `categories`, and `transactions` are still empty skeletons: no models, views, forms, app URLs, or templates.
-- `templates/` holds `base.html`, `components/`, and the `users/`, `core/` and `profiles/` app templates.
-- No CI, lint, formatter, Docker, or written tests. `tests.py` files are placeholders.
+- Sprints 1–7 and 9–11 complete. Sprint 8 (AI financial agent) is specified but not implemented; Sprint 12 (Docker) is the remaining final sprint.
+- `users` has the custom `User` (email as `USERNAME_FIELD`), `UserManager`, custom admin, `SignUpForm`, `EmailAuthenticationForm`, `SignUpView`, `CustomLoginView`, native `LogoutView` and `users/urls.py`. `profiles` has `Profile` (OneToOne with `User`, `related_name='profile'`), created automatically by `post_save` signal, plus detail/update views, `ProfileForm` and `profiles/urls.py`.
+- `accounts`, `categories` and `transactions` are implemented: models, forms, class-based CRUD views, app URLs and templates. Transactions support filters and pagination; `Account.current_balance` is derived from them.
+- Routes: `/admin/`, `users/` (`cadastro/`, `login/`, `logout/`), public home `/`, `/dashboard/`, `perfil/` (`''` detail, `editar/` update), `contas/`, `categorias/` and `transacoes/` (each with `nova/`, `<pk>/editar/` and `<pk>/excluir/`).
+- `ai` is a skeleton: empty `models.py`, `views.py`, `admin.py` and `tests.py`, registered via `ai.apps.AiConfig`. The feature is specified in `PRD.md` §9 and `docs/agente-de-ia-financeiro.md`; LangChain is installed, but no model, service, agent or command exists.
+- `core/settings.py` is localized (`pt-br`, `America/Sao_Paulo`, root `templates/` dir, apps via AppConfig) and defines `AUTH_USER_MODEL = 'users.User'`, `LOGIN_URL = 'users:login'`, `LOGIN_REDIRECT_URL = '/dashboard/'`, `LOGOUT_REDIRECT_URL = '/'`. `SECRET_KEY`, `DEBUG` and `ALLOWED_HOSTS` come from `.env`, and `GROQ_API_KEY`/`AI_MODEL_NAME` are already read from it.
+- `templates/` holds `base.html`, `components/`, and the `users/`, `core/`, `profiles/`, `accounts/`, `categories/` and `transactions/` app templates.
+- Automated tests cover users, dashboard/access, accounts, categories and transactions; `profiles/tests.py` and `ai/tests.py` are still placeholders.
+- No CI, lint, formatter or Docker.
 - Do not assume a feature exists because `PRD.md` describes it.
 
 ## Commands
@@ -24,11 +27,14 @@ python manage.py migrate
 python manage.py test
 python manage.py test users.tests.YourTest.test_case
 python manage.py createsuperuser
+python manage.py check
 ```
 
-If activation is blocked, use `.\venv\Scripts\python.exe manage.py <command>` directly.
+If activation is blocked, use `.\venv\Scripts\python.exe manage.py <command>` directly. The AI command `run_finance_analysis` belongs to Sprint 8 and does not exist yet.
 
-`requirements.txt` is UTF-16 LE with BOM; some file readers misdetect it as binary. `Get-Content requirements.txt` works. It contains only Django and its transitive dependencies; do not add packages without need.
+Environment variables live in `.env` (git-ignored, loaded by `python-dotenv`). Copy `.env.example` to `.env` before any command; without `DJANGO_SECRET_KEY` Django refuses to start. Never commit `.env` or real keys. With `DJANGO_DEBUG=False`, settings enables SSL redirect, secure cookies and HSTS, so only use it behind HTTPS.
+
+`requirements.txt` is UTF-16 LE with BOM; some file readers misdetect it as binary. `Get-Content requirements.txt` works. It is a `pip freeze` snapshot: Django, LangChain 1.x (`langchain`, `langchain-groq`) and transitive dependencies. Do not add packages without need.
 
 ## Database / custom user
 
@@ -39,11 +45,12 @@ If activation is blocked, use `.\venv\Scripts\python.exe manage.py <command>` di
 
 ## Architecture
 
-- One app per domain: `core` (settings, root URLs, public page, dashboard, mixins), `users` (custom email auth), `profiles`, `accounts`, `categories`, `transactions`.
+- One app per domain: `core` (settings, root URLs, public page, dashboard, mixins), `users` (custom email auth), `profiles`, `accounts`, `categories`, `transactions`, and `ai` (AI financial agent: `agents/`, `services/`, `management/commands/`).
 - App URLs belong in `<app>/urls.py` with `app_name`, included from `core/urls.py`.
 - Signals belong in `<app>/signals.py` and are imported in `<app>/apps.py` `ready()`.
 - Shared ownership logic belongs in `core/mixins.py` (`UserOwnedMixin`); form widget styling in `StyledFormMixin`.
-- Templates: root `templates/`, per-app `templates/<app>/`, shared `templates/components/`. Only the empty root folder exists; `base.html` and components belong to Sprint 3.
+- AI code is layered: `<app>/agents/` (model, tools, prompt), `<app>/services/` (orchestration and persistence), `<app>/management/commands/` (entry point). Never call an LLM from a view, model, signal or template.
+- Templates: root `templates/`, per-app `templates/<app>/`, shared `templates/components/`; every screen extends `base.html`.
 
 ## Conventions that differ from defaults
 
@@ -57,11 +64,14 @@ If activation is blocked, use `.\venv\Scripts\python.exe manage.py <command>` di
 ## Scope guard
 
 - No features outside `PRD.md`: no API, charts, budgets, goals, imports, or multi-currency.
-- Docker and automated tests are final-sprint work, not now.
+- Docker is the remaining final-sprint task; automated tests already exist.
+- AI scope is limited to `PRD.md` §9: no chat, streaming, HTTP endpoint, scheduling or analysis history UI until requested.
 - Keep changes small; this project explicitly avoids over-engineering.
 
 ## Docs
 
 - `PRD.md` — requirements, data rules, design system, sprint checklist.
 - `docs/readme.md` — index of standards; update it if conventions change.
+- `docs/agente-de-ia-financeiro.md` — AI agent behavior, command, maintenance and expansion.
 - `agents/README.md` — index of the project's AI development agents.
+- `agents/ai_integration_expert.md` — reference for building new LangChain/Django integrations.

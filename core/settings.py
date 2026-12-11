@@ -10,22 +10,35 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
+
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Local environment variables live in .env, which is never versioned.
+load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-)w(z(k2@aclr@8mk#&ws)$y)k6(@w()d^x8c1kehf+moz08krz'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '')
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False').strip().lower() in {
+    '1',
+    'true',
+    'yes',
+    'on',
+}
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',')
+    if host.strip()
+]
 
 
 # Application definition
@@ -43,6 +56,7 @@ INSTALLED_APPS = [
     'profiles.apps.ProfilesConfig',
     'transactions.apps.TransactionsConfig',
     'users.apps.UsersConfig',
+    'ai.apps.AiConfig',
 ]
 
 MIDDLEWARE = [
@@ -138,3 +152,26 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+
+# AI financial agent (Sprint 8)
+# https://console.groq.com/keys
+
+GROQ_API_KEY = os.environ.get('GROQ_API_KEY', '')
+
+AI_MODEL_NAME = os.environ.get(
+    'AI_MODEL_NAME',
+    'openai/gpt-oss-120b',
+)
+
+
+# Production security
+# https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
+# Enabled automatically only when DEBUG is False.
+
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True

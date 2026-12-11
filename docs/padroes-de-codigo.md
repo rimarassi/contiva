@@ -34,6 +34,8 @@
 - Senhas sempre com hash, usando os validadores nativos do Django.
 - Garantir que cada usuário só acesse e altere os próprios dados.
 - Não expor dados de um usuário para outro em listagens, detalhes, edições ou exclusões.
+- Nunca versionar segredos: chaves, tokens e senhas ficam no `.env`, ignorado pelo git, e são lidos por `core/settings.py` com `python-dotenv`.
+- Manter o `.env.example` atualizado com os nomes das variáveis, sempre sem valores reais.
 
 ## Valores monetários
 
@@ -56,8 +58,9 @@
 
 ## Testes e Docker
 
-- Os arquivos `tests.py` existem, mas ainda não há testes escritos.
-- Testes automatizados e Docker ficam para as sprints finais, conforme o [PRD](../PRD.md).
+- Os testes automatizados cobrem usuários, acesso, contas, categorias, transações e dashboard.
+- `profiles/tests.py` e `ai/tests.py` ainda são placeholders.
+- Docker é a tarefa final restante, conforme o [PRD](../PRD.md).
 
 ## Checklist antes de concluir uma tarefa
 

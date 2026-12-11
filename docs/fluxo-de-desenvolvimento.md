@@ -6,17 +6,18 @@ O desenvolvimento é dividido em sprints definidas no [PRD](../PRD.md). Cada tar
 
 | Sprint | Objetivo | Estado |
 |--------|----------|--------|
-| 1 — Setup do projeto | Django rodando, apps criadas e configurações base. | Concluída |
+| 1 — Setup do projeto | Django rodando, apps criadas, configurações base e variáveis de ambiente. | Concluída |
 | 2 — Usuários e autenticação | Cadastro, login e logout com email. | Concluída |
-| 3 — Design system e layout base | Base visual única para todas as telas. | Não iniciada |
-| 4 — Site público e dashboard | Página pública e dashboard acessível após login. | Não iniciada |
-| 5 — Perfis | Perfil criado automaticamente e editável. | Não iniciada |
-| 6 — Contas bancárias | CRUD completo de contas com saldo. | Não iniciada |
-| 7 — Categorias | CRUD de categorias de entrada e saída. | Não iniciada |
-| 8 — Transações | CRUD de transações com filtros e paginação. | Não iniciada |
-| 9 — Dashboard completo | Consolidação das informações financeiras. | Não iniciada |
-| 10 — Testes | Testes automatizados das regras principais. | Não iniciada |
-| 11 — Docker | Empacotamento do projeto em container. | Não iniciada |
+| 3 — Design system e layout base | Base visual única para todas as telas. | Concluída |
+| 4 — Site público e dashboard | Página pública e dashboard acessível após login. | Concluída |
+| 5 — Perfis | Perfil criado automaticamente e editável. | Concluída |
+| 6 — Contas bancárias | CRUD completo de contas com saldo. | Concluída |
+| 7 — Categorias | CRUD de categorias de entrada e saída. | Concluída |
+| 8 — Agente de IA financeiro | Análises personalizadas com LangChain 1.0, Groq e histórico. | Em andamento (dependências, variáveis da IA e documentação concluídas) |
+| 9 — Transações | CRUD de transações com filtros e paginação. | Concluída |
+| 10 — Dashboard completo | Consolidação das informações financeiras. | Concluída |
+| 11 — Testes | Testes automatizados das regras principais. | Concluída |
+| 12 — Docker | Empacotamento do projeto em container. | Não iniciada |
 
 ## Estado da Sprint 1
 
@@ -31,6 +32,9 @@ Sprint concluída:
 - `LANGUAGE_CODE = 'pt-br'` e `TIME_ZONE = 'America/Sao_Paulo'`.
 - `TEMPLATES['DIRS'] = [BASE_DIR / 'templates']` e pasta `templates/` criada na raiz (vazia).
 - `core/urls.py` com `admin/` e comentário indicando os futuros `include()`.
+- `.env` local (não versionado) e `.env.example` versionado, carregados por `python-dotenv` em `core/settings.py`.
+- `SECRET_KEY`, `DEBUG` e `ALLOWED_HOSTS` lidos de `DJANGO_SECRET_KEY`, `DJANGO_DEBUG` e `DJANGO_ALLOWED_HOSTS`, com falha explícita sem a chave secreta.
+- Proteções de HTTPS (redirect, cookies seguros e HSTS) ativadas quando `DJANGO_DEBUG=False`.
 - `python manage.py check` sem problemas.
 
 ## Estado da Sprint 2
@@ -47,9 +51,10 @@ Sprint concluída:
 
 ## Próximos passos
 
-1. Iniciar a Sprint 3 pelo `base.html` e pelos componentes compartilhados.
-2. Criar `templates/users/login.html` e `signup.html` integrados a `SignUpView` e `CustomLoginView`.
-3. Seguir a ordem das sprints do PRD, sem antecipar funcionalidades.
+1. Dependências e variáveis da IA configuradas e documentação da Sprint 8 concluída; seguir pelo modelo `AIAnalysis` e pela camada de serviço em `ai/`.
+2. Implementar as tools, o agente LangChain e o command `run_finance_analysis`.
+3. Exibir a última análise no dashboard e validar o fluxo com dados reais de um usuário.
+4. Depois da Sprint 8, concluir a Sprint 12 (Docker), sem antecipar funcionalidades.
 
 ## Critérios gerais de conclusão
 
