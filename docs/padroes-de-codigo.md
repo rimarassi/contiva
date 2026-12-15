@@ -45,7 +45,7 @@
 
 ## Banco de dados
 
-- Usar apenas o SQLite padrão do Django.
+- Usar SQLite por padrão no ambiente local; PostgreSQL é habilitado com `ENVIRONMENT=prd` (execução em Docker).
 - Toda alteração de model deve gerar migração (`makemigrations`) e ser aplicada (`migrate`).
 - O model de usuário customizado deve ser definido em `AUTH_USER_MODEL` antes da primeira migração.
 

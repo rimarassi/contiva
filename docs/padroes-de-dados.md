@@ -7,7 +7,7 @@
 - Todo model possui `created_at` (`auto_now_add=True`) e `updated_at` (`auto_now=True`).
 - Todo model implementa `__str__`.
 - Valores monetários usam `DecimalField` com 2 casas decimais, nunca `FloatField`.
-- O banco é o SQLite padrão do Django.
+- O banco local padrão é o SQLite do Django; PostgreSQL é usado quando `ENVIRONMENT=prd` (ex.: Docker).
 
 ## Usuário
 

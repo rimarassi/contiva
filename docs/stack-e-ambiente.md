@@ -7,7 +7,7 @@
 | Linguagem | Python 3.14.5 |
 | Framework | Django 6.1.4 |
 | Frontend | Django Template Language + TailwindCSS |
-| Banco de dados | SQLite (`db.sqlite3`) |
+| Banco de dados | SQLite (`db.sqlite3`) local; PostgreSQL opcional no Docker |
 | Autenticação | `django.contrib.auth` (modelo de usuário customizado previsto) |
 | Views | Class Based Views nativas do Django |
 
@@ -25,6 +25,8 @@ tzdata==2026.6
 ```
 
 O **agente de IA (Sprint 8)** usa `langchain` e `langchain-groq`, instalados e registrados no `requirements.txt`: `langchain==1.5.3` e `langchain-groq==1.2.1` (família LangChain 1.x), com `groq`, `langgraph` e `pydantic` entre as dependências transitivas. Veja [Agente de IA financeiro](agente-de-ia-financeiro.md).
+
+O suporte a **PostgreSQL** usa `psycopg[binary]` (`psycopg==3.3.10` e `psycopg-binary==3.3.10` no `requirements.txt`), ativado apenas quando `ENVIRONMENT=prd`.
 
 ## Instalação
 
@@ -55,6 +57,12 @@ Configurações sensíveis e específicas do ambiente ficam em `.env`, na raiz d
 | `DJANGO_ALLOWED_HOSTS` | Não (padrão vazio) | Lista separada por vírgulas, ex.: `127.0.0.1,localhost`. |
 | `GROQ_API_KEY` | Para usar o agente de IA | Chave da Groq usada pelo agente; sem ela o `run_finance_analysis` falha. |
 | `AI_MODEL_NAME` | Não | Modelo do agente; padrão `openai/gpt-oss-120b`. |
+| `ENVIRONMENT` | Não (padrão `dev`) | `dev` usa SQLite local; `prd` usa PostgreSQL (ex.: Docker). |
+| `POSTGRES_DB` | Com `ENVIRONMENT=prd` | Nome do banco PostgreSQL. |
+| `POSTGRES_USER` | Com `ENVIRONMENT=prd` | Usuário do PostgreSQL. |
+| `POSTGRES_PASSWORD` | Com `ENVIRONMENT=prd` | Senha do PostgreSQL. |
+| `POSTGRES_HOST` | Com `ENVIRONMENT=prd` | Host do banco (no Docker Compose, use o nome do serviço, ex.: `db`). |
+| `POSTGRES_PORT` | Não | Porta do PostgreSQL; padrão `5432`. |
 
 Regras:
 
@@ -97,7 +105,7 @@ Definidas em `core/settings.py`:
 | `SECRET_KEY` | `DJANGO_SECRET_KEY` do `.env` |
 | `DEBUG` | `DJANGO_DEBUG` do `.env` (`True` no ambiente local) |
 | `ALLOWED_HOSTS` | `DJANGO_ALLOWED_HOSTS` do `.env` |
-| `DATABASES` | SQLite em `BASE_DIR / 'db.sqlite3'` |
+| `DATABASES` | SQLite em `BASE_DIR / 'db.sqlite3'` por padrão; PostgreSQL quando `ENVIRONMENT=prd` |
 | `INSTALLED_APPS` | Apps padrão do Django + `accounts.apps.AccountsConfig`, `ai.apps.AiConfig`, `categories.apps.CategoriesConfig`, `profiles.apps.ProfilesConfig`, `transactions.apps.TransactionsConfig`, `users.apps.UsersConfig` |
 | `TEMPLATES['DIRS']` | `[BASE_DIR / 'templates']` |
 | `TEMPLATES['APP_DIRS']` | `True` |

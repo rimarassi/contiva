@@ -143,7 +143,7 @@ flowchart TD
 | RNF03 | Arquitetura de código | Class Based Views e recursos nativos do Django sempre que possível. |
 | RNF04 | Organização | Cada domínio em uma app Django separada. |
 | RNF05 | Signals | Quando usados, ficam em `signals.py` dentro da app correspondente. |
-| RNF06 | Banco de dados | Apenas SQLite padrão do Django. |
+| RNF06 | Banco de dados | SQLite padrão do Django no ambiente local; PostgreSQL opcional no Docker. |
 | RNF07 | Models | Toda tabela possui `created_at` e `updated_at`. |
 | RNF08 | Idioma da interface | Todo texto exibido ao usuário em português brasileiro. |
 | RNF09 | Responsividade | Layout funcional de 320 px (mobile) até telas grandes de desktop. |
@@ -165,7 +165,7 @@ flowchart TD
 | Linguagem | Python 3.14+ |
 | Framework | Django 6+ (full stack) |
 | Frontend | Django Template Language + TailwindCSS |
-| Banco de dados | SQLite (padrão do Django) |
+| Banco de dados | SQLite (padrão local) ou PostgreSQL (Docker) |
 | Autenticação | `django.contrib.auth` com model de usuário customizado (login por email) |
 | Views | Class Based Views nativas (`TemplateView`, `ListView`, `CreateView`, `UpdateView`, `DeleteView`, `LoginView`, `LogoutView`) |
 | Agente de IA | LangChain 1.x com `langchain-groq` e API da Groq (modelo `openai/gpt-oss-120b`) |

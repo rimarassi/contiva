@@ -421,19 +421,25 @@
 
 ---
 
-### Sprint 12 — Docker (sprint final)
+### [x] Sprint 12 — Docker (sprint final)
 
-**Objetivo:** empacotar o projeto para execução em container.
+**Objetivo:** empacotar o projeto para execução em container, usando PostgreSQL.
 
-- [ ] **12.1 Imagem**
-  - [ ] 12.1.1 Criar `Dockerfile` com imagem Python slim, instalação de `requirements.txt` e `CMD` para `runserver`.
-  - [ ] 12.1.2 Criar `.dockerignore`.
+- [x] **12.0 Preparação para PostgreSQL (concluída)**
+  - [x] 12.0.1 Suportar `ENVIRONMENT=prd` em `core/settings.py`, mantendo SQLite como padrão local (`ENVIRONMENT=dev`).
+  - [x] 12.0.2 Adicionar `psycopg[binary]` ao `requirements.txt` e documentar as variáveis `POSTGRES_*`.
+  - [x] 12.0.3 Configurar credenciais locais seguras de PostgreSQL no `.env` (arquivo não versionado).
 
-- [ ] **12.2 Compose**
-  - [ ] 12.2.1 Criar `docker-compose.yml` com um único serviço `web`.
-  - [ ] 12.2.2 Mapear a porta 8000 e montar volume para persistir o `db.sqlite3`.
-  - [ ] 12.2.3 Executar `migrate` na inicialização.
+- [x] **12.1 Imagem**
+  - [x] 12.1.1 Criar `Dockerfile` com imagem Python slim, instalação de `requirements.txt` e `CMD` para `runserver`.
+  - [x] 12.1.2 Criar `.dockerignore`.
 
-- [ ] **12.3 Validação**
-  - [ ] 12.3.1 Subir com `docker compose up` e percorrer os fluxos principais.
-  - [ ] 12.3.2 Documentar os comandos de execução no `README.md`.
+- [x] **12.2 Compose**
+  - [x] 12.2.1 Criar `docker-compose.yml` com os serviços `web` e `db` (PostgreSQL).
+  - [x] 12.2.2 Configurar o serviço `db` com as variáveis `POSTGRES_DB`, `POSTGRES_USER` e `POSTGRES_PASSWORD` e volume para persistir os dados do PostgreSQL.
+  - [x] 12.2.3 Configurar o serviço `web` com `ENVIRONMENT=prd`, `POSTGRES_HOST=db`, porta 8000 e dependência do serviço `db` (com healthcheck).
+  - [x] 12.2.4 Executar `migrate` na inicialização do serviço `web`.
+
+- [x] **12.3 Validação**
+  - [x] 12.3.1 Subir com `docker compose up` e percorrer os fluxos principais.
+  - [x] 12.3.2 Documentar os comandos de execução no `README.md`.
