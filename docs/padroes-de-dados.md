@@ -66,4 +66,4 @@ python manage.py migrate
 
 - Signals ficam em `<app>/signals.py`.
 - São importados no método `ready()` do `<app>/apps.py`.
-- O signal previsto cria o `Profile` quando um `User` é criado.
+- O signal em `profiles/signals.py` cria o `Profile` quando um `User` é criado.

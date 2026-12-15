@@ -39,4 +39,4 @@ Os IDs dos agentes passam a ser `tech-lead`, `backend-django`, `frontend-django-
 
 ## Fora do time
 
-Não foram criados agentes de produto, Scrum Master ou DevOps. O foco é a produção de código. Docker é tarefa da sprint final e ainda não há infraestrutura no projeto.
+Não foram criados agentes de produto, Scrum Master ou DevOps. O foco é a produção de código.

@@ -529,116 +529,116 @@ Componentes em `templates/components/`: `navbar.html`, `messages.html`, `page_he
 **US01. Conhecer o produto**
 Como visitante, quero ver uma página de apresentação do Contiva para entender o que o sistema oferece.
 *Critérios de aceite*
-- [ ] A página inicial é pública e não exige login.
-- [ ] Apresenta o produto e seus benefícios em português.
-- [ ] Possui botões **Cadastre-se** e **Entrar** visíveis.
-- [ ] Usuário autenticado é redirecionado ao dashboard.
+- [x] A página inicial é pública e não exige login.
+- [x] Apresenta o produto e seus benefícios em português.
+- [x] Possui botões **Cadastre-se** e **Entrar** visíveis.
+- [x] Usuário autenticado é redirecionado ao dashboard.
 
 **US02. Criar conta**
 Como visitante, quero me cadastrar com email e senha para usar o sistema.
 *Critérios de aceite*
-- [ ] O formulário pede email, senha e confirmação de senha.
-- [ ] Email já cadastrado exibe erro em português.
-- [ ] Senhas diferentes ou fracas exibem erro em português.
-- [ ] Após o cadastro, o perfil do usuário é criado automaticamente.
-- [ ] Após o cadastro, o usuário é autenticado e levado ao dashboard.
+- [x] O formulário pede email, senha e confirmação de senha.
+- [x] Email já cadastrado exibe erro em português.
+- [x] Senhas diferentes ou fracas exibem erro em português.
+- [x] Após o cadastro, o perfil do usuário é criado automaticamente.
+- [x] Após o cadastro, o usuário é autenticado e levado ao dashboard.
 
 **US03. Entrar no sistema**
 Como usuário, quero entrar com meu email e senha para acessar minhas finanças.
 *Critérios de aceite*
-- [ ] O login usa email, não username.
-- [ ] Credenciais inválidas exibem mensagem de erro em português.
-- [ ] Login válido leva ao dashboard.
-- [ ] Rotas internas redirecionam para o login se o usuário não estiver autenticado.
+- [x] O login usa email, não username.
+- [x] Credenciais inválidas exibem mensagem de erro em português.
+- [x] Login válido leva ao dashboard.
+- [x] Rotas internas redirecionam para o login se o usuário não estiver autenticado.
 
 **US04. Sair do sistema**
 Como usuário, quero sair do sistema para proteger meus dados.
 *Critérios de aceite*
-- [ ] O botão **Sair** está sempre visível no menu.
-- [ ] Após sair, o usuário volta à página pública.
+- [x] O botão **Sair** está sempre visível no menu.
+- [x] Após sair, o usuário volta à página pública.
 
 ### Épico 2 — Perfil
 
 **US05. Gerenciar meu perfil**
 Como usuário, quero ver e editar meus dados de perfil.
 *Critérios de aceite*
-- [ ] A tela mostra nome completo, telefone e email.
-- [ ] O usuário edita nome completo e telefone.
-- [ ] Mensagem de sucesso é exibida após salvar.
+- [x] A tela mostra nome completo, telefone e email.
+- [x] O usuário edita nome completo e telefone.
+- [x] Mensagem de sucesso é exibida após salvar.
 
 ### Épico 3 — Contas bancárias
 
 **US06. Cadastrar contas**
 Como usuário, quero cadastrar minhas contas bancárias para separar meu dinheiro por origem.
 *Critérios de aceite*
-- [ ] Campos: nome, tipo, banco, saldo inicial.
-- [ ] A conta pertence ao usuário logado.
-- [ ] Após salvar, volta para a lista com mensagem de sucesso.
+- [x] Campos: nome, tipo, banco, saldo inicial.
+- [x] A conta pertence ao usuário logado.
+- [x] Após salvar, volta para a lista com mensagem de sucesso.
 
 **US07. Ver, editar e excluir contas**
 Como usuário, quero listar, editar e excluir minhas contas.
 *Critérios de aceite*
-- [ ] A lista mostra apenas contas do usuário, com saldo atual.
-- [ ] Editar atualiza os dados e preserva as transações.
-- [ ] Excluir pede confirmação.
-- [ ] Conta com transações não pode ser excluída e mostra mensagem explicativa.
+- [x] A lista mostra apenas contas do usuário, com saldo atual.
+- [x] Editar atualiza os dados e preserva as transações.
+- [x] Excluir pede confirmação.
+- [x] Conta com transações não pode ser excluída e mostra mensagem explicativa.
 
 ### Épico 4 — Categorias
 
 **US08. Gerenciar categorias**
 Como usuário, quero criar categorias de entrada e saída para classificar minhas transações.
 *Critérios de aceite*
-- [ ] Campos: nome e tipo (entrada ou saída).
-- [ ] A lista mostra apenas categorias do usuário, com badge de tipo.
-- [ ] Editar e excluir funcionam com confirmação.
-- [ ] Categoria com transações não pode ser excluída.
-- [ ] Não é possível criar duas categorias com mesmo nome e tipo.
+- [x] Campos: nome e tipo (entrada ou saída).
+- [x] A lista mostra apenas categorias do usuário, com badge de tipo.
+- [x] Editar e excluir funcionam com confirmação.
+- [x] Categoria com transações não pode ser excluída.
+- [x] Não é possível criar duas categorias com mesmo nome e tipo.
 
 ### Épico 5 — Transações
 
 **US09. Registrar transações**
 Como usuário, quero registrar entradas e saídas para acompanhar meu dinheiro.
 *Critérios de aceite*
-- [ ] Campos: tipo, conta, categoria, valor, data, descrição.
-- [ ] Valor deve ser maior que zero.
-- [ ] Só é possível escolher contas e categorias do próprio usuário.
-- [ ] A categoria deve ser do mesmo tipo da transação.
+- [x] Campos: tipo, conta, categoria, valor, data, descrição.
+- [x] Valor deve ser maior que zero.
+- [x] Só é possível escolher contas e categorias do próprio usuário.
+- [x] A categoria deve ser do mesmo tipo da transação.
 
 **US10. Consultar e filtrar transações**
 Como usuário, quero listar e filtrar minhas transações para encontrar lançamentos.
 *Critérios de aceite*
-- [ ] Lista ordenada da mais recente para a mais antiga, paginada.
-- [ ] Filtros por tipo, conta, categoria e período.
-- [ ] Entradas em verde e saídas em vermelho.
-- [ ] Estado vazio amigável quando não há resultados.
+- [x] Lista ordenada da mais recente para a mais antiga, paginada.
+- [x] Filtros por tipo, conta, categoria e período.
+- [x] Entradas em verde e saídas em vermelho.
+- [x] Estado vazio amigável quando não há resultados.
 
 **US11. Editar e excluir transações**
 Como usuário, quero corrigir ou remover transações lançadas por engano.
 *Critérios de aceite*
-- [ ] Editar atualiza saldos e dashboard.
-- [ ] Excluir pede confirmação e atualiza saldos.
+- [x] Editar atualiza saldos e dashboard.
+- [x] Excluir pede confirmação e atualiza saldos.
 
 ### Épico 6 — Dashboard
 
 **US12. Ver minha situação financeira**
 Como usuário, quero um dashboard com o resumo das minhas finanças.
 *Critérios de aceite*
-- [ ] Mostra saldo total, entradas do mês e saídas do mês.
-- [ ] Mostra saldo de cada conta.
-- [ ] Mostra as últimas transações.
-- [ ] Mostra estado vazio com orientação quando o usuário ainda não tem dados.
+- [x] Mostra saldo total, entradas do mês e saídas do mês.
+- [x] Mostra saldo de cada conta.
+- [x] Mostra as últimas transações.
+- [x] Mostra estado vazio com orientação quando o usuário ainda não tem dados.
 
 ### Épico 7 — Inteligência artificial financeira
 
 **US13. Receber uma análise financeira personalizada**
 Como usuário, quero receber uma análise dos meus próprios dados financeiros com dicas práticas, para melhorar minha organização.
 *Critérios de aceite*
-- [ ] A análise usa apenas dados do próprio usuário (contas, categorias e transações).
-- [ ] O texto é gerado em português brasileiro, com valores em reais.
-- [ ] A análise fica salva em `AIAnalysis` com data, período analisado e estado.
-- [ ] O dashboard mostra a última análise concluída, ou um estado vazio explicativo.
-- [ ] Falhas na geração não quebram o dashboard e ficam registradas com `failed` e a mensagem de erro.
-- [ ] A análise é disparada apenas pelo Django Command, sem endpoint HTTP.
+- [x] A análise usa apenas dados do próprio usuário (contas, categorias e transações).
+- [x] O texto é gerado em português brasileiro, com valores em reais.
+- [x] A análise fica salva em `AIAnalysis` com data, período analisado e estado.
+- [x] O dashboard mostra a última análise concluída, ou um estado vazio explicativo.
+- [x] Falhas na geração não quebram o dashboard e ficam registradas com `failed` e a mensagem de erro.
+- [x] A análise é disparada apenas pelo Django Command, sem endpoint HTTP.
 
 ---
 
@@ -890,18 +890,18 @@ Comportamento:
 
 ### 9.11 Critérios de conclusão da funcionalidade
 
-- [ ] `AIAnalysis` migrado e visível no admin, somente leitura.
-- [ ] `python manage.py run_finance_analysis --user <email>` gera um registro `completed` com texto em português.
-- [ ] Dashboard exibe a última análise concluída e o estado vazio quando não houver.
-- [ ] Nenhuma tool aceita usuário como parâmetro.
-- [ ] Sem chave configurada, o command falha com mensagem clara e não grava análise.
-- [ ] Documentação em `docs/agente-de-ia-financeiro.md` publicada e indexada.
+- [x] `AIAnalysis` migrado e visível no admin, somente leitura.
+- [x] `python manage.py run_finance_analysis --user <email>` gera um registro `completed` com texto em português.
+- [x] Dashboard exibe a última análise concluída e o estado vazio quando não houver.
+- [x] Nenhuma tool aceita usuário como parâmetro.
+- [x] Sem chave configurada, o command falha com mensagem clara e não grava análise.
+- [x] Documentação em `docs/agente-de-ia-financeiro.md` publicada e indexada.
 
 ---
 
 ### Critério geral de conclusão do projeto
 
-- [ ] Todas as sprints concluídas e todas as subtarefas marcadas.
-- [ ] Todos os requisitos funcionais (RF01 a RF30) atendidos.
-- [ ] Todos os requisitos não-funcionais (RNF01 a RNF15) atendidos.
-- [ ] Nenhuma funcionalidade fora do escopo deste PRD foi implementada.
+- [x] Todas as sprints concluídas e todas as subtarefas marcadas.
+- [x] Todos os requisitos funcionais (RF01 a RF30) atendidos.
+- [x] Todos os requisitos não-funcionais (RNF01 a RNF15) atendidos.
+- [x] Nenhuma funcionalidade fora do escopo deste PRD foi implementada.

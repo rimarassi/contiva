@@ -19,13 +19,14 @@
 
 ## Estado atual
 
-O projeto concluiu as sprints 1 a 11:
+O projeto concluiu as sprints 1 a 12:
 
 - Setup com `.env` (variáveis lidas por `python-dotenv` e proteções de HTTPS quando `DJANGO_DEBUG=False`), usuários com login por email, design system, site público, dashboard, perfis, contas, categorias e transações implementados.
 - Dashboard consolidado com saldo total, entradas e saídas do mês, contas e últimas transações.
 - Agente de IA financeiro com LangChain e Groq: modelo `AIAnalysis`, tools, service, command `run_finance_analysis` e última análise concluída exibida no dashboard.
-- Testes automatizados das regras principais; `profiles/tests.py` e `ai/tests.py` ainda são placeholders.
+- Testes automatizados cobrindo usuários, acesso, perfis, contas, categorias, transações, dashboard e agente de IA.
+- Execução em Docker com `Dockerfile` e `docker-compose.yml` (Django + PostgreSQL); o ambiente local continua em SQLite.
 
-A **Sprint 12 (Docker)** é a etapa final pendente.
+O projeto está concluído conforme o [PRD](../PRD.md).
 
 Consulte [Fluxo de desenvolvimento](fluxo-de-desenvolvimento.md) para o detalhamento.

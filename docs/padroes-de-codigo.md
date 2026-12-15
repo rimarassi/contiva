@@ -58,9 +58,9 @@
 
 ## Testes e Docker
 
-- Os testes automatizados cobrem usuários, acesso, contas, categorias, transações e dashboard.
-- `profiles/tests.py` e `ai/tests.py` ainda são placeholders.
-- Docker é a tarefa final restante, conforme o [PRD](../PRD.md).
+- Os testes automatizados cobrem usuários, acesso, perfis, contas, categorias, transações, dashboard e agente de IA, inclusive em `profiles/tests.py` e `ai/tests.py`.
+- Rodar `python manage.py test` antes de concluir qualquer alteração.
+- Docker está configurado em `Dockerfile` e `docker-compose.yml`: os serviços `web` e `db` usam PostgreSQL com `ENVIRONMENT=prd`, enquanto o ambiente local continua em SQLite.
 
 ## Checklist antes de concluir uma tarefa
 

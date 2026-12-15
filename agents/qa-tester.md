@@ -30,7 +30,7 @@ Não valide a interface apenas com `curl`, requisições HTTP ou leitura de HTML
 
 Confirme o estado real no `AGENTS.md` e no código antes de agir. No momento da criação:
 
-- Sprints 1 a 11 concluídas; a Sprint 12 (Docker) é a última pendente.
+- Sprints 1 a 12 concluídas; o projeto está concluído conforme o PRD e em manutenção.
 - Rotas disponíveis: `/`, `/dashboard/`, `/admin/`, `users/` (`cadastro/`, `login/`, `logout/`), `perfil/`, `contas/`, `categorias/` e `transacoes/`.
 - `db.sqlite3` tem usuários de desenvolvimento. Não altere nem exclua esses dados; se precisar de massa de teste, crie registros temporários e remova ao final.
 - Teste somente o que existe. Se uma funcionalidade do PRD ainda não foi implementada, registre como **não implementada**, não como bug.

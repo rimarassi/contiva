@@ -17,7 +17,7 @@ O desenvolvimento é dividido em sprints definidas no [PRD](../PRD.md). Cada tar
 | 9 — Transações | CRUD de transações com filtros e paginação. | Concluída |
 | 10 — Dashboard completo | Consolidação das informações financeiras. | Concluída |
 | 11 — Testes | Testes automatizados das regras principais. | Concluída |
-| 12 — Docker | Empacotamento do projeto em container. | Não iniciada |
+| 12 — Docker | Empacotamento do projeto em container. | Concluída |
 
 ## Estado da Sprint 1
 
@@ -51,14 +51,17 @@ Sprint concluída:
 
 ## Próximos passos
 
-1. Concluir a **Sprint 12 (Docker)**: imagem da aplicação, `docker-compose` e instruções de execução em container.
-2. Cobrir `profiles` e `ai` com testes automatizados — hoje os dois `tests.py` são placeholders —, sem ampliar o escopo funcional.
-3. Manter a validação manual de cada fluxo ao final da sprint.
+Todas as sprints do [PRD](../PRD.md) estão concluídas e o projeto está em manutenção:
+
+1. Rodar `python manage.py test` a cada alteração e manter os testes verdes.
+2. Atualizar a documentação junto com o código, sempre que uma convenção mudar.
+3. Registrar qualquer funcionalidade nova antes no `PRD.md`, respeitando o escopo.
+4. Manter a validação manual de cada fluxo ao final de cada alteração.
 
 ## Critérios gerais de conclusão
 
 - Todas as sprints concluídas e subtarefas marcadas no PRD.
-- Todos os requisitos funcionais (RF01 a RF25) atendidos.
+- Todos os requisitos funcionais (RF01 a RF30) atendidos.
 - Todos os requisitos não-funcionais (RNF01 a RNF15) atendidos.
 - Nenhuma funcionalidade fora do escopo do PRD implementada.
 

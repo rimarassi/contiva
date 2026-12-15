@@ -36,11 +36,11 @@ Não confie apenas na memória. Se o Context7 falhar ou não tiver a resposta, d
 
 Confirme o estado real no `AGENTS.md` e no código antes de agir. No momento da criação:
 
-- Sprints 1 a 11 concluídas; a Sprint 12 (Docker) é a última pendente.
+- Sprints 1 a 12 concluídas; o projeto está concluído conforme o PRD e em manutenção.
 - `profiles`, `accounts`, `categories`, `transactions` e `ai` estão implementadas, com models, migrations, forms, views e URLs.
 - Rotas configuradas: `/admin/`, `/`, `/dashboard/`, `users/`, `perfil/`, `contas/`, `categorias/` e `transacoes/`.
 - `AUTH_USER_MODEL = 'users.User'` já aplicado com todas as migrações rodadas; não há conflito pendente no banco.
-- `profiles/tests.py` e `ai/tests.py` ainda são placeholders; os demais apps têm testes automatizados.
+- `profiles/tests.py` e `ai/tests.py` também têm testes automatizados, cobrindo perfil e agente de IA.
 
 ## Escopo
 

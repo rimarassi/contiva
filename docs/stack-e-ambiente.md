@@ -7,22 +7,19 @@
 | Linguagem | Python 3.14.5 |
 | Framework | Django 6.1.4 |
 | Frontend | Django Template Language + TailwindCSS |
-| Banco de dados | SQLite (`db.sqlite3`) local; PostgreSQL opcional no Docker |
-| Autenticação | `django.contrib.auth` (modelo de usuário customizado previsto) |
+| Banco de dados | SQLite (`db.sqlite3`) local; PostgreSQL 17 no Docker |
+| Autenticação | `django.contrib.auth` com modelo de usuário customizado (`users.User`) |
 | Views | Class Based Views nativas do Django |
 
 O ambiente virtual fica em `venv/` na raiz do projeto.
 
 ## Dependências
 
-O `requirements.txt` é um snapshot do `pip freeze`. Além do Django e suas dependências, inclui `python-dotenv`, usado para carregar o `.env`:
+O `requirements.txt` é um snapshot do `pip freeze`, com dependências diretas e transitivas. Os grupos principais são:
 
-```text
-asgiref==3.13.0
-Django==6.1.4
-sqlparse==0.6.1
-tzdata==2026.6
-```
+- `Django` e `python-dotenv`, que carrega o `.env`.
+- `langchain` e `langchain-groq`, usados pelo agente de IA.
+- `psycopg[binary]`, usado quando o banco é PostgreSQL.
 
 O **agente de IA (Sprint 8)** usa `langchain` e `langchain-groq`, instalados e registrados no `requirements.txt`: `langchain==1.5.3` e `langchain-groq==1.2.1` (família LangChain 1.x), com `groq`, `langgraph` e `pydantic` entre as dependências transitivas. Veja [Agente de IA financeiro](agente-de-ia-financeiro.md).
 
@@ -48,7 +45,7 @@ Sem `.env` válido o Django não inicia: `SECRET_KEY` vazia é erro de configura
 
 ## Variáveis de ambiente
 
-Configurações sensíveis e específicas do ambiente ficam em `.env`, na raiz do projeto. O arquivo é carregado por `python-dotenv` no topo de `core/settings.py`, é ignorado pelo git e **nunca** deve ser commitado. O `.env.example` é o modelo versionado. Essa infraestrutura faz parte do setup do projeto (Sprint 1); a Sprint 8 acrescentou as variáveis da IA.
+Configurações sensíveis e específicas do ambiente ficam em `.env`, na raiz do projeto. O arquivo é carregado por `python-dotenv` no topo de `core/settings.py`, é ignorado pelo git e **nunca** deve ser commitado. O `.env.example` é o modelo versionado. Essa infraestrutura faz parte do setup do projeto (Sprint 1); a Sprint 8 acrescentou as variáveis da IA e a Sprint 12, as do PostgreSQL.
 
 | Variável | Obrigatória | Uso |
 |----------|-------------|-----|
@@ -95,6 +92,8 @@ Use `DJANGO_DEBUG=False` apenas em ambiente com HTTPS e certificado válido. O H
 | `python manage.py shell` | Abre o shell interativo do Django. |
 | `python manage.py test` | Executa os testes automatizados. |
 | `python manage.py run_finance_analysis` | Gera as análises do agente de IA (Sprint 8). Aceita `--user <email>`. |
+| `docker compose up --build` | Sobe os serviços `web` e `db` (Django + PostgreSQL). |
+| `docker compose down` | Para os serviços; use `-v` para remover também o volume do PostgreSQL. |
 
 ## Configurações atuais
 
@@ -117,11 +116,8 @@ Definidas em `core/settings.py`:
 | `GROQ_API_KEY` | `GROQ_API_KEY` do `.env` |
 | `AI_MODEL_NAME` | `AI_MODEL_NAME` do `.env` (padrão `openai/gpt-oss-120b`) |
 
-## Pendências de configuração
+## Observações de configuração
 
-O `.env` local já está criado e o `.env.example` está versionado. Falta apenas:
-
-- preencher `GROQ_API_KEY` para rodar o agente de IA;
-- definir `DJANGO_SECRET_KEY`, `DJANGO_DEBUG` e `DJANGO_ALLOWED_HOSTS` com valores de produção no deploy.
+O `.env` local já está criado e o `.env.example` está versionado. Para rodar o agente de IA, preencha `GROQ_API_KEY`. No deploy, defina `DJANGO_SECRET_KEY`, `DJANGO_DEBUG` e `DJANGO_ALLOWED_HOSTS` com valores de produção.
 
 > O `.env` local usa `DJANGO_DEBUG=True` e uma chave de desenvolvimento. Em produção, defina valores próprios e nunca reutilize este arquivo. `DEBUG = True` expõe detalhes de erro, então deve ficar `False` fora do ambiente local.

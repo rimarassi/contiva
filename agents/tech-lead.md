@@ -30,10 +30,10 @@ O `PRD.md` é a fonte de verdade de requisitos e roadmap. Não invente funcional
 
 Confirme o estado real no `AGENTS.md` e no código antes de agir. No momento da criação:
 
-- Sprints 1 a 11 concluídas; a Sprint 12 (Docker) é a última pendente.
+- Sprints 1 a 12 concluídas; o projeto está concluído conforme o PRD e em manutenção.
 - Apps `users`, `profiles`, `accounts`, `categories`, `transactions` e `ai` implementadas; `core` concentra settings, URLs raiz, página pública, dashboard e mixins.
-- Testes automatizados cobrem usuários, acesso ao dashboard, contas, categorias e transações; `profiles/tests.py` e `ai/tests.py` ainda são placeholders.
-- Não há CI, lint, formatter ou Docker.
+- Testes automatizados cobrem usuários, acesso ao dashboard, perfis, contas, categorias, transações e agente de IA.
+- Não há CI, lint ou formatter; Docker está configurado (`Dockerfile` e `docker-compose.yml` com PostgreSQL).
 - `db.sqlite3` com todas as migrações aplicadas, incluindo `users.0001_initial`; o superusuário de desenvolvimento é `admin@contiva.com`.
 
 ## Responsabilidades

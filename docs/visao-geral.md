@@ -26,16 +26,16 @@ O escopo definido no PRD cobre:
 - CRUD de categorias de entrada e saída.
 - CRUD de transações, com filtros e paginação.
 - Dashboard com saldo total, entradas e saídas do mês, últimas transações e a última análise do agente de IA.
+- Empacotamento em Docker com PostgreSQL, executado pela sprint final.
 
 ## Fora de escopo
 
 Não fazem parte da versão inicial:
 
 - Metas, orçamentos, relatórios avançados, gráficos, importação de extratos, multi-moeda e API REST.
-- Docker, que fica para a sprint final.
 - Funcionalidades de IA além da análise do mês: chat, streaming, endpoint HTTP e agendamento.
 - Qualquer funcionalidade não listada no PRD.
 
 ## Estado atual
 
-Sprints 1 a 11 concluídas: autenticação por email, design system, site público, dashboard, perfis, contas, categorias, transações e agente de IA financeiro estão implementados. A Sprint 12 (Docker) é a etapa final pendente. Consulte [Fluxo de desenvolvimento](fluxo-de-desenvolvimento.md).
+Sprints 1 a 12 concluídas: autenticação por email, design system, site público, dashboard, perfis, contas, categorias, transações, agente de IA financeiro e empacotamento em Docker estão implementados. O projeto está concluído conforme o [PRD](../PRD.md). Consulte [Fluxo de desenvolvimento](fluxo-de-desenvolvimento.md).

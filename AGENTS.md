@@ -1,20 +1,20 @@
 # AGENTS.md
 
-Contiva is a Django full-stack personal finance app: server-rendered templates, pt-BR interface, SQLite. `PRD.md` is the product source of truth; `docs/readme.md` indexes the project standards.
+Contiva is a Django full-stack personal finance app: server-rendered templates, pt-BR interface, SQLite locally and PostgreSQL in Docker. `PRD.md` is the product source of truth; `docs/readme.md` indexes the project standards.
 
 Stack: Python 3.14.5, Django 6.1.4, virtualenv in `venv/`. Windows/PowerShell environment.
 
 ## Current state
 
-- Sprints 1–11 complete. Sprint 12 (Docker) is the remaining final sprint.
+- Sprints 1–12 complete; the project is finished per `PRD.md`/`TASKS.md` and is in maintenance.
 - `users` has the custom `User` (email as `USERNAME_FIELD`), `UserManager`, custom admin, `SignUpForm`, `EmailAuthenticationForm`, `SignUpView`, `CustomLoginView`, native `LogoutView` and `users/urls.py`. `profiles` has `Profile` (OneToOne with `User`, `related_name='profile'`), created automatically by `post_save` signal, plus detail/update views, `ProfileForm` and `profiles/urls.py`.
 - `accounts`, `categories` and `transactions` are implemented: models, forms, class-based CRUD views, app URLs and templates. Transactions support filters and pagination; `Account.current_balance` is derived from them.
 - Routes: `/admin/`, `users/` (`cadastro/`, `login/`, `logout/`), public home `/`, `/dashboard/`, `perfil/` (`''` detail, `editar/` update), `contas/`, `categorias/` and `transacoes/` (each with `nova/`, `<pk>/editar/` and `<pk>/excluir/`).
 - `ai` implements the financial agent: `AIAnalysis` (history with status `pending`/`completed`/`failed`), read-only admin, LangChain tools in `ai/agents/finance_insight_agent.py` (factory filtered by user), service in `ai/services/analysis_service.py` (current month by default, persists success/failure) and the `run_finance_analysis` command (`--user <email>` optional). The dashboard shows the latest `completed` analysis. Requires `GROQ_API_KEY`; without it the command fails without creating a record. Feature specified in `PRD.md` §9 and `docs/agente-de-ia-financeiro.md`.
 - `core/settings.py` is localized (`pt-br`, `America/Sao_Paulo`, root `templates/` dir, apps via AppConfig) and defines `AUTH_USER_MODEL = 'users.User'`, `LOGIN_URL = 'users:login'`, `LOGIN_REDIRECT_URL = '/dashboard/'`, `LOGOUT_REDIRECT_URL = '/'`. `SECRET_KEY`, `DEBUG` and `ALLOWED_HOSTS` come from `.env`, and `GROQ_API_KEY`/`AI_MODEL_NAME` are already read from it.
 - `templates/` holds `base.html`, `components/`, and the `users/`, `core/`, `profiles/`, `accounts/`, `categories/` and `transactions/` app templates.
-- Automated tests cover users, dashboard/access, accounts, categories and transactions; `profiles/tests.py` and `ai/tests.py` are still placeholders.
-- No CI, lint, formatter or Docker.
+- Automated tests cover users, dashboard/access, profiles, accounts, categories, transactions and the AI agent (126 tests).
+- No CI, lint or formatter. Docker is configured in `Dockerfile` and `docker-compose.yml` (web + PostgreSQL 17, `ENVIRONMENT=prd`, volume `postgres_data`); `README.md` documents its commands.
 - Do not assume a feature exists because `PRD.md` describes it.
 
 ## Commands
@@ -34,7 +34,7 @@ If activation is blocked, use `.\venv\Scripts\python.exe manage.py <command>` di
 
 Environment variables live in `.env` (git-ignored, loaded by `python-dotenv`). Copy `.env.example` to `.env` before any command; without `DJANGO_SECRET_KEY` Django refuses to start. Never commit `.env` or real keys. With `DJANGO_DEBUG=False`, settings enables SSL redirect, secure cookies and HSTS, so only use it behind HTTPS.
 
-`requirements.txt` is UTF-16 LE with BOM; some file readers misdetect it as binary. `Get-Content requirements.txt` works. It is a `pip freeze` snapshot: Django, LangChain 1.x (`langchain`, `langchain-groq`) and transitive dependencies. Do not add packages without need.
+`requirements.txt` is UTF-8, regenerated during Sprint 12; it includes `psycopg` for PostgreSQL. It is a `pip freeze` snapshot: Django, LangChain 1.x (`langchain`, `langchain-groq`) and transitive dependencies. Do not add packages without need.
 
 ## Database / custom user
 
@@ -64,7 +64,7 @@ Environment variables live in `.env` (git-ignored, loaded by `python-dotenv`). C
 ## Scope guard
 
 - No features outside `PRD.md`: no API, charts, budgets, goals, imports, or multi-currency.
-- Docker is the remaining final-sprint task; automated tests already exist.
+- Docker is done; only bug fixes and explicitly requested changes remain.
 - AI scope is limited to `PRD.md` §9: no chat, streaming, HTTP endpoint, scheduling or analysis history UI until requested.
 - Keep changes small; this project explicitly avoids over-engineering.
 

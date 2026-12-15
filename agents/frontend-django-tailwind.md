@@ -35,7 +35,7 @@ Não confie apenas na memória. Se o Context7 falhar, diga o que não foi verifi
 
 Confirme o estado real no `AGENTS.md` e no código antes de agir. No momento da criação:
 
-- Sprints 1 a 11 concluídas; a Sprint 12 (Docker) é a última pendente.
+- Sprints 1 a 12 concluídas; o projeto está concluído conforme o PRD e em manutenção.
 - `templates/` existe na raiz e está registrado em `TEMPLATES['DIRS']`.
 - `templates/base.html` concentra tokens e classes de componente; `templates/components/` tem os includes; cada app tem sua pasta em `templates/<app>/`.
 - Siga o [design system](../docs/design-system.md) em vez de criar estilos próprios.
