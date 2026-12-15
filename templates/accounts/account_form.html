@@ -3,23 +3,19 @@
 {% block title %}{% if object %}Editar conta{% else %}Nova conta{% endif %} | Contiva{% endblock %}
 
 {% block content %}
-  <div class="mx-auto w-full max-w-2xl">
+  {% url 'accounts:list' as cancel_url %}
+
+  <div class="mx-auto w-full max-w-xl">
     {% if object %}
       {% include 'components/page_header.html' with title='Editar conta' subtitle='Atualize as informações desta conta.' %}
     {% else %}
       {% include 'components/page_header.html' with title='Nova conta' subtitle='Cadastre uma conta para acompanhar seu saldo.' %}
     {% endif %}
 
-    <form method="post" class="space-y-5 rounded-2xl border border-slate-700 bg-slate-900/70 p-6 backdrop-blur">
+    <form method="post" class="card card-body space-y-4">
       {% csrf_token %}
 
-      {% if form.non_field_errors %}
-        <div role="alert" class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-rose-300">
-          {% for error in form.non_field_errors %}
-            <p class="text-sm">{{ error }}</p>
-          {% endfor %}
-        </div>
-      {% endif %}
+      {% include 'components/form_errors.html' with errors=form.non_field_errors %}
 
       {% include 'components/form_field.html' with field=form.name %}
       {% include 'components/form_field.html' with field=form.account_type %}
@@ -27,10 +23,11 @@
       {% include 'components/form_field.html' with field=form.initial_balance %}
       {% include 'components/form_field.html' with field=form.is_active %}
 
-      <div class="flex flex-col-reverse gap-3 border-t border-slate-800 pt-5 sm:flex-row sm:justify-end">
-        <a href="{% url 'accounts:list' %}" class="inline-flex w-full items-center justify-center rounded-lg border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 sm:w-auto">Cancelar</a>
-        <button type="submit" class="inline-flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-violet-600 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:from-violet-500 hover:to-indigo-400 focus:outline-none focus:ring-2 focus:ring-violet-400 sm:w-auto">{% if object %}Salvar alterações{% else %}Criar conta{% endif %}</button>
-      </div>
+      {% if object %}
+        {% include 'components/form_actions.html' with cancel_url=cancel_url submit_label='Salvar alterações' %}
+      {% else %}
+        {% include 'components/form_actions.html' with cancel_url=cancel_url submit_label='Criar conta' %}
+      {% endif %}
     </form>
   </div>
 {% endblock %}

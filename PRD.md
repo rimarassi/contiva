@@ -11,7 +11,7 @@
 
 O **Contiva** é um sistema web de gestão de finanças pessoais. Ele permite que cada usuário cadastre suas contas bancárias, organize suas transações em categorias e acompanhe entradas, saídas e saldo em um dashboard simples e visualmente moderno.
 
-O produto é construído com **Django full stack** (templates renderizados no servidor, sem SPA), com interface em **português brasileiro**, tema escuro, gradientes e design responsivo feito com **TailwindCSS**.
+O produto é construído com **Django full stack** (templates renderizados no servidor, sem SPA), com interface em **português brasileiro**, tema escuro sóbrio e design responsivo feito com **TailwindCSS**.
 
 ### 1.2 Propósito
 
@@ -147,7 +147,7 @@ flowchart TD
 | RNF07 | Models | Toda tabela possui `created_at` e `updated_at`. |
 | RNF08 | Idioma da interface | Todo texto exibido ao usuário em português brasileiro. |
 | RNF09 | Responsividade | Layout funcional de 320 px (mobile) até telas grandes de desktop. |
-| RNF10 | Design | Tema escuro, gradientes e paleta harmônica, com o mesmo design system em todas as telas. |
+| RNF10 | Design | Tema escuro, paleta neutra com um único acento e o mesmo design system em todas as telas. |
 | RNF11 | Segurança | Autenticação nativa do Django, proteção CSRF, senhas com hash, isolamento de dados por usuário. |
 | RNF12 | Acessibilidade básica | Contraste adequado, labels em todos os inputs, foco visível. |
 | RNF13 | Localização | `LANGUAGE_CODE = 'pt-br'`, `TIME_ZONE = 'America/Sao_Paulo'`, valores monetários em R$. |
@@ -301,159 +301,224 @@ erDiagram
 
 ## 5. Design system
 
-Todas as telas usam o mesmo `base.html` e os mesmos componentes. As classes abaixo são TailwindCSS aplicadas diretamente nos templates Django.
+Todas as telas usam o mesmo `base.html`, onde ficam os tokens e as classes de componente. Os templates apenas compõem essas classes; nenhum valor de cor, raio ou tipografia é escrito solto fora do `base.html`.
 
-### 5.1 Identidade visual
+### 5.1 Direção visual
 
-Estética moderna, fundo escuro com gradientes suaves em violeta, índigo e ciano, cartões levemente translúcidos e cantos arredondados.
+O Contiva é um aplicativo de extrato: denso, sóbrio e orientado a números. A interface usa fundo escuro em grafite quente, superfícies em degraus discretos, bordas finas e um único azul-cobalto como cor de ação. Não há gradientes, transparências, desfoques, sombras coloridas, emoji ou ícones decorativos. A hierarquia vem do tamanho do texto, do espaço em branco e da espessura da borda — não de efeitos.
 
-### 5.2 Paleta de cores
+Princípios:
 
-| Função | Cor | Classe Tailwind |
-|--------|-----|-----------------|
-| Fundo da página | Slate 950 | `bg-slate-950` |
-| Fundo de cartões | Slate 900 | `bg-slate-900/70` |
-| Fundo de inputs | Slate 800 | `bg-slate-800` |
-| Borda | Slate 700 | `border-slate-700` |
-| Primária (início do gradiente) | Violet 600 | `from-violet-600` |
-| Primária (fim do gradiente) | Indigo 500 | `to-indigo-500` |
-| Destaque | Cyan 400 | `text-cyan-400` |
-| Texto principal | Slate 100 | `text-slate-100` |
-| Texto secundário | Slate 400 | `text-slate-400` |
-| Entrada / sucesso | Emerald 400 | `text-emerald-400` |
-| Saída / erro | Rose 400 | `text-rose-400` |
-| Alerta | Amber 400 | `text-amber-400` |
+- **O dado é o protagonista.** Valores monetários têm o maior peso visual da tela; títulos e rótulos são discretos.
+- **Uma cor de ação.** O azul (`accent`) aparece apenas em ação primária, link ativo e foco. Verde e vermelho existem só para indicar entrada e saída de dinheiro.
+- **Contido, não ornamentado.** Sem cartões flutuantes, sem cantos muito arredondados, sem "pílulas". Raio curto e fixo.
+- **Denso e legível.** Espaçamento compacto o suficiente para ver o extrato inteiro, com respiro previsível entre blocos de 4 px.
 
-**Gradientes padrão**
+### 5.2 Tokens de cor
 
-- Fundo geral: `bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950`
-- Botão primário e destaques: `bg-gradient-to-r from-violet-600 to-indigo-500`
-- Título de destaque: `bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent`
+Os tokens são declarados em `@theme` no `base.html` e consumidos como classes utilitárias (`bg-canvas`, `text-ink-2`, `border-line`).
+
+| Token | Hex | Uso |
+|-------|-----|-----|
+| `canvas` | `#0C0E0D` | Fundo da página |
+| `surface` | `#121513` | Fundo de cartões e tabelas |
+| `raised` | `#171B18` | Campos, cabeçalho de tabela, hover de linha |
+| `line` | `#232823` | Borda padrão e divisórias |
+| `line-strong` | `#333A34` | Borda de botão secundário e checkbox |
+| `ink` | `#E6E9E4` | Texto principal e valores monetários |
+| `ink-2` | `#9BA49C` | Texto secundário, rótulos, células |
+| `ink-3` | `#7C857D` | Texto auxiliar, cabeçalho de tabela, placeholder |
+| `accent` | `#3B5BDB` | Ação primária e página atual |
+| `accent-hover` | `#3350C0` | Hover da ação primária |
+| `accent-soft` | `#8FA6F0` | Anel de foco, link ativo e borda de campo em foco |
+| `income` | `#4CC38A` | Entradas |
+| `expense` | `#F0736A` | Saídas, erro de campo e ação destrutiva textual |
+| `danger` | `#B23A36` | Fundo de confirmação de exclusão |
+| `danger-hover` | `#98302D` | Hover da confirmação de exclusão |
+| `warning` | `#D9A441` | Status inativo e avisos |
+
+**Regras de uso**
+
+- `income` e `expense` só aparecem em valores, sinais (`+`/`−`) e badges de tipo. Nunca em títulos, bordas de cartão ou ícones.
+- Saldo total, saldo de conta e resumo do mês são neutros (`ink`); apenas saldo negativo usa `expense`.
+- `accent` é reservado à ação primária da tela (uma por tela) e à página atual da paginação.
+- `danger` não é usado em links de linha: ações destrutivas dentro de tabelas usam `text-expense` como texto e `danger` apenas no botão de confirmação.
+
+**Contraste verificado**
+
+| Combinação | Razão |
+|------------|-------|
+| `ink` sobre `canvas` | 15,8:1 |
+| `ink-2` sobre `surface` | 7,2:1 |
+| `ink-3` sobre `surface` | 4,8:1 |
+| Branco sobre `accent` | 5,7:1 |
+| `income` sobre `surface` | 8,3:1 |
+| `expense` sobre `surface` | 6,5:1 |
 
 ### 5.3 Tipografia
 
-Fonte única: **Inter** (Google Fonts), com fallback `system-ui, sans-serif`.
+Fonte única: **IBM Plex Sans** (Google Fonts) nos pesos 400, 500 e 600, com fallback `system-ui, sans-serif`. Nenhum texto usa peso 700; a diferença entre níveis vem de tamanho, peso contido e cor.
 
-| Uso | Classes |
-|-----|---------|
-| Título de página (h1) | `text-3xl font-bold text-slate-100` |
-| Título de seção (h2) | `text-xl font-semibold text-slate-100` |
-| Título de cartão (h3) | `text-lg font-medium text-slate-100` |
-| Texto padrão | `text-base text-slate-300` |
-| Texto auxiliar | `text-sm text-slate-400` |
-| Valor monetário em destaque | `text-2xl font-bold` |
+| Uso | Classe / valor |
+|-----|----------------|
+| Título de página (h1) | `.page-title` — 22 px, 600, `text-ink` |
+| Título de seção (h2) | `.section-title` — 15 px, 600, `text-ink` |
+| Rótulo de seção | `.eyebrow` — 11 px, 600, maiúsculas, `tracking-[0.06em]`, `text-ink-3` |
+| Corpo e células | 14 px (`text-sm`), 400, `text-ink-2` |
+| Texto auxiliar | 13 px, `text-ink-3` |
+| Cabeçalho de tabela | 11 px, 600, maiúsculas, `text-ink-3` |
+| Valor monetário em destaque | 22–28 px, 600, `.num` |
+| Valor em tabela | 13 px, 500, `.num`, alinhado à direita |
 
-### 5.4 Botões
+`.num` aplica `tabular-nums`, para que algarismos não se desloquem entre linhas.
+
+### 5.4 Espaçamento, raios e profundidade
+
+- Contêiner: `max-w-6xl`, com `px-4 sm:px-6 lg:px-8` e `pt-6 pb-12`.
+- Escala de espaço em múltiplos de 4 px; entre blocos de topo, 20–24 px.
+- Preenchimento de cartão: 16 px no mobile, 20 px a partir de `sm`.
+- Raios: `rounded-control` (6 px) para botões, campos, badges e paginação; `rounded-card` (10 px) para cartões e tabelas. Não há outros raios.
+- Sem sombras. A separação entre planos vem de `canvas` → `surface` → `raised` e de uma borda de 1 px em `line`.
+- Proibido no interior do app: `backdrop-blur`, `bg-gradient-*`, `shadow-*`, `rounded-full` e `opacity` sobre superfícies.
+
+### 5.5 Botões
 
 ```html
-<!-- Primário -->
-<button class="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-violet-600 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:from-violet-500 hover:to-indigo-400 focus:outline-none focus:ring-2 focus:ring-violet-400">
-  Salvar
-</button>
-
-<!-- Secundário -->
-<a class="inline-flex items-center justify-center rounded-lg border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500">
-  Cancelar
-</a>
-
-<!-- Perigo -->
-<button class="inline-flex items-center justify-center rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-400">
-  Excluir
-</button>
+{% include 'components/button.html' with label='Nova conta' href=url variant='primary' %}
+{% include 'components/button.html' with label='Cancelar' href=url variant='secondary' %}
 ```
 
-### 5.5 Inputs e formulários
+| Classe | Aparência | Uso |
+|--------|-----------|-----|
+| `.btn` | Base: altura 36 px, raio 6 px, 13 px/500, `gap` 6 px | Sempre combinada com uma variante |
+| `.btn-primary` | Fundo `accent`, texto branco | Ação principal da tela |
+| `.btn-secondary` | Borda `line-strong`, texto `ink` | Ação alternativa (Cancelar) |
+| `.btn-ghost` | Só texto `ink-2` | Ação terciária em barras e cabeçalhos |
+| `.btn-danger` | Borda `expense`, texto `expense` | Exclusão em linha |
+| `.btn-danger-solid` | Fundo `danger` | Confirmação de exclusão |
+| `.btn-sm` / `.btn-lg` | 32 px / 40 px | Ajuste pontual de densidade |
+
+Regras: no máximo um `.btn-primary` por tela; ações em formulário ficam alinhadas à direita no desktop e empilhadas em largura total no mobile; nenhum botão usa ícone.
+
+### 5.6 Formulários
+
+Formulários de criação e edição são um `.card.card-body` com `{% csrf_token %}`, campos renderizados por `components/form_field.html` e ações por `components/form_actions.html`. As telas de login e cadastro usam o mesmo `.card` em largura `max-w-sm`, com botão de largura total.
 
 ```html
-<form method="post" class="space-y-5 rounded-2xl border border-slate-700 bg-slate-900/70 p-6 backdrop-blur">
+<form method="post" class="card card-body space-y-4">
   {% csrf_token %}
-  <div>
-    <label for="{{ field.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-300">
-      {{ field.label }}
-    </label>
-    <input class="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/40">
-    <p class="mt-1 text-sm text-rose-400">Mensagem de erro</p>
-  </div>
-  <div class="flex justify-end gap-3">
-    <!-- botão secundário + botão primário -->
-  </div>
+  {% include 'components/form_errors.html' with errors=form.non_field_errors %}
+  {% include 'components/form_field.html' with field=form.name %}
+  {% include 'components/form_field.html' with field=form.account_type %}
+  {% include 'components/form_actions.html' with submit_label='Salvar' cancel_url=url %}
 </form>
 ```
 
-Os widgets dos forms Django recebem essas classes via atributo `attrs` nos forms (ou em um mixin único de estilo), para que todos os formulários fiquem idênticos.
+Classes de widget, aplicadas por `StyledFormMixin`:
 
-### 5.6 Cartões e grids
+| Classe | Aplicação |
+|--------|-----------|
+| `.field-label` | Rótulo sempre visível, 13 px/500, `text-ink-2` |
+| `.field-input` | Altura 36 px, fundo `raised`, borda `line`, foco em `accent-soft` |
+| `.field-select` | Variante de `select` (respiro à direita) |
+| `.field-textarea` | Altura automática, mínimo de 96 px |
+| `.field-checkbox` | 16 px, `accent-color` no azul |
+| `.field-file` | Botão de arquivo discreto em `raised` |
+| `.field-invalid` | Aplicada ao contêiner: borda do campo em `expense` |
 
-```html
-<!-- Cartão -->
-<div class="rounded-2xl border border-slate-700 bg-slate-900/70 p-6 backdrop-blur">...</div>
+Erros aparecem abaixo do campo em 13 px `text-expense` dentro de `role="alert"`, e erros gerais do formulário usam `components/form_errors.html` (`.alert.alert-error`). Texto de ajuda fica em `text-ink-3` sob o campo. O rótulo nunca é substituído por placeholder.
 
-<!-- Grid de cartões de resumo (dashboard) -->
-<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">...</div>
-
-<!-- Grid de conteúdo principal -->
-<div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
-  <div class="lg:col-span-2">...</div>
-  <div>...</div>
-</div>
-```
-
-### 5.7 Tabelas
+### 5.7 Cartões e grids
 
 ```html
-<div class="overflow-x-auto rounded-2xl border border-slate-700">
-  <table class="min-w-full divide-y divide-slate-700 text-sm">
-    <thead class="bg-slate-800/80 text-left text-slate-400">
-      <tr><th class="px-4 py-3 font-medium">Coluna</th></tr>
-    </thead>
-    <tbody class="divide-y divide-slate-800 bg-slate-900/50 text-slate-200">
-      <tr class="hover:bg-slate-800/50"><td class="px-4 py-3">Valor</td></tr>
-    </tbody>
-  </table>
-</div>
-```
-
-### 5.8 Menu e navegação
-
-- **Desktop:** barra superior fixa com logo à esquerda, links (Dashboard, Contas, Categorias, Transações, Perfil) e botão Sair à direita.
-- **Mobile:** barra superior com botão de menu que abre um painel vertical (alternância simples com a classe `hidden` e um pequeno trecho de JavaScript).
-- Link ativo: `text-white border-b-2 border-violet-500`. Link inativo: `text-slate-400 hover:text-slate-200`.
-
-```html
-<nav class="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-    <a href="/" class="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-xl font-bold text-transparent">Contiva</a>
-    <!-- links desktop: hidden md:flex -->
-    <!-- botão mobile: md:hidden -->
+<section class="card">
+  <div class="card-header">
+    <h2 class="section-title">Últimas transações</h2>
+    <a href="..." class="btn btn-ghost btn-sm">Ver todas</a>
   </div>
-</nav>
+  <div class="card-body">...</div>
+</section>
 ```
 
-### 5.9 Mensagens e badges
+- `.card` = `rounded-card border border-line bg-surface`.
+- `.card-header` = cabeçalho com borda inferior, título à esquerda e ação à direita.
+- `.card-body` = preenchimento interno padrão.
 
-| Tipo | Classes |
-|------|---------|
-| Sucesso | `rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-emerald-300` |
-| Erro | `rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-rose-300` |
-| Alerta | `rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-amber-300` |
-| Badge entrada | `rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-400` |
-| Badge saída | `rounded-full bg-rose-500/10 px-2.5 py-0.5 text-xs font-medium text-rose-400` |
+Grades usadas:
 
-### 5.10 Layout base
+- Resumo do dashboard: uma faixa única com três colunas separadas por borda (`grid` + `divide-x`), não três cartões soltos.
+- Conteúdo principal: `grid gap-4 lg:grid-cols-3` com a lista de transações em `lg:col-span-2` e as contas na coluna restante.
+- Listas de registros: tabela (ver 5.8), nunca grade de cartões.
+
+### 5.8 Tabelas, listas e valores
 
 ```html
-<body class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 font-sans text-slate-300 antialiased">
+<div class="card overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="ledger">
+      <thead><tr><th>Data</th><th>Descrição</th><th class="text-right">Valor</th></tr></thead>
+      <tbody>
+        <tr><td>05/12</td><td>Salário</td><td class="text-right">{% include 'components/amount.html' with value=t.amount kind='income' signed=True %}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+```
+
+- `.ledger` centraliza o estilo: cabeçalho em `raised`, 11 px maiúsculo `ink-3`; células 13 px `ink-2`; divisórias `line`; hover `raised/60`.
+- Colunas de valor são sempre alinhadas à direita com `.num`; sinal (`+`/`−`) acompanha o valor.
+- Abaixo de `lg`, a tabela dá lugar a uma lista de cartões compactos com o mesmo conteúdo (`.lg:hidden` / `.hidden lg:block`), sem rolagem horizontal.
+- Ações de linha usam `.action-link` (13 px, `text-ink-2`) e `.action-link-danger` para exclusão.
+- Listas vazias usam `components/empty_state.html`; paginação usa `components/pagination.html` com `.page-link`, `.page-link-active` e `.page-link-disabled`.
+- Filtros usam `.field-input` dentro de um `.card` com grade responsiva (`sm:grid-cols-2 lg:grid-cols-5`) e botões de aplicar/limpar à direita.
+
+### 5.9 Navegação
+
+- **Desktop (`md+`):** barra superior de 56 px, fundo `canvas` com borda inferior `line`, sem desfoque. Logo em `text-ink`, links em `.nav-link` (13 px/500, `text-ink-2`) e botão **Sair** em `.btn.btn-secondary.btn-sm`.
+- Link ativo: `.nav-link-active` — texto `ink` e borda inferior de 2 px em `accent`. Não há pílula de fundo.
+- **Mobile:** botão de menu com `aria-controls`/`aria-expanded` alterna o painel `#mobile-menu`; links em `.nav-link-mobile`, ativo com borda esquerda em `accent`.
+- O nome do app é texto, sem gradiente.
+- Na página pública, **Entrar** e **Cadastre-se** aparecem na navbar e no hero, em todas as larguras, inclusive 320 px. A chamada final repete apenas **Cadastre-se** e o rodapé não traz links de acesso.
+
+### 5.10 Mensagens, badges e estados
+
+| Elemento | Classes | Uso |
+|----------|---------|-----|
+| Sucesso | `.alert.alert-success` | Confirmação de criação, edição ou exclusão |
+| Erro | `.alert.alert-error` | Falha de validação e erro de exclusão protegida |
+| Aviso | `.alert.alert-warning` | Restrições e pendências |
+| Informação | `.alert.alert-info` | Contexto neutro |
+| Badge de entrada | `.badge.badge-income` | Tipo da transação e categorias de entrada |
+| Badge de saída | `.badge.badge-expense` | Tipo da transação e categorias de saída |
+| Badge neutro | `.badge.badge-neutral` | Tipo de conta |
+| Badge de aviso | `.badge.badge-warning` | Conta inativa, análise pendente |
+
+`.alert` tem fundo `surface`, borda `line` e uma barra de 3 px à esquerda na cor do estado; o texto permanece em `ink` para leitura confortável. Mensagens são renderizadas por `components/messages.html` no topo do conteúdo e exibidas uma única vez, sem animação.
+
+### 5.11 Layout base e componentes
+
+```html
+<body class="flex min-h-screen flex-col bg-canvas font-sans text-sm text-ink-2 antialiased">
   {% include 'components/navbar.html' %}
-  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+  <main id="conteudo" class="mx-auto w-full max-w-6xl flex-1 px-4 pb-12 pt-6 sm:px-6 lg:px-8">
     {% include 'components/messages.html' %}
     {% block content %}{% endblock %}
   </main>
 </body>
 ```
 
-### 5.11 Componentes reutilizáveis (`templates/components/`)
+Regra global de foco em `@layer base`:
 
-`navbar.html`, `messages.html`, `form_field.html`, `page_header.html`, `empty_state.html`, `pagination.html`, `confirm_delete.html`.
+```css
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-accent-soft);
+  outline-offset: 2px;
+}
+```
+
+Nenhum elemento remove o contorno (`focus:outline-none`) e as transições não incluem `outline-color`, para que o foco apareça imediatamente.
+
+Componentes em `templates/components/`: `navbar.html`, `messages.html`, `page_header.html`, `form_field.html`, `form_errors.html`, `form_actions.html`, `button.html`, `badge.html`, `amount.html`, `empty_state.html`, `pagination.html`, `confirm_delete.html`.
 
 ---
 

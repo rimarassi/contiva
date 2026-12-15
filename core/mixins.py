@@ -1,26 +1,15 @@
 from django import forms
 
 
-INPUT_CLASSES = (
-    'w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 '
-    'text-slate-100 placeholder-slate-500 focus:border-violet-500 '
-    'focus:outline-none focus:ring-2 focus:ring-violet-500/40'
-)
+INPUT_CLASSES = 'field-input'
 
-SELECT_CLASSES = f'{INPUT_CLASSES} pr-10'
+SELECT_CLASSES = f'{INPUT_CLASSES} field-select'
 
-TEXTAREA_CLASSES = f'{INPUT_CLASSES} min-h-24'
+TEXTAREA_CLASSES = f'{INPUT_CLASSES} field-textarea'
 
-CHECKBOX_CLASSES = (
-    'h-4 w-4 rounded border-slate-600 bg-slate-800 text-violet-500 '
-    'focus:ring-2 focus:ring-violet-500/40'
-)
+CHECKBOX_CLASSES = 'field-checkbox'
 
-FILE_CLASSES = (
-    'block w-full text-sm text-slate-300 file:mr-4 file:rounded-lg '
-    'file:border-0 file:bg-slate-700 file:px-4 file:py-2 file:text-sm '
-    'file:font-semibold file:text-slate-100 hover:file:bg-slate-600'
-)
+FILE_CLASSES = 'field-file'
 
 TEXT_INPUTS = (
     forms.TextInput,

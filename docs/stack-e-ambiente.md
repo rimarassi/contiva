@@ -24,7 +24,7 @@ sqlparse==0.6.1
 tzdata==2026.6
 ```
 
-A **Sprint 8** usa `langchain` e `langchain-groq`, já instalados e registrados no `requirements.txt`: `langchain==1.5.3` e `langchain-groq==1.2.1` (família LangChain 1.x), com `groq`, `langgraph` e `pydantic` entre as dependências transitivas. Veja [Agente de IA financeiro](agente-de-ia-financeiro.md).
+O **agente de IA (Sprint 8)** usa `langchain` e `langchain-groq`, instalados e registrados no `requirements.txt`: `langchain==1.5.3` e `langchain-groq==1.2.1` (família LangChain 1.x), com `groq`, `langgraph` e `pydantic` entre as dependências transitivas. Veja [Agente de IA financeiro](agente-de-ia-financeiro.md).
 
 ## Instalação
 
@@ -35,7 +35,7 @@ python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 Copy-Item .env.example .env
-# edite .env e preencha DJANGO_SECRET_KEY (e GROQ_API_KEY na Sprint 8)
+# edite .env e preencha DJANGO_SECRET_KEY (e GROQ_API_KEY para o agente de IA)
 python manage.py migrate
 python manage.py runserver
 ```
@@ -46,14 +46,14 @@ Sem `.env` válido o Django não inicia: `SECRET_KEY` vazia é erro de configura
 
 ## Variáveis de ambiente
 
-Configurações sensíveis e específicas do ambiente ficam em `.env`, na raiz do projeto. O arquivo é carregado por `python-dotenv` no topo de `core/settings.py`, é ignorado pelo git e **nunca** deve ser commitado. O `.env.example` é o modelo versionado. Essa infraestrutura faz parte do setup do projeto (Sprint 1); a Sprint 8 apenas acrescenta as variáveis da IA.
+Configurações sensíveis e específicas do ambiente ficam em `.env`, na raiz do projeto. O arquivo é carregado por `python-dotenv` no topo de `core/settings.py`, é ignorado pelo git e **nunca** deve ser commitado. O `.env.example` é o modelo versionado. Essa infraestrutura faz parte do setup do projeto (Sprint 1); a Sprint 8 acrescentou as variáveis da IA.
 
 | Variável | Obrigatória | Uso |
 |----------|-------------|-----|
 | `DJANGO_SECRET_KEY` | Sim | `SECRET_KEY` do Django. Gere com `python -c "import secrets; print(secrets.token_urlsafe(50))"`. |
 | `DJANGO_DEBUG` | Não (padrão `False`) | `True` no ambiente local; aceita `1`, `true`, `yes`, `on`. |
 | `DJANGO_ALLOWED_HOSTS` | Não (padrão vazio) | Lista separada por vírgulas, ex.: `127.0.0.1,localhost`. |
-| `GROQ_API_KEY` | Só na Sprint 8 | Chave da Groq usada pelo agente; fica vazia até a funcionalidade de IA. |
+| `GROQ_API_KEY` | Para usar o agente de IA | Chave da Groq usada pelo agente; sem ela o `run_finance_analysis` falha. |
 | `AI_MODEL_NAME` | Não | Modelo do agente; padrão `openai/gpt-oss-120b`. |
 
 Regras:
@@ -106,14 +106,14 @@ Definidas em `core/settings.py`:
 | `USE_I18N` / `USE_TZ` | `True` / `True` |
 | `STATIC_URL` | `'static/'` |
 | E-mail | Backend de console (`MAILERS`) |
-| `GROQ_API_KEY` | `GROQ_API_KEY` do `.env` (vazia até a Sprint 8) |
+| `GROQ_API_KEY` | `GROQ_API_KEY` do `.env` |
 | `AI_MODEL_NAME` | `AI_MODEL_NAME` do `.env` (padrão `openai/gpt-oss-120b`) |
 
 ## Pendências de configuração
 
 O `.env` local já está criado e o `.env.example` está versionado. Falta apenas:
 
-- preencher `GROQ_API_KEY` quando a Sprint 8 for implementada;
+- preencher `GROQ_API_KEY` para rodar o agente de IA;
 - definir `DJANGO_SECRET_KEY`, `DJANGO_DEBUG` e `DJANGO_ALLOWED_HOSTS` com valores de produção no deploy.
 
 > O `.env` local usa `DJANGO_DEBUG=True` e uma chave de desenvolvimento. Em produção, defina valores próprios e nunca reutilize este arquivo. `DEBUG = True` expõe detalhes de erro, então deve ficar `False` fora do ambiente local.

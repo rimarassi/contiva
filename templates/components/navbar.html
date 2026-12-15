@@ -1,60 +1,57 @@
 {% with app_name=request.resolver_match.app_name url_name=request.resolver_match.url_name %}
-<nav class="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center gap-8">
-      <a href="{% url 'home' %}" class="rounded bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-xl font-bold text-transparent focus:outline-none focus:ring-2 focus:ring-violet-400 focus:ring-offset-2 focus:ring-offset-slate-950">Contiva</a>
+<nav class="sticky top-0 z-50 border-b border-line bg-canvas">
+  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <div class="flex min-w-0 items-center gap-5 lg:gap-7">
+      <a href="{% url 'home' %}" class="shrink-0 text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink">Contiva</a>
 
       {% if user.is_authenticated %}
-        <div class="hidden items-center gap-6 md:flex">
-          <a href="{% url 'dashboard' %}" class="inline-flex items-center border-b-2 rounded px-1 pb-1 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if url_name == 'dashboard' %}border-violet-500 text-white{% else %}border-transparent text-slate-400 hover:text-slate-200{% endif %}"{% if url_name == 'dashboard' %} aria-current="page"{% endif %}>Dashboard</a>
-          <a href="{% url 'accounts:list' %}" class="inline-flex items-center border-b-2 rounded px-1 pb-1 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'accounts' or request.path == '/contas/' %}border-violet-500 text-white{% else %}border-transparent text-slate-400 hover:text-slate-200{% endif %}"{% if app_name == 'accounts' or request.path == '/contas/' %} aria-current="page"{% endif %}>Contas</a>
-          <a href="{% url 'categories:list' %}" class="inline-flex items-center border-b-2 rounded px-1 pb-1 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'categories' or request.path == '/categorias/' %}border-violet-500 text-white{% else %}border-transparent text-slate-400 hover:text-slate-200{% endif %}"{% if app_name == 'categories' or request.path == '/categorias/' %} aria-current="page"{% endif %}>Categorias</a>
-          <a href="{% url 'transactions:list' %}" class="inline-flex items-center border-b-2 rounded px-1 pb-1 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'transactions' or request.path == '/transacoes/' %}border-violet-500 text-white{% else %}border-transparent text-slate-400 hover:text-slate-200{% endif %}"{% if app_name == 'transactions' or request.path == '/transacoes/' %} aria-current="page"{% endif %}>Transações</a>
-          <a href="{% url 'profiles:detail' %}" class="inline-flex items-center border-b-2 rounded px-1 pb-1 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'profiles' %}border-violet-500 text-white{% else %}border-transparent text-slate-400 hover:text-slate-200{% endif %}"{% if app_name == 'profiles' %} aria-current="page"{% endif %}>Perfil</a>
+        <div class="hidden items-center gap-4 md:flex lg:gap-6">
+          <a href="{% url 'dashboard' %}" class="nav-link{% if url_name == 'dashboard' %} nav-link-active{% endif %}"{% if url_name == 'dashboard' %} aria-current="page"{% endif %}>Dashboard</a>
+          <a href="{% url 'accounts:list' %}" class="nav-link{% if app_name == 'accounts' %} nav-link-active{% endif %}"{% if app_name == 'accounts' %} aria-current="page"{% endif %}>Contas</a>
+          <a href="{% url 'categories:list' %}" class="nav-link{% if app_name == 'categories' %} nav-link-active{% endif %}"{% if app_name == 'categories' %} aria-current="page"{% endif %}>Categorias</a>
+          <a href="{% url 'transactions:list' %}" class="nav-link{% if app_name == 'transactions' %} nav-link-active{% endif %}"{% if app_name == 'transactions' %} aria-current="page"{% endif %}>Transações</a>
+          <a href="{% url 'profiles:detail' %}" class="nav-link{% if app_name == 'profiles' %} nav-link-active{% endif %}"{% if app_name == 'profiles' %} aria-current="page"{% endif %}>Perfil</a>
         </div>
       {% endif %}
     </div>
 
     {% if user.is_authenticated %}
-      <div class="hidden items-center md:flex">
+      <div class="hidden shrink-0 md:block">
         <form method="post" action="{% url 'users:logout' %}">
           {% csrf_token %}
-          <button type="submit" class="inline-flex items-center justify-center rounded-lg border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500">Sair</button>
+          <button type="submit" class="btn btn-secondary btn-sm">Sair</button>
         </form>
       </div>
+
+      <button id="mobile-menu-button" type="button" class="-mr-2 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control text-ink-2 transition-[color,background-color,border-color] hover:bg-raised hover:text-ink md:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
     {% else %}
-      <div class="hidden items-center gap-4 md:flex">
-        <a href="{% url 'users:login' %}" class="rounded text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'users' and url_name == 'login' %}text-white{% else %}text-slate-400 hover:text-slate-200{% endif %}"{% if app_name == 'users' and url_name == 'login' %} aria-current="page"{% endif %}>Entrar</a>
-        <a href="{% url 'users:signup' %}" class="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-violet-600 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:from-violet-500 hover:to-indigo-400 focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'users' and url_name == 'signup' %}ring-2 ring-violet-400 ring-offset-2 ring-offset-slate-950{% endif %}"{% if app_name == 'users' and url_name == 'signup' %} aria-current="page"{% endif %}>Cadastre-se</a>
+      <div class="flex shrink-0 items-center gap-2">
+        <a href="{% url 'users:login' %}" class="btn btn-ghost btn-sm">Entrar</a>
+        <a href="{% url 'users:signup' %}" class="btn btn-primary btn-sm">Cadastre-se</a>
       </div>
     {% endif %}
-
-    <button id="mobile-menu-button" type="button" class="-mr-2 inline-flex items-center justify-center rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-400 md:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu">
-      <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-      </svg>
-    </button>
   </div>
 
-  <div id="mobile-menu" class="hidden border-t border-slate-800 bg-slate-950/95 md:hidden">
-    <div class="space-y-1 px-4 py-4 sm:px-6">
-      {% if user.is_authenticated %}
-        <a href="{% url 'dashboard' %}" class="flex items-center rounded-lg border-l-2 px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if url_name == 'dashboard' %}border-violet-500 bg-slate-800/60 text-white{% else %}border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-200{% endif %}"{% if url_name == 'dashboard' %} aria-current="page"{% endif %}>Dashboard</a>
-        <a href="{% url 'accounts:list' %}" class="flex items-center rounded-lg border-l-2 px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'accounts' or request.path == '/contas/' %}border-violet-500 bg-slate-800/60 text-white{% else %}border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-200{% endif %}"{% if app_name == 'accounts' or request.path == '/contas/' %} aria-current="page"{% endif %}>Contas</a>
-        <a href="{% url 'categories:list' %}" class="flex items-center rounded-lg border-l-2 px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'categories' or request.path == '/categorias/' %}border-violet-500 bg-slate-800/60 text-white{% else %}border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-200{% endif %}"{% if app_name == 'categories' or request.path == '/categorias/' %} aria-current="page"{% endif %}>Categorias</a>
-        <a href="{% url 'transactions:list' %}" class="flex items-center rounded-lg border-l-2 px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'transactions' or request.path == '/transacoes/' %}border-violet-500 bg-slate-800/60 text-white{% else %}border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-200{% endif %}"{% if app_name == 'transactions' or request.path == '/transacoes/' %} aria-current="page"{% endif %}>Transações</a>
-        <a href="{% url 'profiles:detail' %}" class="flex items-center rounded-lg border-l-2 px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'profiles' %}border-violet-500 bg-slate-800/60 text-white{% else %}border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-200{% endif %}"{% if app_name == 'profiles' %} aria-current="page"{% endif %}>Perfil</a>
+  {% if user.is_authenticated %}
+    <div id="mobile-menu" class="hidden border-t border-line bg-surface md:hidden">
+      <div class="px-2 py-2">
+        <a href="{% url 'dashboard' %}" class="nav-link-mobile{% if url_name == 'dashboard' %} nav-link-mobile-active{% endif %}"{% if url_name == 'dashboard' %} aria-current="page"{% endif %}>Dashboard</a>
+        <a href="{% url 'accounts:list' %}" class="nav-link-mobile{% if app_name == 'accounts' %} nav-link-mobile-active{% endif %}"{% if app_name == 'accounts' %} aria-current="page"{% endif %}>Contas</a>
+        <a href="{% url 'categories:list' %}" class="nav-link-mobile{% if app_name == 'categories' %} nav-link-mobile-active{% endif %}"{% if app_name == 'categories' %} aria-current="page"{% endif %}>Categorias</a>
+        <a href="{% url 'transactions:list' %}" class="nav-link-mobile{% if app_name == 'transactions' %} nav-link-mobile-active{% endif %}"{% if app_name == 'transactions' %} aria-current="page"{% endif %}>Transações</a>
+        <a href="{% url 'profiles:detail' %}" class="nav-link-mobile{% if app_name == 'profiles' %} nav-link-mobile-active{% endif %}"{% if app_name == 'profiles' %} aria-current="page"{% endif %}>Perfil</a>
 
-        <form method="post" action="{% url 'users:logout' %}" class="pt-2">
+        <form method="post" action="{% url 'users:logout' %}" class="mt-2 px-2 py-2">
           {% csrf_token %}
-          <button type="submit" class="inline-flex w-full items-center justify-center rounded-lg border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500">Sair</button>
+          <button type="submit" class="btn btn-secondary w-full">Sair</button>
         </form>
-      {% else %}
-        <a href="{% url 'users:login' %}" class="flex items-center rounded-lg border-l-2 px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'users' and url_name == 'login' %}border-violet-500 bg-slate-800/60 text-white{% else %}border-transparent text-slate-400 hover:bg-slate-800/40 hover:text-slate-200{% endif %}"{% if app_name == 'users' and url_name == 'login' %} aria-current="page"{% endif %}>Entrar</a>
-        <a href="{% url 'users:signup' %}" class="mt-2 inline-flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-violet-600 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:from-violet-500 hover:to-indigo-400 focus:outline-none focus:ring-2 focus:ring-violet-400 {% if app_name == 'users' and url_name == 'signup' %}ring-2 ring-violet-400 ring-offset-2 ring-offset-slate-950{% endif %}"{% if app_name == 'users' and url_name == 'signup' %} aria-current="page"{% endif %}>Cadastre-se</a>
-      {% endif %}
+      </div>
     </div>
-  </div>
+  {% endif %}
 </nav>
 
 <script>

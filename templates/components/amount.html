@@ -1,0 +1,1 @@
+<span class="num{% if kind == 'income' %} text-income{% elif kind == 'expense' %} text-expense{% elif kind == 'muted' %} text-ink-2{% else %} text-ink{% endif %}">{% if signed %}{% if kind == 'income' %}+ {% elif kind == 'expense' %}− {% endif %}{% endif %}R$ {{ value|floatformat:'2g' }}</span>

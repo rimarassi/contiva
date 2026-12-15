@@ -50,13 +50,13 @@ Ainda **não existem**:
 
 | App | Responsabilidade definida no PRD | Estado atual |
 |-----|----------------------------------|--------------|
-| `core` | Settings, URLs raiz, página pública, dashboard, mixins e templates base. | Apenas settings e URLs raiz. |
-| `users` | Modelo de usuário com login por email, cadastro, login e logout. | Estrutura criada, sem implementação. |
-| `profiles` | Perfil do usuário, criação via signal, visualização e edição. | Estrutura criada, sem implementação. |
-| `accounts` | CRUD de contas bancárias e cálculo de saldo. | Estrutura criada, sem implementação. |
-| `categories` | CRUD de categorias de entrada e saída. | Estrutura criada, sem implementação. |
-| `transactions` | CRUD e filtros de transações. | Estrutura criada, sem implementação. |
-| `ai` | Agente de IA financeiro, tools de consulta e histórico de análises. | Estrutura criada; funcionalidade planejada na Sprint 8. |
+| `core` | Settings, URLs raiz, página pública, dashboard, mixins e templates base. | Implementada: settings, URLs raiz, página pública, dashboard e mixins. |
+| `users` | Modelo de usuário com login por email, cadastro, login e logout. | Implementada: modelo, manager, admin, forms, views e URLs. |
+| `profiles` | Perfil do usuário, criação via signal, visualização e edição. | Implementada: modelo, signal, detail/update, form e URLs. |
+| `accounts` | CRUD de contas bancárias e cálculo de saldo. | Implementada: modelo, form, CRUD e saldo calculado. |
+| `categories` | CRUD de categorias de entrada e saída. | Implementada: modelo, form, CRUD e URLs. |
+| `transactions` | CRUD e filtros de transações. | Implementada: modelo, form, CRUD com filtros e paginação. |
+| `ai` | Agente de IA financeiro, tools de consulta e histórico de análises. | Implementada: `AIAnalysis`, tools, service, command e cartão no dashboard. |
 
 ## Onde cada arquivo fica
 

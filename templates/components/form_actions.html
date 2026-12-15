@@ -1,0 +1,6 @@
+<div class="flex flex-col-reverse gap-2 border-t border-line pt-5 sm:flex-row sm:justify-end">
+  {% if cancel_url %}
+    <a href="{{ cancel_url }}" class="btn btn-secondary w-full sm:w-auto">{{ cancel_label|default:'Cancelar' }}</a>
+  {% endif %}
+  <button type="submit" class="btn btn-primary w-full sm:w-auto">{{ submit_label }}</button>
+</div>

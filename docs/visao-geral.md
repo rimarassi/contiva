@@ -4,7 +4,7 @@
 
 O Contiva é um sistema web de gestão de finanças pessoais. Cada usuário pode cadastrar suas contas bancárias, organizar suas transações em categorias e acompanhar entradas, saídas e saldo em um dashboard.
 
-O produto é construído com **Django full stack**: templates renderizados no servidor, sem SPA. A interface é em **português brasileiro**, com tema escuro, gradientes e layout responsivo usando **TailwindCSS**.
+O produto é construído com **Django full stack**: templates renderizados no servidor, sem SPA. A interface é em **português brasileiro**, com tema escuro sóbrio e layout responsivo usando **TailwindCSS**.
 
 ## Princípio central
 
@@ -25,16 +25,17 @@ O escopo definido no PRD cobre:
 - CRUD de contas bancárias, com saldo por conta.
 - CRUD de categorias de entrada e saída.
 - CRUD de transações, com filtros e paginação.
-- Dashboard com saldo total, entradas e saídas do mês e últimas transações.
+- Dashboard com saldo total, entradas e saídas do mês, últimas transações e a última análise do agente de IA.
 
 ## Fora de escopo
 
 Não fazem parte da versão inicial:
 
 - Metas, orçamentos, relatórios avançados, gráficos, importação de extratos, multi-moeda e API REST.
-- Docker e testes automatizados, que ficam para as sprints finais.
+- Docker, que fica para a sprint final.
+- Funcionalidades de IA além da análise do mês: chat, streaming, endpoint HTTP e agendamento.
 - Qualquer funcionalidade não listada no PRD.
 
 ## Estado atual
 
-O projeto está na fase de setup. As apps foram criadas, mas ainda não possuem models, views, formulários, URLs ou templates. Consulte [Fluxo de desenvolvimento](fluxo-de-desenvolvimento.md).
+Sprints 1 a 11 concluídas: autenticação por email, design system, site público, dashboard, perfis, contas, categorias, transações e agente de IA financeiro estão implementados. A Sprint 12 (Docker) é a etapa final pendente. Consulte [Fluxo de desenvolvimento](fluxo-de-desenvolvimento.md).

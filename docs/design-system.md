@@ -1,172 +1,186 @@
 # Design system
 
-> Padrão visual definido no [PRD](../PRD.md). Ainda não há templates implementados; estas regras devem ser aplicadas quando as telas forem criadas.
+> Requisito oficial na [seção 5 do PRD](../PRD.md). Este documento explica como o sistema está implementado e como aplicar cada peça no dia a dia.
 
-## Identidade visual
+Tudo vive em `templates/base.html`: os tokens ficam em `@theme` e as classes de componente em `@layer components`. Templates de app não definem cores, raios ou tamanhos de fonte próprios — apenas compõem as classes descritas aqui.
 
-Estética moderna, com fundo escuro, gradientes suaves em violeta, índigo e ciano, cartões levemente translúcidos e cantos arredondados.
+## Princípios
 
-## Paleta de cores
+1. **O dado é o protagonista.** O valor monetário é o elemento de maior peso da tela. Títulos, rótulos e metadados são discretos.
+2. **Uma cor de ação.** O azul aparece em ação primária, link ativo e foco. Verde e vermelho existem só para entrada e saída de dinheiro.
+3. **Contido, não ornamentado.** Sem gradiente, transparência, desfoque, sombra ou emoji. Hierarquia por tipografia, espaço e borda.
+4. **Denso e legível.** Espaçamento compacto para ver o extrato inteiro, com ritmo previsível.
 
-| Função | Classe Tailwind |
-|--------|-----------------|
-| Fundo da página | `bg-slate-950` |
-| Fundo de cartões | `bg-slate-900/70` |
-| Fundo de inputs | `bg-slate-800` |
-| Borda | `border-slate-700` |
-| Primária (início do gradiente) | `from-violet-600` |
-| Primária (fim do gradiente) | `to-indigo-500` |
-| Destaque | `text-cyan-400` |
-| Texto principal | `text-slate-100` |
-| Texto secundário | `text-slate-400` |
-| Entrada / sucesso | `text-emerald-400` |
-| Saída / erro | `text-rose-400` |
-| Alerta | `text-amber-400` |
+## Tokens
 
-### Gradientes padrão
+Declarados em `@theme` e usados como utilitários (`bg-surface`, `text-ink-2`, `border-line`).
 
-- Fundo geral: `bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950`
-- Botão primário e destaques: `bg-gradient-to-r from-violet-600 to-indigo-500`
-- Título de destaque: `bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent`
+| Token | Hex | Uso |
+|-------|-----|-----|
+| `canvas` | `#0C0E0D` | Fundo da página |
+| `surface` | `#121513` | Cartões, tabelas, alertas |
+| `raised` | `#171B18` | Campos, cabeçalho de tabela, hover |
+| `line` | `#232823` | Bordas e divisórias |
+| `line-strong` | `#333A34` | Borda de botão secundário e checkbox |
+| `ink` | `#E6E9E4` | Texto principal e valores |
+| `ink-2` | `#9BA49C` | Texto secundário e células |
+| `ink-3` | `#7C857D` | Apoio, cabeçalho de tabela, placeholder |
+| `accent` | `#3B5BDB` | Ação primária, página atual |
+| `accent-hover` | `#3350C0` | Hover da ação primária |
+| `accent-soft` | `#8FA6F0` | Foco, link ativo, borda de campo em foco |
+| `income` | `#4CC38A` | Entradas |
+| `expense` | `#F0736A` | Saídas, erro de campo, exclusão textual |
+| `danger` | `#B23A36` | Fundo da confirmação de exclusão |
+| `danger-hover` | `#98302D` | Hover da confirmação |
+| `warning` | `#D9A441` | Inativo e avisos |
+
+Raios: `--radius-control` = 6 px (botão, campo, badge, paginação) e `--radius-card` = 10 px (cartão, tabela). Não use outros valores.
+
+Contraste verificado: `ink`/`canvas` 15,8:1; `ink-2`/`surface` 7,2:1; `ink-3`/`surface` 4,8:1; branco/`accent` 5,7:1; `income`/`surface` 8,3:1; `expense`/`surface` 6,5:1.
 
 ## Tipografia
 
-Fonte única: **Inter** (Google Fonts), com fallback `system-ui, sans-serif`.
+**IBM Plex Sans**, pesos 400, 500 e 600, carregada do Google Fonts. Não existe peso 700 na interface.
 
-| Uso | Classes |
-|-----|---------|
-| Título de página (h1) | `text-3xl font-bold text-slate-100` |
-| Título de seção (h2) | `text-xl font-semibold text-slate-100` |
-| Título de cartão (h3) | `text-lg font-medium text-slate-100` |
-| Texto padrão | `text-base text-slate-300` |
-| Texto auxiliar | `text-sm text-slate-400` |
-| Valor monetário em destaque | `text-2xl font-bold` |
+| Papel | Classe | Valor |
+|-------|--------|-------|
+| Título da página | `.page-title` | 22 px / 600 / `ink` |
+| Título de seção | `.section-title` | 15 px / 600 / `ink` |
+| Rótulo de seção | `.eyebrow` | 11 px / 600 / maiúsculas / `ink-3` |
+| Corpo | `text-sm` (14 px) | 400 / `ink-2` |
+| Apoio | `text-[0.8125rem]` (13 px) | `ink-2` ou `ink-3` |
+| Cabeçalho de tabela | `.ledger th` | 11 px / 600 / maiúsculas / `ink-3` |
+| Valor | `.num` | `tabular-nums`, alinhado à direita |
 
-## Botões
+## Espaçamento e layout
+
+- Contêiner principal: `mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8`, `pt-6 pb-12`.
+- Escala de espaço em múltiplos de 4 px; blocos de topo separados por 20–24 px.
+- Preenchimento de cartão: `p-4 sm:p-5`; cabeçalho de cartão `px-4 py-3 sm:px-5`.
+- Nenhuma sombra. Profundidade vem de `canvas` → `surface` → `raised` e de bordas de 1 px.
+
+## Classes de componente
+
+Todas em `@layer components` no `base.html`.
+
+| Classe | Para que serve |
+|--------|----------------|
+| `.btn` + `.btn-primary` / `.btn-secondary` / `.btn-ghost` / `.btn-danger` / `.btn-danger-solid` | Botões; `.btn-sm` (32 px) e `.btn-lg` (40 px) ajustam a altura |
+| `.field-label` | Rótulo de campo, sempre visível, 13 px/500 `ink-2` |
+| `.field-input` | `input` padrão: 36 px, `raised`, borda `line`, foco `accent-soft` |
+| `.field-select` / `.field-textarea` / `.field-checkbox` / `.field-file` | Variantes de widget |
+| `.field-invalid` | No contêiner do campo; pinta a borda de `expense`, inclusive em foco |
+| `.card` / `.card-header` / `.card-body` | Superfície base, cabeçalho com borda inferior e corpo com preenchimento |
+| `.ledger` | Tabela: cabeçalho `raised`, células 13 px, divisórias `line`, hover `raised/60` |
+| `.num` | Números tabulares para valores monetários |
+| `.badge` + `.badge-income` / `.badge-expense` / `.badge-neutral` / `.badge-warning` | Rótulos de tipo e status |
+| `.alert` + `.alert-success` / `.alert-error` / `.alert-warning` / `.alert-info` | Mensagens com barra de 3 px à esquerda |
+| `.page-link` / `.page-link-active` / `.page-link-disabled` | Paginação |
+| `.action-link` / `.action-link-danger` | Ações dentro de linhas de tabela |
+| `.nav-link` / `.nav-link-active` / `.nav-link-mobile` / `.nav-link-mobile-active` | Navegação |
+| `.filter-chip` | Indicador de filtro aplicado |
+| `.eyebrow` / `.page-title` / `.section-title` | Tipografia de títulos |
+
+### Exemplo de botão
 
 ```html
-<!-- Primário -->
-<button class="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-violet-600 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:from-violet-500 hover:to-indigo-400 focus:outline-none focus:ring-2 focus:ring-violet-400">
-  Salvar
-</button>
-
-<!-- Secundário -->
-<a class="inline-flex items-center justify-center rounded-lg border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500">
-  Cancelar
-</a>
-
-<!-- Perigo -->
-<button class="inline-flex items-center justify-center rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-400">
-  Excluir
-</button>
+{% include 'components/button.html' with label='Nova conta' href=url variant='primary' %}
+{% include 'components/button.html' with label='Cancelar' href=url variant='secondary' %}
 ```
 
-## Formulários
+O include aceita `href` (gera `<a>`) ou nenhum (gera `<button type="submit">`), além de `variant`, `size` e `aria_label`.
+
+## Componentes de template (`templates/components/`)
+
+| Componente | Parâmetros |
+|------------|------------|
+| `navbar.html` | — (usa `request.path` para o link ativo) |
+| `messages.html` | — (consome `messages`) |
+| `page_header.html` | `title`, `subtitle`, `action_url`, `action_label` |
+| `form_field.html` | `field` (BoundField) |
+| `form_errors.html` | `errors` (erros não associados a campo) |
+| `form_actions.html` | `submit_label`, `cancel_url`, `cancel_label` |
+| `button.html` | `label`, `href`, `variant`, `size`, `aria_label` |
+| `badge.html` | `label`, `tone` (`income`, `expense`, `neutral`, `warning`) |
+| `amount.html` | `value`, `kind` (`income`, `expense`, `muted`, vazio = neutro), `signed` |
+| `empty_state.html` | `title`, `description`, `action_url`, `action_label` |
+| `pagination.html` | — (usa `page_obj`) |
+| `confirm_delete.html` | `title`, `message`, `object`, `cancel_url`, `confirm_label` |
+
+## Padrões de tela
+
+### Página de listagem
 
 ```html
-<form method="post" class="space-y-5 rounded-2xl border border-slate-700 bg-slate-900/70 p-6 backdrop-blur">
+{% include 'components/page_header.html' with title='Contas' subtitle='...' action_url=create_url action_label='Nova conta' %}
+
+<div class="card overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="ledger">...</table>
+  </div>
+</div>
+```
+
+Abaixo de `lg`, a tabela é substituída por uma lista de itens (`.lg:hidden` / `.hidden lg:block`). Nunca use grade de cartões para listar registros.
+
+### Formulário
+
+```html
+<form method="post" class="card card-body space-y-4">
   {% csrf_token %}
-  <div>
-    <label for="{{ field.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-300">
-      {{ field.label }}
-    </label>
-    <input class="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-slate-100 placeholder-slate-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/40">
-    <p class="mt-1 text-sm text-rose-400">Mensagem de erro</p>
-  </div>
-  <div class="flex justify-end gap-3">
-    <!-- botão secundário + botão primário -->
-  </div>
+  {% include 'components/form_errors.html' with errors=form.non_field_errors %}
+  {% include 'components/form_field.html' with field=form.name %}
+  {% include 'components/form_actions.html' with submit_label='Salvar' cancel_url=cancel_url %}
 </form>
 ```
 
-As classes dos widgets são aplicadas via `attrs` nos formulários ou por um mixin único (`StyledFormMixin`), para que todos fiquem idênticos.
+`form_actions.html` já traz a borda superior, o alinhamento à direita no desktop e o empilhamento em largura total no mobile.
 
-## Cartões e grids
+### Dashboard
 
-```html
-<!-- Cartão -->
-<div class="rounded-2xl border border-slate-700 bg-slate-900/70 p-6 backdrop-blur">...</div>
+- Faixa de resumo única: `grid grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0` dentro de um `.card`.
+- Conteúdo: `grid gap-4 lg:grid-cols-3`, transações em `lg:col-span-2` e contas na coluna restante.
+- O saldo total é o maior número da tela; entradas e saídas ficam menores, na cor do tipo.
 
-<!-- Grid de cartões de resumo -->
-<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">...</div>
+### Autenticação
 
-<!-- Grid de conteúdo principal -->
-<div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
-  <div class="lg:col-span-2">...</div>
-  <div>...</div>
-</div>
-```
+Cartão `max-w-sm` centralizado (`py-8 sm:py-14`), título de 20 px, campos empilhados e botão primário de largura total. O link de alternância (Entrar / Cadastre-se) fica em uma faixa com borda superior.
 
-## Tabelas
+### Página pública
 
-```html
-<div class="overflow-x-auto rounded-2xl border border-slate-700">
-  <table class="min-w-full divide-y divide-slate-700 text-sm">
-    <thead class="bg-slate-800/80 text-left text-slate-400">
-      <tr><th class="px-4 py-3 font-medium">Coluna</th></tr>
-    </thead>
-    <tbody class="divide-y divide-slate-800 bg-slate-900/50 text-slate-200">
-      <tr class="hover:bg-slate-800/50"><td class="px-4 py-3">Valor</td></tr>
-    </tbody>
-  </table>
-</div>
-```
+Hero assimétrico (texto à esquerda, prévia do extrato à direita), seguido de seções que mostram comportamento concreto: como o extrato é lido, a fórmula do saldo (`saldo inicial + entradas − saídas`) e o que o dashboard exibe. **Entrar** e **Cadastre-se** aparecem na navbar e no hero, visíveis inclusive em 320 px. A chamada final repete apenas **Cadastre-se** e o rodapé não tem links de acesso, para não multiplicar CTAs ao longo da rolagem. Evite frases genéricas de marketing.
 
-## Navegação
+## Valores monetários
 
-- **Desktop:** barra superior fixa com logo à esquerda, links (Dashboard, Contas, Categorias, Transações, Perfil) e botão Sair à direita.
-- **Mobile:** barra superior com botão de menu que abre um painel vertical, alternando a classe `hidden` com um pequeno trecho de JavaScript.
-- Link ativo: `text-white border-b-2 border-violet-500`.
-- Link inativo: `text-slate-400 hover:text-slate-200`.
-
-```html
-<nav class="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/80 backdrop-blur">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-    <a href="/" class="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-xl font-bold text-transparent">Contiva</a>
-    <!-- links desktop: hidden md:flex -->
-    <!-- botão mobile: md:hidden -->
-  </div>
-</nav>
-```
-
-## Mensagens e badges
-
-| Tipo | Classes |
-|------|---------|
-| Sucesso | `rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-emerald-300` |
-| Erro | `rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-rose-300` |
-| Alerta | `rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-amber-300` |
-| Badge entrada | `rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-400` |
-| Badge saída | `rounded-full bg-rose-500/10 px-2.5 py-0.5 text-xs font-medium text-rose-400` |
-
-## Layout base
-
-```html
-<body class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 font-sans text-slate-300 antialiased">
-  {% include 'components/navbar.html' %}
-  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-    {% include 'components/messages.html' %}
-    {% block content %}{% endblock %}
-  </main>
-</body>
-```
-
-## Componentes reutilizáveis
-
-Devem ficar em `templates/components/`:
-
-- `navbar.html`
-- `messages.html`
-- `form_field.html`
-- `page_header.html`
-- `empty_state.html`
-- `pagination.html`
-- `confirm_delete.html`
+- Sempre use `components/amount.html` em telas do app; ele aplica `.num` e a cor conforme `kind`.
+- `kind='income'` adiciona `+`, `kind='expense'` adiciona `−` quando `signed=True`.
+- Saldos são neutros (`ink`) mesmo quando positivos; saldo negativo usa `expense`.
+- Em tabelas, a coluna de valor é alinhada à direita (`text-right`).
 
 ## Responsividade e acessibilidade
 
-- Layout funcional de 320 px até telas grandes de desktop.
-- Contraste adequado entre texto e fundo.
-- `label` em todos os inputs.
-- Foco visível em elementos interativos.
-- TailwindCSS carregado via CDN no template base.
+- Layout funcional de 320 px a telas grandes, sem rolagem horizontal em nenhuma largura.
+- `label` visível em todos os campos; placeholder nunca substitui rótulo.
+- Foco: regra global em `:where(a, button, input, select, textarea, summary):focus-visible` com `outline: 2px solid var(--color-accent-soft)` e `outline-offset: 2px`. Não use `focus:outline-none`.
+- Transições limitam-se a cor, fundo e borda; `outline-color` nunca transiciona.
+- Estado atual da navegação é indicado por `aria-current="page"`; a paginação usa `aria-label="Paginação"`.
+- Mensagens usam `role="alert"`; o botão do menu mobile usa `aria-expanded` e `aria-controls`.
+
+## Proibições
+
+Não introduza no interior do app:
+
+- `bg-gradient-*`, `backdrop-blur`, `shadow-*`, `rounded-full`, `rounded-2xl` ou `opacity` sobre superfícies;
+- segunda cor de acento, ou verde/vermelho fora do contexto de dinheiro;
+- emoji, ícones decorativos ou ilustrações;
+- classes de estilo escritas direto no template quando já existe classe de componente.
+
+## Checklist antes de concluir uma tela
+
+- [ ] Usa `.page-title` no `h1` e `page_header.html` quando houver subtítulo ou ação.
+- [ ] Apenas um `.btn-primary` na tela.
+- [ ] Valores monetários via `amount.html`, alinhados à direita em tabelas.
+- [ ] Tabela com alternativa em lista abaixo de `lg` e sem rolagem horizontal.
+- [ ] Campos com `form_field.html` e `.field-input` vindo do `StyledFormMixin`.
+- [ ] Nenhuma cor, raio ou sombra fora dos tokens.
+- [ ] `python manage.py check` e `python manage.py test` sem erros.

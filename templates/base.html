@@ -7,19 +7,249 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
 
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
     @theme {
-      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+
+      --color-canvas: #0c0e0d;
+      --color-surface: #121513;
+      --color-raised: #171b18;
+      --color-line: #232823;
+      --color-line-strong: #333a34;
+      --color-ink: #e6e9e4;
+      --color-ink-2: #9ba49c;
+      --color-ink-3: #7c857d;
+
+      --color-accent: #3b5bdb;
+      --color-accent-hover: #3350c0;
+      --color-accent-soft: #8fa6f0;
+
+      --color-income: #4cc38a;
+      --color-expense: #f0736a;
+      --color-danger: #b23a36;
+      --color-danger-hover: #98302d;
+      --color-warning: #d9a441;
+
+      --radius-control: 0.375rem;
+      --radius-card: 0.625rem;
+    }
+
+    @layer base {
+      :where(a, button, input, select, textarea, summary):focus-visible {
+        outline: 2px solid var(--color-accent-soft);
+        outline-offset: 2px;
+      }
+
+      ::selection {
+        background-color: var(--color-accent);
+        color: #ffffff;
+      }
+    }
+
+    @layer components {
+      .card {
+        @apply rounded-card border border-line bg-surface;
+      }
+
+      .card-header {
+        @apply flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 sm:px-5;
+      }
+
+      .card-body {
+        @apply p-4 sm:p-5;
+      }
+
+      .page-title {
+        @apply text-[1.375rem] font-semibold leading-tight tracking-[-0.01em] text-ink;
+      }
+
+      .section-title {
+        @apply text-[0.9375rem] font-semibold text-ink;
+      }
+
+      .eyebrow {
+        @apply text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-ink-3;
+      }
+
+      .btn {
+        @apply inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-control px-3.5 text-[0.8125rem] font-medium transition-[color,background-color,border-color] disabled:cursor-not-allowed disabled:opacity-50;
+      }
+
+      .btn-primary {
+        @apply bg-accent text-white hover:bg-accent-hover;
+      }
+
+      .btn-secondary {
+        @apply border border-line-strong text-ink hover:bg-raised;
+      }
+
+      .btn-ghost {
+        @apply text-ink-2 hover:bg-raised hover:text-ink;
+      }
+
+      .btn-danger {
+        @apply border border-expense/40 text-expense hover:bg-expense/10;
+      }
+
+      .btn-danger-solid {
+        @apply bg-danger text-white hover:bg-danger-hover;
+      }
+
+      .btn-sm {
+        @apply h-8 px-2.5;
+      }
+
+      .btn-lg {
+        @apply h-10 px-4;
+      }
+
+      .nav-link {
+        @apply inline-flex h-14 items-center border-b-2 border-transparent px-0.5 text-[0.8125rem] font-medium text-ink-2 transition-[color,background-color,border-color] hover:text-ink;
+      }
+
+      .nav-link-active {
+        @apply border-b-accent text-ink;
+      }
+
+      .nav-link-mobile {
+        @apply flex h-10 items-center border-l-2 border-transparent pl-3 text-sm text-ink-2 transition-[color,background-color,border-color] hover:bg-canvas hover:text-ink;
+      }
+
+      .nav-link-mobile-active {
+        @apply border-l-accent bg-canvas text-ink;
+      }
+
+      .field-label {
+        @apply block text-[0.8125rem] font-medium text-ink-2;
+      }
+
+      .field-input {
+        @apply block h-9 w-full rounded-control border border-line bg-raised px-3 text-sm text-ink placeholder:text-ink-3 focus:border-accent-soft;
+      }
+
+      .field-select {
+        @apply pr-8;
+      }
+
+      .field-textarea {
+        @apply h-auto min-h-24 py-2 leading-relaxed;
+      }
+
+      .field-checkbox {
+        @apply h-4 w-4 rounded-control border border-line-strong bg-raised;
+        accent-color: var(--color-accent);
+      }
+
+      .field-file {
+        @apply block w-full text-[0.8125rem] text-ink-2 file:mr-3 file:rounded-control file:border-0 file:bg-raised file:px-3 file:py-1.5 file:text-[0.8125rem] file:font-medium file:text-ink hover:file:bg-line;
+      }
+
+      .field-invalid :is(input, select, textarea),
+      .field-invalid :is(input, select, textarea):focus {
+        border-color: var(--color-expense);
+      }
+
+      .ledger {
+        @apply w-full border-collapse text-left text-[0.8125rem];
+      }
+
+      .ledger thead {
+        @apply border-b border-line bg-raised/50;
+      }
+
+      .ledger th {
+        @apply px-4 py-2.5 text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-ink-3;
+      }
+
+      .ledger td {
+        @apply border-b border-line px-4 py-2.5 align-middle text-ink-2;
+      }
+
+      .ledger tbody tr {
+        @apply transition-[color,background-color,border-color] hover:bg-raised/60;
+      }
+
+      .ledger tbody tr:last-child td {
+        @apply border-b-0;
+      }
+
+      .num {
+        @apply tabular-nums;
+      }
+
+      .badge {
+        @apply inline-flex items-center whitespace-nowrap rounded-control border px-1.5 py-0.5 text-[0.6875rem] font-medium leading-4;
+      }
+
+      .badge-income {
+        @apply border-income/30 bg-income/10 text-income;
+      }
+
+      .badge-expense {
+        @apply border-expense/30 bg-expense/10 text-expense;
+      }
+
+      .badge-neutral {
+        @apply border-line bg-raised text-ink-2;
+      }
+
+      .badge-warning {
+        @apply border-warning/30 bg-warning/10 text-warning;
+      }
+
+      .alert {
+        @apply rounded-control border border-line bg-surface px-3.5 py-2.5 text-[0.8125rem] leading-relaxed text-ink;
+      }
+
+      .alert-success {
+        @apply border-l-[3px] border-l-income;
+      }
+
+      .alert-error {
+        @apply border-l-[3px] border-l-expense;
+      }
+
+      .alert-warning {
+        @apply border-l-[3px] border-l-warning;
+      }
+
+      .alert-info {
+        @apply border-l-[3px] border-l-accent-soft;
+      }
+
+      .page-link {
+        @apply inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-control px-2 text-[0.8125rem] font-medium text-ink-2 transition-[color,background-color,border-color] hover:bg-raised hover:text-ink;
+      }
+
+      .page-link-active {
+        @apply bg-accent text-white hover:bg-accent hover:text-white;
+      }
+
+      .page-link-disabled {
+        @apply inline-flex h-8 items-center justify-center rounded-control px-2 text-[0.8125rem] text-ink-3;
+      }
+
+      .action-link {
+        @apply inline-flex h-7 cursor-pointer items-center rounded-control px-1.5 text-[0.8125rem] font-medium text-ink-2 transition-[color,background-color,border-color] hover:bg-raised hover:text-ink;
+      }
+
+      .action-link-danger {
+        @apply text-expense hover:bg-expense/10 hover:text-expense;
+      }
+
+      .filter-chip {
+        @apply inline-flex items-center rounded-control border border-line bg-raised px-2 py-1 text-[0.75rem] text-ink-2;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 font-sans text-slate-300 antialiased">
+<body class="flex min-h-screen flex-col bg-canvas font-sans text-sm text-ink-2 antialiased">
   {% include 'components/navbar.html' %}
 
-  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+  <main id="conteudo" class="mx-auto w-full max-w-6xl flex-1 px-4 pb-12 pt-6 sm:px-6 lg:px-8">
     {% include 'components/messages.html' %}
     {% block content %}{% endblock %}
   </main>

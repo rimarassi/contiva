@@ -5,48 +5,39 @@
 {% block content %}
   {% url 'profiles:update' as edit_profile_url %}
 
-  <div class="mx-auto w-full max-w-3xl">
+  <div class="mx-auto w-full max-w-2xl">
     {% include 'components/page_header.html' with title='Perfil' subtitle='Consulte e mantenha seus dados pessoais atualizados.' action_url=edit_profile_url action_label='Editar perfil' %}
 
-    <section aria-labelledby="perfil-dados" class="rounded-2xl border border-slate-700 bg-slate-900/70 p-6 backdrop-blur">
-      <header class="flex items-start gap-4 border-b border-slate-800 pb-5">
-        <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-violet-500/10 text-violet-300">
-          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-          </svg>
-        </span>
-        <div>
-          <h2 id="perfil-dados" class="text-xl font-semibold text-slate-100">Dados pessoais</h2>
-          <p class="mt-1 text-sm text-slate-400">Informações vinculadas à sua conta no Contiva.</p>
-        </div>
-      </header>
+    <section aria-labelledby="perfil-dados" class="card">
+      <div class="card-header">
+        <h2 id="perfil-dados" class="section-title">Dados pessoais</h2>
+        <p class="text-[0.75rem] text-ink-3">Vinculados à sua conta</p>
+      </div>
 
-      <dl class="mt-6 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
+      <dl class="card-body grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
         <div class="sm:col-span-2">
-          <dt class="text-sm font-medium text-slate-400">Nome completo</dt>
-          <dd class="mt-1 text-base text-slate-100">
-            {% if profile.full_name %}{{ profile.full_name }}{% else %}<span class="text-slate-400">Não informado</span>{% endif %}
+          <dt class="eyebrow">Nome completo</dt>
+          <dd class="mt-1 text-sm text-ink">
+            {% if profile.full_name %}{{ profile.full_name }}{% else %}<span class="text-ink-3">Não informado</span>{% endif %}
           </dd>
         </div>
 
         <div>
-          <dt class="text-sm font-medium text-slate-400">Telefone</dt>
-          <dd class="mt-1 text-base text-slate-100">
-            {% if profile.phone %}{{ profile.phone }}{% else %}<span class="text-slate-400">Não informado</span>{% endif %}
+          <dt class="eyebrow">Telefone</dt>
+          <dd class="mt-1 text-sm text-ink">
+            {% if profile.phone %}{{ profile.phone }}{% else %}<span class="text-ink-3">Não informado</span>{% endif %}
           </dd>
         </div>
 
         <div>
-          <dt class="text-sm font-medium text-slate-400">Email</dt>
-          <dd class="mt-1 break-words text-base text-slate-100">{{ profile.user.email }}</dd>
-          <p class="mt-1 text-sm text-slate-400">Usado para entrar na conta — não pode ser alterado.</p>
+          <dt class="eyebrow">Email</dt>
+          <dd class="mt-1 break-words text-sm text-ink">{{ profile.user.email }}</dd>
+          <p class="mt-1 text-[0.75rem] text-ink-3">Usado para entrar na conta — não pode ser alterado.</p>
         </div>
       </dl>
 
-      <div class="mt-6 border-t border-slate-800 pt-5">
-        <p class="text-sm text-slate-400">
-          Perfil criado em <span class="text-slate-300">{{ profile.created_at|date:"d/m/Y" }}</span> · Última atualização em <span class="text-slate-300">{{ profile.updated_at|date:"d/m/Y" }}</span>.
-        </p>
+      <div class="border-t border-line px-4 py-3 text-[0.75rem] text-ink-3 sm:px-5">
+        Perfil criado em <span class="text-ink-2">{{ profile.created_at|date:"d/m/Y" }}</span> · Última atualização em <span class="text-ink-2">{{ profile.updated_at|date:"d/m/Y" }}</span>.
       </div>
     </section>
   </div>

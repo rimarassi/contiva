@@ -3,37 +3,31 @@
 {% block title %}Entrar | Contiva{% endblock %}
 
 {% block content %}
-  <div class="mx-auto w-full max-w-md py-6 sm:py-12">
-    <div class="rounded-2xl border border-slate-700 bg-slate-900/70 p-6 backdrop-blur sm:p-8">
-      <header class="mb-6 space-y-1">
-        <h1 class="text-3xl font-bold text-slate-100">Entrar</h1>
-        <p class="text-sm text-slate-400">Acesse sua conta para acompanhar suas finanças.</p>
-      </header>
+  <div class="mx-auto w-full max-w-sm py-8 sm:py-14">
+    <div class="card">
+      <div class="card-body sm:p-6">
+        <header class="space-y-1">
+          <h1 class="text-xl font-semibold tracking-[-0.01em] text-ink">Entrar</h1>
+          <p class="text-[0.8125rem] text-ink-2">Acesse sua conta para acompanhar suas finanças.</p>
+        </header>
 
-      <form method="post" class="space-y-5">
-        {% csrf_token %}
-        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <form method="post" class="mt-5 space-y-4">
+          {% csrf_token %}
+          {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
 
-        {% if form.non_field_errors %}
-          <div role="alert" class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-rose-300">
-            {% for error in form.non_field_errors %}
-              <p class="text-sm">{{ error }}</p>
-            {% endfor %}
-          </div>
-        {% endif %}
+          {% include 'components/form_errors.html' with errors=form.non_field_errors %}
 
-        {% include 'components/form_field.html' with field=form.username %}
-        {% include 'components/form_field.html' with field=form.password %}
+          {% include 'components/form_field.html' with field=form.username %}
+          {% include 'components/form_field.html' with field=form.password %}
 
-        <button type="submit" class="inline-flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-violet-600 to-indigo-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-900/30 transition hover:from-violet-500 hover:to-indigo-400 focus:outline-none focus:ring-2 focus:ring-violet-400">
-          Entrar
-        </button>
-      </form>
+          <button type="submit" class="btn btn-primary w-full">Entrar</button>
+        </form>
+      </div>
 
-      <p class="mt-6 text-center text-sm text-slate-400">
+      <div class="border-t border-line px-4 py-3 text-center text-[0.8125rem] text-ink-2 sm:px-6">
         Não tem conta?
-        <a href="{% url 'users:signup' %}" class="rounded font-medium text-cyan-400 transition hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-violet-400">Cadastre-se</a>
-      </p>
+        <a href="{% url 'users:signup' %}" class="font-medium text-accent-soft hover:underline">Cadastre-se</a>
+      </div>
     </div>
   </div>
 {% endblock %}

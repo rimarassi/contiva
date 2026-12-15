@@ -30,9 +30,9 @@ Não valide a interface apenas com `curl`, requisições HTTP ou leitura de HTML
 
 Confirme o estado real no `AGENTS.md` e no código antes de agir. No momento da criação:
 
-- Sprint 1 (setup) em andamento.
-- Apenas `/admin/` está roteado.
-- Ainda não há telas de login, cadastro, dashboard, contas, categorias ou transações.
+- Sprints 1 a 11 concluídas; a Sprint 12 (Docker) é a última pendente.
+- Rotas disponíveis: `/`, `/dashboard/`, `/admin/`, `users/` (`cadastro/`, `login/`, `logout/`), `perfil/`, `contas/`, `categorias/` e `transacoes/`.
+- `db.sqlite3` tem usuários de desenvolvimento. Não altere nem exclua esses dados; se precisar de massa de teste, crie registros temporários e remova ao final.
 - Teste somente o que existe. Se uma funcionalidade do PRD ainda não foi implementada, registre como **não implementada**, não como bug.
 - `db.sqlite3` já tem 1 usuário. Não altere nem exclua esse usuário.
 
@@ -76,11 +76,11 @@ Adapte ao escopo da tarefa e ao que já está implementado:
 
 Compare com `docs/design-system.md`:
 
-- fundo escuro com gradiente;
-- fonte Inter;
-- cartões translúcidos com bordas e cantos arredondados;
+- fundo escuro em grafite, sem gradiente nem desfoque;
+- fonte IBM Plex Sans;
+- cartões com borda fina e raio de 10 px, sem sombra;
 - botões primário, secundário e de perigo conforme o padrão;
-- inputs, labels e estados de foco;
+- inputs, labels e estados de foco (contorno azul de 2 px visível por teclado);
 - tabelas, badges de entrada/saída e mensagens;
 - navbar com link ativo correto;
 - consistência entre todas as telas.

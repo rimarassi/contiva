@@ -30,12 +30,11 @@ O `PRD.md` é a fonte de verdade de requisitos e roadmap. Não invente funcional
 
 Confirme o estado real no `AGENTS.md` e no código antes de agir. No momento da criação:
 
-- Sprint 1 (setup) em andamento.
-- Apps `users`, `profiles`, `accounts`, `categories` e `transactions` são esqueletos vazios: sem models, views, forms, URLs de app ou templates.
-- Apenas a rota `/admin/` está configurada.
-- Não há CI, lint, formatter, Docker ou testes escritos.
-- `db.sqlite3` já contém `auth_user`, 18 migrações aplicadas e 1 usuário.
-- O `AUTH_USER_MODEL` do PRD deveria ter sido definido antes do primeiro `migrate`. Esse ponto já passou; trate como bloqueio que exige decisão do usuário.
+- Sprints 1 a 11 concluídas; a Sprint 12 (Docker) é a última pendente.
+- Apps `users`, `profiles`, `accounts`, `categories`, `transactions` e `ai` implementadas; `core` concentra settings, URLs raiz, página pública, dashboard e mixins.
+- Testes automatizados cobrem usuários, acesso ao dashboard, contas, categorias e transações; `profiles/tests.py` e `ai/tests.py` ainda são placeholders.
+- Não há CI, lint, formatter ou Docker.
+- `db.sqlite3` com todas as migrações aplicadas, incluindo `users.0001_initial`; o superusuário de desenvolvimento é `admin@contiva.com`.
 
 ## Responsabilidades
 

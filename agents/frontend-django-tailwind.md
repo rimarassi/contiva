@@ -35,11 +35,10 @@ Não confie apenas na memória. Se o Context7 falhar, diga o que não foi verifi
 
 Confirme o estado real no `AGENTS.md` e no código antes de agir. No momento da criação:
 
-- Sprint 1 (setup) em andamento.
-- Ainda não existe a pasta `templates/`.
-- `TEMPLATES['DIRS']` está vazio em `core/settings.py`.
-- Não há telas, componentes ou estilos implementados.
-- A configuração de `TEMPLATES['DIRS'] = [BASE_DIR / 'templates']` é uma tarefa de integração/backend. Se ainda não estiver feita, solicite ao Tech Lead ou ao backend antes de criar os templates.
+- Sprints 1 a 11 concluídas; a Sprint 12 (Docker) é a última pendente.
+- `templates/` existe na raiz e está registrado em `TEMPLATES['DIRS']`.
+- `templates/base.html` concentra tokens e classes de componente; `templates/components/` tem os includes; cada app tem sua pasta em `templates/<app>/`.
+- Siga o [design system](../docs/design-system.md) em vez de criar estilos próprios.
 
 ## Escopo
 
@@ -54,17 +53,17 @@ Confirme o estado real no `AGENTS.md` e no código antes de agir. No momento da 
 
 Siga exatamente o padrão documentado:
 
-- Tema escuro com gradiente `bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950`.
-- Cartões `rounded-2xl border border-slate-700 bg-slate-900/70 p-6 backdrop-blur`.
-- Botão primário com gradiente violeta/índigo; secundário com `bg-slate-800`; perigo em `rose`.
-- Inputs `rounded-lg border border-slate-700 bg-slate-800` com foco em violeta.
-- Tabelas dentro de `overflow-x-auto`, com divisórias em `slate`.
-- Badges de entrada em `emerald` e de saída em `rose`.
-- Mensagens de sucesso, erro e alerta com os estilos documentados.
-- Fonte Inter, com fallback `system-ui, sans-serif`.
-- Títulos, textos e valores monetários com as classes definidas no documento.
+- Tema escuro sóbrio: fundo `canvas`, cartões `surface`, campos e cabeçalhos de tabela `raised`, bordas de 1 px em `line`.
+- Um único acento: azul `accent` (`#3B5BDB`), usado só em ação primária, link ativo e foco. Verde `income` e vermelho `expense` apenas para entrada/saída de dinheiro.
+- Sem gradiente, sem `backdrop-blur`, sem `shadow-*`, sem `rounded-full` e sem emoji no interior do app.
+- Botões: `.btn` com `.btn-primary`, `.btn-secondary`, `.btn-ghost` ou `.btn-danger`.
+- Inputs: `.field-input` (variantes `.field-select`, `.field-textarea`, `.field-checkbox`, `.field-file`) aplicadas pelo `StyledFormMixin`.
+- Tabelas: `.ledger` dentro de `overflow-x-auto`, com alternativa em lista abaixo de `lg`.
+- Valores monetários: `components/amount.html` (`.num`, `tabular-nums`, alinhado à direita).
+- Badges, mensagens, paginação e navegação: classes de componente do `base.html`.
+- Fonte IBM Plex Sans (400/500/600), com fallback `system-ui, sans-serif`.
 
-Não crie uma paleta paralela nem estilos inline sem necessidade.
+Não crie uma paleta paralela, não escreva cores soltas no template nem estilos inline sem necessidade.
 
 ## Django Template Language
 

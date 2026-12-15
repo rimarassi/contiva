@@ -13,7 +13,7 @@ O desenvolvimento é dividido em sprints definidas no [PRD](../PRD.md). Cada tar
 | 5 — Perfis | Perfil criado automaticamente e editável. | Concluída |
 | 6 — Contas bancárias | CRUD completo de contas com saldo. | Concluída |
 | 7 — Categorias | CRUD de categorias de entrada e saída. | Concluída |
-| 8 — Agente de IA financeiro | Análises personalizadas com LangChain 1.0, Groq e histórico. | Em andamento (dependências, variáveis da IA e documentação concluídas) |
+| 8 — Agente de IA financeiro | Análises personalizadas com LangChain 1.x, Groq e histórico. | Concluída |
 | 9 — Transações | CRUD de transações com filtros e paginação. | Concluída |
 | 10 — Dashboard completo | Consolidação das informações financeiras. | Concluída |
 | 11 — Testes | Testes automatizados das regras principais. | Concluída |
@@ -51,10 +51,9 @@ Sprint concluída:
 
 ## Próximos passos
 
-1. Dependências e variáveis da IA configuradas e documentação da Sprint 8 concluída; seguir pelo modelo `AIAnalysis` e pela camada de serviço em `ai/`.
-2. Implementar as tools, o agente LangChain e o command `run_finance_analysis`.
-3. Exibir a última análise no dashboard e validar o fluxo com dados reais de um usuário.
-4. Depois da Sprint 8, concluir a Sprint 12 (Docker), sem antecipar funcionalidades.
+1. Concluir a **Sprint 12 (Docker)**: imagem da aplicação, `docker-compose` e instruções de execução em container.
+2. Cobrir `profiles` e `ai` com testes automatizados — hoje os dois `tests.py` são placeholders —, sem ampliar o escopo funcional.
+3. Manter a validação manual de cada fluxo ao final da sprint.
 
 ## Critérios gerais de conclusão
 

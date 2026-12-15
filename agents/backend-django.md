@@ -36,11 +36,11 @@ Não confie apenas na memória. Se o Context7 falhar ou não tiver a resposta, d
 
 Confirme o estado real no `AGENTS.md` e no código antes de agir. No momento da criação:
 
-- Sprint 1 (setup) e Sprint 2 (usuários e autenticação por email) concluídas.
-- As apps `profiles`, `accounts`, `categories` e `transactions` ainda estão vazias.
-- Rotas configuradas: `/admin/` e `users/` (`cadastro/`, `login/`, `logout/`).
+- Sprints 1 a 11 concluídas; a Sprint 12 (Docker) é a última pendente.
+- `profiles`, `accounts`, `categories`, `transactions` e `ai` estão implementadas, com models, migrations, forms, views e URLs.
+- Rotas configuradas: `/admin/`, `/`, `/dashboard/`, `users/`, `perfil/`, `contas/`, `categorias/` e `transacoes/`.
 - `AUTH_USER_MODEL = 'users.User'` já aplicado com todas as migrações rodadas; não há conflito pendente no banco.
-- Telas de login/cadastro e página pública/dashboard pertencem às Sprints 3 e 4.
+- `profiles/tests.py` e `ai/tests.py` ainda são placeholders; os demais apps têm testes automatizados.
 
 ## Escopo
 
